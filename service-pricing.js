@@ -42,6 +42,28 @@ const benefits = {
   'Integraciones y CRM': ['Análisis de herramientas', 'Conexiones según compatibilidad', 'Alcance definido en la propuesta']
 };
 
+const benefitDetails = {
+  'Landing page': ['Ordenamos la propuesta, argumentos y llamado a la acción en una sola página.', 'La presentación se adapta a teléfonos, tabletas y computadoras.', 'El visitante puede iniciar una consulta desde la página.'],
+  'Web corporativa': ['Espacio para presentar la empresa, servicios y formas de contacto.', 'Las páginas se ajustan a distintos tamaños de pantalla.', 'Dos vías para que un cliente potencial se comunique contigo.'],
+  'Tienda virtual por WhatsApp': ['Carga inicial de artículos con la información acordada.', 'Los clientes exploran productos antes de iniciar su consulta.', 'El pedido continúa en una conversación con tu negocio.'],
+  'Tienda virtual con pagos': ['Carga inicial de artículos con la información acordada.', 'Conectamos una opción de pago compatible con la tienda.', 'El cliente puede completar su compra dentro del flujo de la tienda.'],
+  'Rediseño web': ['Actualizamos la apariencia a partir del sitio y objetivos actuales.', 'Reorganizamos la presentación para facilitar el recorrido.', 'Definimos qué conservar y qué mejorar antes de intervenir.'],
+  'Sistema web a medida': ['Convertimos un flujo de trabajo acordado en una primera versión funcional.', 'Preparamos niveles de acceso para los perfiles incluidos en el MVP.', 'Precisamos las funciones de esta etapa antes del desarrollo.'],
+  'Aula virtual': ['Preparamos una primera versión del entorno de aprendizaje.', 'Ajustamos la estructura y opciones iniciales del sistema.', 'Dejamos definida la organización inicial para operar la plataforma.'],
+  'Automatización de un proceso': ['Reducimos pasos manuales de una tarea concreta.', 'Vinculamos los sistemas que admitan la conexión prevista.', 'Acordamos entradas, acciones y resultado esperado del flujo.'],
+  'Hosting web empresarial': ['Espacio de alojamiento para mantener tu web publicada.', 'Activamos el plan elegido y sus ajustes iniciales.', 'La propuesta indica capacidad y condiciones del servicio.'],
+  'Correo corporativo': ['Una dirección profesional asociada a tu marca.', 'El precio corresponde a una cuenta por año.', 'Definimos la plataforma y sus ajustes antes de activarla.'],
+  'Dominio .pe / .edu.pe': ['Un año de registro o renovación de la extensión indicada.', 'Elegimos la extensión adecuada según tu organización.', 'Comprobamos el nombre antes de avanzar con el trámite.'],
+  'Servidor VPS': ['Una instancia virtual para alojar tu proyecto.', 'La propuesta especifica capacidad, límites y uso previsto.', 'Evaluamos ampliaciones si el proyecto requiere más recursos.'],
+  'Mantenimiento web': ['Atendemos las actualizaciones acordadas durante el periodo.', 'Revisamos el estado del sitio de forma periódica.', 'Delimitamos tareas y frecuencia en la propuesta mensual.'],
+  'Auditoría SEO técnica': ['Analizamos aspectos técnicos que afectan la visibilidad.', 'Separamos los hallazgos según su impacto y urgencia.', 'Entregamos una guía para decidir las siguientes acciones.'],
+  'SEO técnico mensual': ['Acordamos qué problemas técnicos abordar primero.', 'Ejecutamos las tareas incluidas en el periodo contratado.', 'Revisamos el avance y ajustamos las prioridades técnicas.'],
+  'Seguridad y desinfección web': ['Identificamos el problema y el estado del sitio.', 'Definimos la intervención según el incidente encontrado.', 'Proponemos ajustes para reducir la exposición futura.'],
+  'Migración web o correo': ['Organizamos las etapas antes del cambio de proveedor.', 'Revisamos accesos, contenido y requisitos de ambos servicios.', 'Coordinamos la transición según el alcance acordado.'],
+  'Optimización de velocidad': ['Medimos los factores que ralentizan el sitio.', 'Aplicamos ajustes viables para la tecnología utilizada.', 'Priorizamos el trabajo según el estado real de la web.'],
+  'Integraciones y CRM': ['Revisamos los sistemas, datos y procesos que deben conectarse.', 'Planteamos una conexión viable entre herramientas compatibles.', 'Concretamos qué información se intercambia y en qué condiciones.']
+};
+
 const money = value => new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0 }).format(value);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -55,7 +77,7 @@ function renderServicePricing(service) {
         <div class="service-price-heading">${offer.featured ? '<span class="service-price-label">Opción inicial</span>' : ''}<h3>${esc(offer.name)}</h3><p class="service-price-scope">${esc(offer.scope)}</p></div>
         <div class="service-price-figure">${offer.price ? `<span class="service-price-kicker">${offer.unit.includes('desde') ? 'Inversión desde' : 'Precio de lanzamiento'}</span><div class="service-price-amount"><span>S/</span> ${money(offer.price)}</div><span class="service-price-unit">${esc(offer.unit)}</span>${offer.regular > offer.price ? `<p class="service-price-regular">Precio regular <s>S/ ${money(offer.regular)}</s></p>` : ''}` : '<span class="service-price-kicker">Propuesta personalizada</span><div class="service-price-amount service-price-quote">A medida</div>'}</div>
       </div>
-      <div class="service-price-details"><div class="service-price-includes"><strong>Incluye en este alcance</strong><ul>${benefits[offer.name].map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>
+      <div class="service-price-details"><div class="service-price-includes"><strong>Alcance detallado</strong><ul>${benefits[offer.name].map((item, index) => `<li><span class="service-benefit-icon" aria-hidden="true">✓</span><span><b>${esc(item)}</b><small>${esc(benefitDetails[offer.name][index])}</small></span></li>`).join('')}</ul></div>
       ${offer.note ? `<p class="service-price-note"><strong>A tener en cuenta</strong>${esc(offer.note)}</p>` : ''}<a class="service-price-cta${offer.price ? '' : ' is-outline'}" href="#" data-whatsapp="${esc(message)}" data-cta="Cotizar ${esc(offer.name)}">Consultar este servicio <span aria-hidden="true">↗</span></a></div>
     </article>`;
   }).join('');
