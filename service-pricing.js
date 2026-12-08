@@ -20,6 +20,28 @@ const offers = [
   { slug: 'integraciones-automatizaciones', category: 'desarrollo', name: 'Integraciones y CRM', scope: 'Conexiones entre tu web, CRM, pagos u otras herramientas.' }
 ];
 
+const benefits = {
+  'Landing page': ['Hasta 6 secciones', 'Diseño adaptable a móvil', 'Botón de contacto directo'],
+  'Web corporativa': ['Hasta 5 páginas', 'Diseño adaptable a móvil', 'Formulario y acceso a WhatsApp'],
+  'Tienda virtual por WhatsApp': ['Hasta 20 productos iniciales', 'Catálogo para mostrar tu oferta', 'Pedidos enviados a WhatsApp'],
+  'Tienda virtual con pagos': ['Hasta 30 productos iniciales', 'Configuración de una pasarela', 'Pedidos y cobros en línea'],
+  'Rediseño web': ['Nueva propuesta visual', 'Mejoras de navegación', 'Revisión del sitio actual'],
+  'Sistema web a medida': ['Un proceso principal digitalizado', 'Roles de acceso básicos', 'Alcance inicial definido'],
+  'Aula virtual': ['Plataforma educativa inicial', 'Configuración base', 'Preparación para cursos y usuarios'],
+  'Automatización de un proceso': ['Un flujo de trabajo automatizado', 'Conexión de herramientas compatibles', 'Alcance acordado antes de iniciar'],
+  'Hosting web empresarial': ['Alojamiento para tu sitio', 'Configuración inicial del servicio', 'Recursos definidos en la propuesta'],
+  'Correo corporativo': ['Correo con tu propio dominio', 'Una cuenta profesional', 'Configuración según el proveedor'],
+  'Dominio .pe / .edu.pe': ['Registro o renovación por un año', 'Dominio .pe o .edu.pe', 'Revisión de disponibilidad'],
+  'Servidor VPS': ['Servidor virtual de entrada', 'Recursos definidos para el proyecto', 'Escalabilidad según necesidad'],
+  'Mantenimiento web': ['Actualizaciones periódicas', 'Revisión del sitio', 'Trabajo mensual acordado'],
+  'Auditoría SEO técnica': ['Revisión técnica del sitio', 'Hallazgos priorizados', 'Recomendaciones para mejorar'],
+  'SEO técnico mensual': ['Prioridades técnicas acordadas', 'Trabajo mensual delimitado', 'Seguimiento de mejoras'],
+  'Seguridad y desinfección web': ['Diagnóstico del incidente', 'Limpieza según el caso', 'Medidas de refuerzo'],
+  'Migración web o correo': ['Plan de traslado', 'Revisión del origen y destino', 'Coordinación del cambio'],
+  'Optimización de velocidad': ['Diagnóstico de rendimiento', 'Mejoras según la tecnología', 'Prioridades definidas por el estado actual'],
+  'Integraciones y CRM': ['Análisis de herramientas', 'Conexiones según compatibilidad', 'Alcance definido en la propuesta']
+};
+
 const money = value => new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0 }).format(value);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -28,16 +50,16 @@ function renderServicePricing(service) {
   if (!selected.length) return '';
   const cards = selected.map(offer => {
     const message = `Hola, OdiseaCloud. Quiero consultar por ${offer.name}${offer.price ? ` (precio de lanzamiento S/ ${money(offer.price)})` : ''}. ¿Me pueden ayudar a revisar el alcance?`;
-    return `<article class="service-price-card${offer.featured ? ' service-price-card-featured' : ''}">
-      <div class="service-price-label">${offer.featured ? 'Una buena forma de empezar' : 'Alcance referencial'}</div>
+    return `<article class="service-price-card${offer.featured ? ' service-price-card-featured' : ''}">${offer.featured ? '\n      <div class="service-price-label">Para empezar</div>' : ''}
       <h3>${esc(offer.name)}</h3><p class="service-price-scope">${esc(offer.scope)}</p>
-      ${offer.price ? `<div class="service-price-amount"><span>S/</span> ${money(offer.price)} <small>${esc(offer.unit)}</small></div><p class="service-price-regular">Precio regular: <s>S/ ${money(offer.regular)}</s></p>` : '<div class="service-price-amount service-price-quote">Precio a medida</div>'}
+      ${offer.price ? `<div class="service-price-amount"><span>S/</span> ${money(offer.price)} <small>${esc(offer.unit)}</small></div>${offer.regular > offer.price ? `<p class="service-price-regular">Precio regular: <s>S/ ${money(offer.regular)}</s></p>` : ''}` : '<div class="service-price-amount service-price-quote">Precio a medida</div>'}
+      <div class="service-price-includes"><strong>Qué recibes</strong><ul>${benefits[offer.name].map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>
       ${offer.note ? `<p class="service-price-note">${esc(offer.note)}</p>` : ''}<a class="service-price-cta${offer.price ? '' : ' is-outline'}" href="#" data-whatsapp="${esc(message)}" data-cta="Cotizar ${esc(offer.name)}">Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
     </article>`;
   }).join('');
-  const title = selected.length > 1 ? 'Elige cómo quieres empezar' : 'Una inversión clara para empezar';
+  const title = selected.every(offer => !offer.price) ? 'Definimos el alcance contigo' : selected.length > 1 ? 'Elige cómo quieres empezar' : 'Una inversión clara para empezar';
   return `<section class="section service-pricing-section" id="precios-servicio" aria-labelledby="service-pricing-title"><div class="container service-pricing-layout">
-    <div class="service-pricing-copy"><span class="section-badge">Precio de lanzamiento</span><h2 id="service-pricing-title">${title}</h2>
+    <div class="service-pricing-copy"><span class="section-badge">${selected.some(offer => offer.price) ? 'Precios y alcance' : 'Alcance a medida'}</span><h2 id="service-pricing-title">${title}</h2>
       <p>Te mostramos un punto de partida y qué incluye. Antes de comenzar confirmamos contigo el alcance, los plazos y cualquier costo de terceros.</p><p>Precios en soles peruanos (PEN). Si nos escribes desde otro país de Latinoamérica, confirmamos la moneda y la forma de pago en tu propuesta.</p>
       <div class="service-pricing-assurance"><span aria-hidden="true">✓</span><span>La propuesta final deja claros los entregables y costos antes de contratar.</span></div>
     </div><div class="service-pricing-cards">${cards}</div>

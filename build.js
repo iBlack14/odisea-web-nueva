@@ -64,6 +64,14 @@ function ensureServicePricing(html, service) {
     html = html.replace('</head>', `<script type="application/ld+json">\n${JSON.stringify(schema).replace(/</g, '\\u003c')}\n</script>\n</head>`);
   }
   if (html.includes('id="precios-servicio"')) {
+    const pricingSection = /<section\b(?=[^>]*class="[^"]*\bservice-pricing-section\b)[^>]*>[\s\S]*?<\/section>/;
+    const existing = html.match(pricingSection);
+    if (existing) {
+      let updated = renderServicePricing(service);
+      const order = existing[0].match(/data-service-order="[^"]+"/);
+      if (order) updated = updated.replace('<section class=', `<section ${order[0]} class=`);
+      html = html.replace(pricingSection, () => updated);
+    }
     const currencyNote = '<p>Precios en soles peruanos (PEN). Si nos escribes desde otro país de Latinoamérica, confirmamos la moneda y la forma de pago en tu propuesta.</p>';
     if (!html.includes(currencyNote)) html = html.replace('<div class="service-pricing-assurance">', `${currencyNote}<div class="service-pricing-assurance">`);
     return html;
