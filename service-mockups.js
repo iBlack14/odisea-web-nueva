@@ -39,5 +39,17 @@ function mockup(type, icon) {
   return frame(`<div class="cat-dashboard"><aside>${icon('layers')}<i></i><i></i><i></i></aside><div><div class="cat-dash-title"><b>${type === 'chart' ? 'Tu crecimiento, visible.' : 'Una visión de tu negocio.'}</b><span>Este mes ↗</span></div><div class="cat-dash-stats"><div><small>${type === 'chart' ? 'Visibilidad' : 'Proyectos'}</small><b>${type === 'chart' ? '+24%' : '24'}</b></div><div><small>Actividad</small><b>128</b></div><div><small>En progreso</small><b>08</b></div></div>${bars}</div></div>`);
 }
 
+function redesignDemo() {
+  return `<div class="redesign-demo">
+    <div class="redesign-browser-bar"><span class="redesign-dots"><i></i><i></i><i></i></span><span class="redesign-address">tuempresa.pe</span><span class="redesign-browser-action">↗</span></div>
+    <div class="redesign-stage">
+      <div class="redesign-site redesign-before"><div class="redesign-old-nav"><b>EMPRESA</b><span>Inicio &nbsp; Servicios &nbsp; Contacto</span></div><div class="redesign-old-hero"><span class="redesign-old-image"></span><div><small>BIENVENIDOS</small><b>Somos tu mejor opción</b><i></i><i></i><i></i></div></div><div class="redesign-old-cards"><span></span><span></span><span></span></div></div>
+      <div class="redesign-site redesign-after"><div class="redesign-new-nav"><b>norte<span>.</span></b><span>Servicios &nbsp; Nosotros &nbsp; Proyectos</span><em>Conversemos ↗</em></div><div class="redesign-new-hero"><div><small>ESTRATEGIA DIGITAL PARA CRECER</small><b>Una web que<br><span>habla por tu marca.</span></b><p>Diseño claro, contenido con propósito y una experiencia pensada para tus clientes.</p><em>Explorar servicios ↗</em></div><div class="redesign-new-art"><i></i><i></i><i></i></div></div><div class="redesign-new-cards"><span><b>01</b>Más claridad</span><span><b>02</b>Mejor navegación</span><span><b>03</b>Lista para móvil</span></div></div>
+      <div class="redesign-scan" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="redesign-timeline"><span class="redesign-phase">Antes</span><span class="redesign-progress"><i></i></span><span class="redesign-phase">Después</span></div>
+  </div>`;
+}
 
-module.exports = { details, mockup };
+
+module.exports = { details, mockup, redesignDemo };

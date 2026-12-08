@@ -502,7 +502,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
         </div>` : ''}
         </div>
         ${service.slug === 'dominios' ? renderDomainPanel(getSvgIcon) : `        <div class="service-intro-art">
-          <div aria-hidden="true">${serviceMockups.mockup(serviceMockups.details[service.slug][1], getSvgIcon)}</div>
+          <div aria-hidden="true">${service.slug === 'rediseno-web' ? serviceMockups.redesignDemo() : serviceMockups.mockup(serviceMockups.details[service.slug][1], getSvgIcon)}</div>
           <div class="service-mock-caption"><span>${serviceMockups.details[service.slug][2]}</span><span>${serviceMockups.details[service.slug][3]}</span></div>
           <small class="service-mock-note">Vista ilustrativa · Adaptamos la solución a tu proyecto</small>
         </div>`}
@@ -756,6 +756,9 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     html = html.replace('<body class="service-mock-page">', '<body class="service-mock-page systems-web-page">');
     html = html.replace(/<main>[\s\S]*?<\/main>/, renderSystemsPage(service, related, getSvgIcon, renderTech));
     html = html.replace('</head>', '<link rel="stylesheet" href="../../assets/css/sistemas-web.css">\n<script src="../../assets/js/sistemas-web.js" defer></script>\n</head>');
+  }
+  if (service.slug === 'rediseno-web') {
+    html = html.replace('</head>', '<link rel="stylesheet" href="../../assets/css/rediseno-demo.css">\n<script src="../../assets/js/rediseno-demo.js" defer></script>\n</head>');
   }
 
   // Si el servicio cuenta con arquitectura y diseño UI premium especializado, conservar su implementación
