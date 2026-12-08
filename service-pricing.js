@@ -50,11 +50,13 @@ function renderServicePricing(service) {
   if (!selected.length) return '';
   const cards = selected.map(offer => {
     const message = `Hola, OdiseaCloud. Quiero consultar por ${offer.name}${offer.price ? ` (precio de lanzamiento S/ ${money(offer.price)})` : ''}. ¿Me pueden ayudar a revisar el alcance?`;
-    return `<article class="service-price-card${offer.featured ? ' service-price-card-featured' : ''}">${offer.featured ? '\n      <div class="service-price-label">Para empezar</div>' : ''}
-      <h3>${esc(offer.name)}</h3><p class="service-price-scope">${esc(offer.scope)}</p>
-      ${offer.price ? `<div class="service-price-amount"><span>S/</span> ${money(offer.price)} <small>${esc(offer.unit)}</small></div>${offer.regular > offer.price ? `<p class="service-price-regular">Precio regular: <s>S/ ${money(offer.regular)}</s></p>` : ''}` : '<div class="service-price-amount service-price-quote">Precio a medida</div>'}
-      <div class="service-price-includes"><strong>Qué recibes</strong><ul>${benefits[offer.name].map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>
-      ${offer.note ? `<p class="service-price-note">${esc(offer.note)}</p>` : ''}<a class="service-price-cta${offer.price ? '' : ' is-outline'}" href="#" data-whatsapp="${esc(message)}" data-cta="Cotizar ${esc(offer.name)}">Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
+    return `<article class="service-price-card${offer.featured ? ' service-price-card-featured' : ''}">
+      <div class="service-price-top">
+        <div class="service-price-heading">${offer.featured ? '<span class="service-price-label">Opción inicial</span>' : ''}<h3>${esc(offer.name)}</h3><p class="service-price-scope">${esc(offer.scope)}</p></div>
+        <div class="service-price-figure">${offer.price ? `<span class="service-price-kicker">${offer.unit.includes('desde') ? 'Inversión desde' : 'Precio de lanzamiento'}</span><div class="service-price-amount"><span>S/</span> ${money(offer.price)}</div><span class="service-price-unit">${esc(offer.unit)}</span>${offer.regular > offer.price ? `<p class="service-price-regular">Precio regular <s>S/ ${money(offer.regular)}</s></p>` : ''}` : '<span class="service-price-kicker">Propuesta personalizada</span><div class="service-price-amount service-price-quote">A medida</div>'}</div>
+      </div>
+      <div class="service-price-details"><div class="service-price-includes"><strong>Incluye en este alcance</strong><ul>${benefits[offer.name].map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>
+      ${offer.note ? `<p class="service-price-note"><strong>A tener en cuenta</strong>${esc(offer.note)}</p>` : ''}<a class="service-price-cta${offer.price ? '' : ' is-outline'}" href="#" data-whatsapp="${esc(message)}" data-cta="Cotizar ${esc(offer.name)}">Consultar este servicio <span aria-hidden="true">↗</span></a></div>
     </article>`;
   }).join('');
   const title = selected.every(offer => !offer.price) ? 'Definimos el alcance contigo' : selected.length > 1 ? 'Elige cómo quieres empezar' : 'Una inversión clara para empezar';
