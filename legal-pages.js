@@ -21,9 +21,9 @@ module.exports = ({renderHeader, renderFooter, renderHeadAnalytics}) => {
       <h2>4. Confidencialidad y seguridad de la información</h2><p>Tratamos las credenciales de acceso, bases de datos, claves de servidores y detalles comerciales de nuestros clientes con estricta reserva y secreto profesional. La información técnica compartida se utiliza exclusivamente para la ejecución de los servicios contratados y nunca se comparte con terceros.</p>
       <h2>5. Alcance, modificaciones y servicios de terceros</h2><p>Las funciones incluidas son las descritas en la propuesta aceptada. Nuevas funciones, integraciones adicionales o cambios de alcance se cotizan y programan de mutuo acuerdo. En el caso de hosting, servidores, registros de dominios o pasarelas de pago externas, aplican las políticas de renovación y disponibilidad de los respectivos proveedores técnicos.</p>
       <h2>6. Consultas, atención y reclamaciones</h2><p>Para resolver cualquier consulta sobre el estado de tu servicio o ejercer tus derechos, comunícate por nuestros canales de <a href="../contacto/">contacto</a> o utiliza nuestro <a href="../libro-de-reclamaciones/">Libro de Reclamaciones</a> conforme a la legislación peruana.</p>`],
-    cookies: ['Política de cookies', `<p>El sitio utiliza recursos necesarios para mostrar las páginas y facilitar la navegación. El Libro de Reclamaciones puede utilizar una cookie de sesión para proteger el envío del formulario; no se usa con fines publicitarios.</p>
+    cookies: ['Política de cookies', `<p>El sitio utiliza recursos necesarios para mostrar las páginas y facilitar la navegación, además de Google Analytics 4 para medir su uso. El Libro de Reclamaciones puede utilizar una cookie de sesión para proteger el envío del formulario; no se usa con fines publicitarios.</p>
       <h2>Preferencias y almacenamiento local</h2><p>Los elementos de navegación pueden mantener su estado mientras usas la página. El formulario de reclamaciones conserva temporalmente en la pestaña un identificador de envío para evitar duplicar una solicitud si necesitas reintentar.</p>
-      <h2>Analítica y publicidad</h2><p>Esta versión no tiene un identificador de Google Analytics configurado ni incorpora píxeles publicitarios. Si se incorporan tecnologías no esenciales, se deberá informar su finalidad y habilitar la elección correspondiente antes de su uso.</p>
+      <h2>Analítica y publicidad</h2><p>Utilizamos Google Analytics 4 para conocer las visitas y el uso del sitio. Su identificador de medición es G-Q2XZR2ZQEZ. Google Analytics puede almacenar cookies y procesar datos de navegación. No incorporamos píxeles publicitarios.</p>
       <h2>Control desde tu navegador</h2><p>Puedes revisar, eliminar o bloquear cookies y datos del sitio en las opciones de tu navegador. Bloquear las cookies de sesión puede impedir el envío del formulario. Consulta también nuestra <a href="../privacidad/">Política de privacidad</a>.</p>`],
     'libro-de-reclamaciones': ['Libro de Reclamaciones', `<p>Nombre comercial: <strong>OdiseaCloud</strong> · Lima, Perú.</p><div id="provider-details"></div>
       <p>Registra tu reclamo o queja sobre un producto, servicio o la atención recibida. La respuesta se realizará en un plazo máximo de <strong>15 días hábiles improrrogables</strong>. Presentar una reclamación no impide acudir a otras vías ni requiere una conformidad previa con la respuesta del proveedor.</p>
@@ -71,7 +71,7 @@ module.exports = ({renderHeader, renderFooter, renderHeadAnalytics}) => {
     },
     cookies: {
       seoTitle: 'Política de cookies y navegación | OdiseaCloud Perú',
-      seoDescription: 'Información sobre el uso de cookies técnicas de sesión y almacenamiento local en OdiseaCloud. Sin rastreadores publicitarios ni venta de datos.',
+      seoDescription: 'Información sobre cookies técnicas y el uso de Google Analytics 4 en OdiseaCloud. Sin rastreadores publicitarios ni venta de datos.',
       seoKeywords: 'política de cookies odiseacloud, cookies técnicas, privacidad navegador'
     },
     'libro-de-reclamaciones': {

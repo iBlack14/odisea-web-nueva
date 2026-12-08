@@ -80,9 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
       page_path: window.location.pathname,
       ...params
     };
-    window.dataLayer.push(payload);
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, params);
+    } else {
+      window.dataLayer.push(payload);
     }
   }
   window.odiseaTrackEvent = trackEvent;
