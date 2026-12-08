@@ -1,19 +1,19 @@
 // Progressive enhancement: content stays visible if animations are unavailable.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (reduced.matches || !('IntersectionObserver' in window) || !window.Motion?.animate) return;
   const running = new Set();
   const reveal = (element, delay = 0) => {
     if (reduced.matches || !element.getClientRects().length) return;
     // Preserve transforms used by device mockups and floating illustrations.
     const transform = getComputedStyle(element).transform;
     const base = transform === 'none' ? '' : transform;
-    const animation = element.animate([
-      { opacity: 0, transform: `translateY(36px) ${base}` },
-      { opacity: 1, transform: `translateY(0) ${base}` }
-    ], { duration: 900, delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    const animation = Motion.animate(element, {
+      opacity: [0, 1],
+      transform: [`translateY(36px) ${base}`, `translateY(0) ${base}`]
+    }, { duration: .9, delay: delay / 1000, ease: [.22, 1, .36, 1] });
     running.add(animation);
-    animation.finished.catch(() => {}).finally(() => running.delete(animation));
+    animation.then(() => running.delete(animation), () => running.delete(animation));
   };
   const hero = document.querySelector('main > section:first-of-type') || document.querySelector('main > :first-child');
   // These pages already have dedicated hero entrance effects.

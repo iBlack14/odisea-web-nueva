@@ -8,7 +8,11 @@ output/
 mockups/
 
 # Configuración de agentes y MCP local
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/motion*/
+.claude/
 .mcp.json
 
 # Registros, temporales y auditorías locales

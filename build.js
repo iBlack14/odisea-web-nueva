@@ -395,6 +395,7 @@ function renderFooter(relativePath = '') {
   <script src="${relativePath}assets/js/config.js"></script>
   <script src="${relativePath}assets/js/main.js"></script>
   <script src="${relativePath}assets/js/floating-contact.js" defer></script>
+  <script src="${relativePath}assets/js/vendor/motion.js" defer></script>
   <script src="${relativePath}assets/js/page-motion.js?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'assets/js/page-motion.js'))).digest('hex').slice(0, 10)}" defer></script>
   `;
 }

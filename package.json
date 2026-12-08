@@ -4,6 +4,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "node server.js",
+    "prebuild": "node scripts/copy-motion.cjs",
     "build": "node build.js",
     "audit:seo": "node scripts/audit-seo.cjs",
     "start": "node server.js"
@@ -13,6 +14,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "motion": "^15.0.2",
     "stitch-mcp": "^1.3.2"
   }
 }

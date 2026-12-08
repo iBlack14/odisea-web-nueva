@@ -8,6 +8,10 @@
       "env": {
         "GOOGLE_CLOUD_PROJECT": "gen-lang-client-0326829183"
       }
+    },
+    "motion": {
+      "type": "http",
+      "url": "https://mcp.motion.dev"
     }
   }
 }
