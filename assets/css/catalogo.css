@@ -161,6 +161,45 @@
 .service-mock-page .service-intro-grid,.service-mock-page .service-intro-grid.mascot-on-left {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;}.service-mock-page .service-intro-grid > * {min-width:0;}.service-mock-page .service-intro-art {height:auto;max-width:none;display:block;order:initial;padding:32px 18px 42px;background:radial-gradient(ellipse,#dceaff,#edf4fc88 65%,transparent 75%);}.service-mock-page .service-intro-art .cat-window {width:100%;box-shadow:0 24px 55px -20px #163d7544;border-radius:14px;}.service-mock-page .cat-window-bar {height:32px;}.service-mock-page .cat-window-bar > span {font-size:9px;}.service-mock-caption {display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:.67rem;color:#6380a5;}.service-mock-caption span {padding:6px 10px;background:#ffffffb0;border:1px solid #dce7f6;border-radius:6px;}.service-mock-note {display:block;text-align:center;color:#889bb3;font-size:.6rem;margin-top:14px;}
 @media(max-width:1000px) {.service-mock-page .service-intro-grid,.service-mock-page .service-intro-grid.mascot-on-left {grid-template-columns:minmax(0,1fr);gap:24px;}.service-mock-page .service-intro-art {width:100%;max-width:600px;margin:auto;}.service-mock-page .service-intro-copy .section-subtitle {text-align:inherit;}.cat-journey-steps {gap:18px;}.cat-journey-steps > li {padding:22px;}.cat-journey-steps > li:not(:last-child)::after {right:-18px;width:17px;}.cat-next-step .container {gap:28px;}}
 @media(max-width:700px) {.cat-journey {padding:48px 0;}.cat-journey-steps {grid-template-columns:minmax(0,1fr);gap:22px;}.cat-journey-steps > li {display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;padding:24px;}.cat-step-number {width:38px;height:38px;margin:0;}.cat-journey-steps > li:not(:last-child)::after {content:'↓';right:auto;left:34px;top:auto;bottom:-22px;height:21px;}.cat-next-step {padding:40px 0;}.cat-next-step .container {flex-direction:column;align-items:stretch;gap:28px;}.cat-next-actions {align-items:stretch;}.cat-next-actions .btn {justify-content:center;white-space:normal;text-align:center;}.service-mock-page .service-intro-art {padding:20px 0 28px;}}
+
+/* Visual polish: the previews should feel like small product screens, not flat cards. */
+.catalog-page .cat-card-preview,
+.service-related-preview {
+  background-image: radial-gradient(circle at 18% 12%, #ffffffc9 0 1px, transparent 2px), linear-gradient(135deg, #eef5ff 0%, #e7effb 100%);
+  background-size: 18px 18px, auto;
+}
+.catalog-page .cat-card-preview::before,
+.service-related-preview::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #ffffff8c;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.service-related-preview { position: relative; }
+.catalog-page .cat-card-preview > div,
+.service-related-preview > div { position: relative; z-index: 1; }
+.catalog-page .cat-card-preview .cat-window,
+.service-related-preview .cat-window {
+  border-color: #cbd9ec;
+  border-radius: 12px;
+  box-shadow: 0 18px 30px -14px #173b795c, 0 2px 0 #ffffff;
+}
+.catalog-page .cat-window-bar,
+.service-related-preview .cat-window-bar { height: 28px; background: linear-gradient(#ffffff, #f4f7fb); }
+.catalog-page .cat-window-bar > span,
+.service-related-preview .cat-window-bar > span { letter-spacing: .02em; }
+.catalog-page .cat-card:hover .cat-card-preview { background-position: 4px 4px, 0 0; }
+.catalog-page .preview-shop { background-image: radial-gradient(circle at 18% 12%, #ffffffd9 0 1px, transparent 2px), linear-gradient(135deg, #f7f0e9, #ece7e5); }
+.catalog-page .preview-redesign { background-image: radial-gradient(circle at 18% 12%, #ffffffc9 0 1px, transparent 2px), linear-gradient(135deg, #f3effb, #e9e8f4); }
+.catalog-page .preview-security { background-image: radial-gradient(circle at 18% 12%, #ffffffc9 0 1px, transparent 2px), linear-gradient(135deg, #ebf8f3, #e6f0ef); }
+.catalog-page .preview-vps { background-image: radial-gradient(circle at 18% 12%, #ffffff3b 0 1px, transparent 2px), linear-gradient(135deg, #dce7f6, #d5deed); }
+
+@media (max-width: 600px) {
+  .catalog-page .cat-card-preview::before,
+  .service-related-preview::before { inset: 10px; }
+}
 /* Dense boards and console logs stay inside the miniature catalog viewport. */
 :is(.cat-card-preview,.service-related-preview) .cat-project-board {padding:4cqw;}
 :is(.cat-card-preview,.service-related-preview) .cat-project-board > header {margin-bottom:3cqw;}

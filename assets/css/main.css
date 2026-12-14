@@ -1937,6 +1937,31 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   color: #059669; /* Verde esmeralda / Entregables */
 }
 
+/* Portfolio refresh: make each project read as a designed case study. */
+body:has(.portfolio-grid) main > .section-soft-blue { position:relative; overflow:hidden; background:radial-gradient(circle at 82% 20%,#d8eaff 0 2px,transparent 3px),radial-gradient(circle at 12% 80%,#dcefe8 0 1px,transparent 2px),linear-gradient(135deg,#f6f9fe 0%,#edf4ff 58%,#f8fbff 100%); background-size:26px 26px,19px 19px,auto; }
+body:has(.portfolio-grid) main > .section-soft-blue::after { content:""; position:absolute; width:340px; height:340px; right:-150px; top:-170px; border:1px solid #ffffffa8; border-radius:50%; box-shadow:0 0 0 28px #ffffff4a,0 0 0 56px #ffffff24; pointer-events:none; }
+body:has(.portfolio-grid) .portfolio-grid { align-items:stretch; gap:28px; }
+body:has(.portfolio-grid) .portfolio-card { position:relative; border-radius:20px; border-color:#dbe5f1; box-shadow:0 12px 30px #18385c0d; }
+body:has(.portfolio-grid) .portfolio-card::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px #ffffff55; pointer-events:none; }
+body:has(.portfolio-grid) .portfolio-img-wrapper { padding:13px 13px 0; aspect-ratio:auto; background:linear-gradient(145deg,#e8f0fb,#d9e6f5); }
+body:has(.portfolio-grid) .portfolio-img { display:block; aspect-ratio:16 / 10; border-radius:13px 13px 0 0; object-fit:cover; box-shadow:0 7px 18px #153c7420; }
+body:has(.portfolio-grid) .portfolio-category-tag { top:25px; left:25px; padding:7px 11px; border-radius:8px; background:#0d234ddd; color:#b9d5ff; font-size:.66rem; letter-spacing:.08em; }
+body:has(.portfolio-grid) .portfolio-body { padding:24px 26px 26px; }
+body:has(.portfolio-grid) .portfolio-sector { color:#487ec3; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+body:has(.portfolio-grid) .portfolio-title { font-size:1.28rem; letter-spacing:-.035em; }
+body:has(.portfolio-grid) .portfolio-case-study { background:linear-gradient(145deg,#f8fbff,#f3f7fc); border-color:#e0e9f4; border-radius:12px; padding:14px; gap:11px; }
+body:has(.portfolio-grid) .case-study-block + .case-study-block { padding-top:10px; border-top:1px solid #e5edf6; }
+body:has(.portfolio-grid) .case-study-label { font-size:.68rem; letter-spacing:.07em; }
+body:has(.portfolio-grid) .case-study-block p { font-size:.81rem; line-height:1.6; }
+body:has(.portfolio-grid) .portfolio-tag { border:1px solid #dce8f8; border-radius:7px; background:#f2f7ff; }
+body:has(.portfolio-grid) .portfolio-btn { border-radius:10px; }
+
+@media (max-width:700px) {
+  body:has(.portfolio-grid) .portfolio-img-wrapper { padding:10px 10px 0; }
+  body:has(.portfolio-grid) .portfolio-category-tag { top:20px; left:20px; }
+  body:has(.portfolio-grid) .portfolio-body { padding:22px 20px 22px; }
+}
+
 /* ==========================================================================
    METADATOS DE SERVICIO (Público objetivo y Qué recibe)
    ========================================================================== */
