@@ -1104,17 +1104,66 @@ console.log(`✅ Generada página Nosotros: /nosotros/`);
 // 4. Generación de Página Portafolio (/portafolio/)
 const portafolioDir = path.join(__dirname, 'portafolio');
 fs.mkdirSync(portafolioDir, { recursive: true });
+function renderPortfolioPreview(project) {
+  const domain = new URL(project.url).hostname;
+  const screenshot = `<img src="..${project.image}" width="1440" height="${project.imageHeight}" alt="${project.imageAlt}" loading="lazy" decoding="async">`;
+
+  if (project.device === 'browser') {
+    const mobile = project.mobilePreview;
+    return `<figure class="client-project-stage client-project-showcase">
+      <div class="client-project-browser">
+        <div class="client-project-browser-bar">
+          <span class="client-project-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="client-project-address">${domain}</span>
+        </div>
+        ${screenshot}
+      </div>${mobile ? `
+      <div class="client-project-mobile">
+        <div class="client-project-mobile-header">Consulta de viaje</div>
+        <img src="..${mobile.image}" width="${mobile.width}" height="${mobile.height}" alt="${mobile.alt}" loading="lazy" decoding="async">
+      </div>` : ''}
+    </figure>`;
+  }
+
+  return `<figure class="client-project-stage">
+    <div class="client-project-device">
+      <div class="client-project-screen">${screenshot}</div>
+      <div class="client-project-hardware" aria-hidden="true"></div>
+    </div>
+    <figcaption>${domain}</figcaption>
+  </figure>`;
+}
+
+const portfolioClients = data.portfolioClients.map(project => `
+  <article class="portfolio-card client-project client-project--${project.device}" id="${project.id}" data-category="${project.category}">
+    ${renderPortfolioPreview(project)}
+    <div class="client-project-copy">
+      <div class="client-project-heading">
+        <p class="client-project-service">${project.service}</p>
+        <h3>${project.name}</h3>
+      </div>
+      <p class="client-project-description">${project.description}</p>${project.features?.length ? `
+      <ul class="client-project-features">${project.features.map(feature => `<li>${feature}</li>`).join('')}</ul>` : ''}
+      <div class="client-project-actions">${project.linkLabel ? `
+        <a class="client-project-live" href="${project.url}">${project.linkLabel} <span aria-hidden="true">↗</span></a>` : ''}
+        <a class="client-project-quote" href="../contacto/" data-whatsapp="${project.whatsappMsg}" data-cta="${project.quoteLabel}">${project.quoteLabel}</a>
+      </div>
+    </div>
+  </article>
+`).join('');
+
 const portafolioHtml = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portafolio de proyectos web y sistemas | OdiseaCloud</title>
-  <meta name="description" content="Explora proyectos reales de páginas web, tiendas virtuales, aulas virtuales y sistemas desarrollados por OdiseaCloud para empresas e instituciones.">
+  <meta name="description" content="Conoce el sitio web de Transportes Huancas, el aula virtual de TMARC Académico y el servicio de hosting de CIARD en el portafolio de OdiseaCloud.">
   <meta name="keywords" content="portafolio desarrollo web, proyectos tiendas virtuales, casos de éxito aulas virtuales, odiseacloud">
   <link rel="canonical" href="https://odiseacloud.com/portafolio/">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
   ${renderHeadAnalytics()}
 </head>
 <body>
@@ -1123,28 +1172,27 @@ const portafolioHtml = `<!DOCTYPE html>
 
   <main>
     <!-- HERO PORTAFOLIO -->
-    <section class="section section-soft-blue" style="padding: 72px 0 56px 0;">
-      <div class="container container-narrow" style="text-align: center;">
-        <span class="section-badge">Casos y Desarrollos</span>
-        <h1 style="margin-bottom: 20px;">Proyectos que reflejan nuestro trabajo</h1>
-        <p class="section-subtitle">
-          Ejemplos de soluciones digitales, tecnologías aplicadas y entregables posibles para distintos tipos de negocio.
-        </p>
+    <section class="portfolio-intro">
+      <div class="container portfolio-intro-inner">
+        <h1>Portafolio de proyectos</h1>
+        <p>Explora casos de hosting, aulas virtuales, desarrollo web y comercio electrónico.</p>
       </div>
     </section>
 
     <!-- LISTADO DE PROYECTOS CON FILTROS -->
-    <section class="section">
+    <section class="section portfolio-projects" aria-labelledby="portfolio-projects-title">
       <div class="container">
-        <div class="filter-tabs">
-          <button class="filter-btn active" data-filter="all">Todos los proyectos</button>
-          <button class="filter-btn" data-filter="aulas-virtuales">Aulas Virtuales</button>
-          <button class="filter-btn" data-filter="tiendas-virtuales">Comercio Electrónico</button>
-          <button class="filter-btn" data-filter="desarrollo-web">Desarrollo Web</button>
-          <button class="filter-btn" data-filter="rediseno-web">Rediseño Web</button>
+        <h2 class="sr-only" id="portfolio-projects-title">Proyectos por servicio</h2>
+        <div class="filter-tabs" role="group" aria-label="Filtrar proyectos por servicio">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos los proyectos</button>
+          <button type="button" class="filter-btn" data-filter="hosting-web" aria-pressed="false">Hosting Web</button>
+          <button type="button" class="filter-btn" data-filter="aulas-virtuales" aria-pressed="false">Aulas Virtuales</button>
+          <button type="button" class="filter-btn" data-filter="tiendas-virtuales" aria-pressed="false">Comercio Electrónico</button>
+          <button type="button" class="filter-btn" data-filter="desarrollo-web" aria-pressed="false">Desarrollo Web</button>
+          <button type="button" class="filter-btn" data-filter="rediseno-web" aria-pressed="false">Rediseño Web</button>
         </div>
 
-        <div class="portfolio-grid">
+        <div class="portfolio-grid">${portfolioClients.trimEnd()}
           ${data.portfolio.map(p => `
             <div class="portfolio-card" data-category="${p.category}">
               <div class="portfolio-img-wrapper">

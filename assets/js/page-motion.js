@@ -38,49 +38,58 @@
       if (cards.length) {
         const heading = section.querySelector('.section-header, .cat-section-heading, .cat-journey-heading, .latam-heading');
         if (heading) observer.observe(heading);
-        cards.forEach(card => observer.observe(card));
+        cards.filter(card => !card.querySelector('[data-service-demo]')).forEach(card => observer.observe(card));
       } else {
         const content = section.querySelector('.container');
         if (content) observer.observe(content);
       }
     });
   }
-  // Continuous miniature motion runs only while the preview is on screen.
-  const ambient = new IntersectionObserver(entries => entries.forEach(entry => {
-    entry.target.classList.toggle('motion-in-view', entry.isIntersecting && !document.hidden);
-  }), { threshold: .12 });
-  const previews = [...document.querySelectorAll('.cat-card-preview, .service-related-preview')];
-  const sections = new Set(previews.map(preview => preview.closest('section')).filter(Boolean));
-  sections.forEach(section => {
-    const container = section.querySelector('.container') || section;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'card-motion-control';
-    button.textContent = 'Pausar animaciones';
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      const paused = section.classList.toggle('cards-motion-paused');
-      button.setAttribute('aria-pressed', String(paused));
-      button.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
-    });
-    const grid = container.querySelector('.services-grid, .service-related-grid');
-    if (grid) grid.before(button);
-  });
-  previews.forEach(preview => ambient.observe(preview));
-  document.addEventListener('visibilitychange', () => {
-    previews.forEach(preview => {
-      preview.classList.remove('motion-in-view');
-      if (!document.hidden) { ambient.unobserve(preview); ambient.observe(preview); }
-    });
-  });
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
     observer.disconnect();
-    ambient.disconnect();
-    previews.forEach(preview => preview.classList.remove('motion-in-view'));
     running.forEach(animation => animation.cancel());
     running.clear();
   });
   // Restoring browser history should never replay or leave an interrupted fade.
   addEventListener('pagehide', () => running.forEach(animation => animation.cancel()));
+})();
+
+(() => {
+  const demos = [...document.querySelectorAll('[data-service-demo]')];
+  if (!demos.length || !('IntersectionObserver' in window)) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle('motion-in-view', isIntersecting && !document.hidden && !reduced.matches);
+    });
+  }, { threshold: .2 });
+
+  document.querySelectorAll('.catalog-page .services-grid, .service-related-grid').forEach(grid => {
+    if (!grid.querySelector('[data-service-demo]')) return;
+
+    const section = grid.closest('section');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card-motion-control';
+    button.textContent = 'Pausar animaciones';
+    button.addEventListener('click', () => {
+      const paused = section.classList.toggle('cards-motion-paused');
+      button.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    });
+    grid.before(button);
+  });
+
+  function updateObservation() {
+    observer.disconnect();
+    demos.forEach(demo => {
+      demo.classList.remove('motion-in-view');
+      if (!document.hidden && !reduced.matches) observer.observe(demo);
+    });
+  }
+
+  document.addEventListener('visibilitychange', updateObservation);
+  reduced.addEventListener('change', updateObservation);
+  updateObservation();
 })();

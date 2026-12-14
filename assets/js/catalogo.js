@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  showCards(cards);
   buttons.forEach(button => button.addEventListener('click', () => {
     const category = button.dataset.filter;
     buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));

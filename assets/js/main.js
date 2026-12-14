@@ -155,8 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(button => {
+        const selected = button === btn;
+        button.classList.toggle('active', selected);
+        if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(selected));
+      });
       const targetCategory = btn.getAttribute('data-filter');
 
       filterItems.forEach(item => {

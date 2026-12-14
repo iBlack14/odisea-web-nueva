@@ -1297,6 +1297,60 @@
       "seoKeywords": "auditoría seo técnico perú, posicionamiento google técnico, schema sitemap, odiseacloud"
     }
   ],
+  "portfolioClients": [
+    {
+      "id": "ciard",
+      "name": "CIARD",
+      "category": "hosting-web",
+      "service": "Hosting web",
+      "description": "Alojamos el sitio institucional del Centro Internacional de Arbitraje, Resolución de Conflictos y Dispute Boards.",
+      "url": "https://ciard.com.pe/",
+      "linkLabel": "Visitar sitio web",
+      "image": "/assets/images/portfolio-ciard-captura.jpg",
+      "imageAlt": "Portada pública de CIARD con la navegación de servicios y transparencia",
+      "imageHeight": 780,
+      "device": "monitor",
+      "quoteLabel": "Cotizar hosting",
+      "whatsappMsg": "Hola, OdiseaCloud. Vi el caso de hosting de CIARD y quisiera cotizar el alojamiento de mi sitio web."
+    },
+    {
+      "id": "tmarc",
+      "name": "TMARC Académico",
+      "category": "aulas-virtuales",
+      "service": "Aula virtual",
+      "description": "Aula virtual de TMARC para formación y capacitación, con catálogo público de programas, fichas de cursos y acceso para estudiantes.",
+      "features": ["Catálogo de cursos", "Filtros por categoría y precio", "Acceso e inscripción"],
+      "url": "https://academico.tmarc.pe/",
+      "linkLabel": "Visitar aula virtual",
+      "image": "/assets/images/portfolio-tmarc-cursos.jpg",
+      "imageAlt": "Catálogo público de TMARC Académico con filtros y programas de especialización",
+      "imageHeight": 900,
+      "device": "laptop",
+      "quoteLabel": "Cotizar aula virtual",
+      "whatsappMsg": "Hola, OdiseaCloud. Vi TMARC Académico y quisiera cotizar un aula virtual para mi institución."
+    },
+    {
+      "id": "transportes-huancas",
+      "name": "Transportes Huancas",
+      "category": "desarrollo-web",
+      "service": "Desarrollo web",
+      "description": "Sitio web para una empresa de transporte de pasajeros que opera entre Piura, Chiclayo y Huarmaca. Permite explorar las rutas, conocer la flota y solicitar una cotización por WhatsApp.",
+      "features": ["Páginas por ruta", "Presentación de la flota", "Formulario de consulta de viajes"],
+      "url": "https://transporteshuancas.com/",
+      "image": "/assets/images/portfolio-transportes-huancas.jpg",
+      "imageAlt": "Portada de Transportes Huancas con un vehículo de su flota y las principales rutas del norte del Perú",
+      "imageHeight": 780,
+      "device": "browser",
+      "mobilePreview": {
+        "image": "/assets/images/portfolio-transportes-huancas-movil.jpg",
+        "alt": "Formulario móvil de Transportes Huancas para elegir origen, destino, fecha y cantidad de pasajeros",
+        "width": 390,
+        "height": 570
+      },
+      "quoteLabel": "Cotizar una web",
+      "whatsappMsg": "Hola, OdiseaCloud. Vi el proyecto de Transportes Huancas y quisiera cotizar una página web para mi empresa."
+    }
+  ],
   "portfolio": [
     {
       "id": "aula-virtual",

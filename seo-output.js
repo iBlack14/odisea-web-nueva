@@ -7,6 +7,8 @@ module.exports = function finalizeSeo(urls) {
   const assets = ['assets/css/main.css', 'assets/css/catalogo.css', 'assets/js/main.js', 'assets/js/catalogo.js', 'assets/js/page-motion.js', 'assets/css/domain-panel.css', 'assets/js/domain-search.js', 'assets/css/service-sections.css', 'assets/css/service-pricing.css', 'assets/css/desarrollo-web.css', 'assets/css/sistemas-web.css', 'assets/js/sistemas-web.js', 'assets/js/floating-contact.js'];
   assets.push('assets/js/about-slider.js');
   assets.push('assets/css/card-motion.css');
+  assets.push('assets/css/service-mockups.css');
+  assets.push('assets/css/portfolio.css');
   assets.push('assets/css/home-responsive.css');
   assets.push('assets/css/interactions.css');
   assets.push('assets/css/service-hierarchy.css');
@@ -20,10 +22,14 @@ module.exports = function finalizeSeo(urls) {
       if (!html.includes('assets/css/service-hierarchy.css')) html = html.replace('</head>', '<link rel="stylesheet" href="../../assets/css/service-hierarchy.css">\n</head>');
     }
     if (!relative && !html.includes('assets/css/home-responsive.css')) html = html.replace('</head>', '<link rel="stylesheet" href="assets/css/home-responsive.css">\n</head>');
-    if (html.includes('assets/css/catalogo.css') && !html.includes('assets/css/card-motion.css')) {
+    if (html.includes('assets/css/catalogo.css')) {
       const depth = relative.split('/').filter(Boolean).length;
       const prefix = depth ? '../'.repeat(depth) : './';
-      html = html.replace('</head>', `<link rel="stylesheet" href="${prefix}assets/css/card-motion.css">\n</head>`);
+      for (const stylesheet of ['service-mockups.css', 'card-motion.css']) {
+        if (!html.includes('assets/css/' + stylesheet)) {
+          html = html.replace('</head>', `<link rel="stylesheet" href="${prefix}assets/css/${stylesheet}">\n</head>`);
+        }
+      }
     }
     for (const [asset, version] of Object.entries(versions)) {
       const reference = new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\?[^"\\s]*)?(?=")', 'g');

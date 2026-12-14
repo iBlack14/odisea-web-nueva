@@ -17,26 +17,152 @@ const details = {
   'seo-tecnico': ['SEO técnico', 'chart', 'Indexación', 'Estructura del sitio']
 };
 
+const browser = (address, body) => `<div class="demo-browser"><div class="demo-chrome"><i></i><i></i><i></i><span>${address}</span></div>${body}</div>`;
+const badge = (icon, symbol, title, subtitle) => `<div class="demo-confirm"><span>${icon(symbol)}</span><div><b>${title}</b><small>${subtitle}</small></div></div>`;
+const meter = (value) => `<div class="demo-meter"><i style="--fill:${value}%"></i></div>`;
+const bars = (values) => `<div class="demo-bars">${values.map((value, index) => `<i style="--fill:${value}%;--step:${index}"></i>`).join('')}</div>`;
+const node = (icon, symbol, label, step) => `<div class="demo-node" style="--step:${step}"><span>${icon(symbol)}</span><b>${label}</b></div>`;
+const route = (count) => `<div class="demo-route">${Array.from({ length: count }, (_, i) => `<i style="--step:${i}"></i>`).join('')}</div>`;
+const heading = (title, context) => `<div class="demo-heading"><b>${title}</b><small>${context}</small></div>`;
+
+const scenes = {
+  web: () => `
+    ${browser('estudionorte.pe', `<div class="demo-web-content">
+      <div class="demo-web-art"></div><div class="demo-web-nav"><b>Norte.</b><span>Estudio &nbsp; Proyectos</span></div>
+      <div class="demo-web-copy"><b>Espacios para<br>lo que viene.</b><span>Ver proyectos ↗</span></div>
+    </div>`)}
+    <div class="demo-phone"><div class="demo-phone-gallery">
+      <div class="demo-phone-art"></div><b>Espacios para<br>lo que viene.</b><span>Ver proyectos</span>
+      <div class="demo-phone-art"></div><b>Espacios de trabajo</b>
+    </div></div>`,
+
+  shop: (icon) => `
+    ${browser('lume.pe', `<div class="demo-shop-content"><div class="demo-shop-photo"></div>
+      <div class="demo-shop-nav"><b>Lumé</b>${icon('shopping-bag')}</div>
+      <div class="demo-shop-copy"><b>Nueva<br>colección</b><span>Ver colección</span></div>
+    </div>`)}
+    <div class="demo-checkout"><b>Tu bolsa</b><div class="demo-checkout-item"><i></i><div><b>Chompa de alpaca</b><small>S/ 289.00</small></div></div>
+      <div class="demo-pay">Pagar pedido<span>✓ &nbsp; Pago confirmado</span></div>
+    </div>`,
+
+  redesign: () => `
+    ${browser('estudionorte.pe', `<div class="demo-compare">
+      <div class="demo-compare-before"><b>Norte</b><small>Inicio &nbsp; Servicios &nbsp; Contacto</small><div>Estudio de arquitectura</div><i></i><i></i></div>
+      <div class="demo-compare-after"><div class="demo-web-art"></div><b>Norte.</b><strong>Otra forma<br>de habitar.</strong></div>
+      <div class="demo-compare-divider"><span>‹ ›</span></div>
+    </div>`)}
+    <div class="demo-compare-labels"><span>Antes</span><span>Después</span></div>`,
+
+  dashboard: (icon) => `
+    <div class="demo-board demo-panel">
+      ${heading('Proyectos', 'Vista de tablero')}
+      <div class="demo-kanban">
+        <div><small>Por iniciar</small><span>Portal de clientes</span></div>
+        <div><small>En curso</small><span>Panel de ventas</span></div>
+        <div><small>Listo</small><span>Control de accesos</span></div>
+      </div>
+      <div class="demo-task"><i></i> Integrar pagos</div>
+    </div>
+    ${badge(icon, 'check', 'Tarea completada', 'Panel de operaciones')}`,
+
+  campus: (icon) => `
+    <div class="demo-campus-screen demo-panel"></div>
+    <div class="demo-lesson demo-panel">
+      <small>Siguiente lección</small><b>Conversaciones cotidianas</b>${meter(88)}
+      <div class="demo-lesson-time"><span>▶ &nbsp; Clase grabada</span><span>08:24</span></div>
+    </div>
+    <div class="demo-campus-check">${icon('check')} Lección completada</div>`,
+
+  flow: (icon) => `
+    <div class="demo-flow-copy">${heading('Seguimiento comercial', 'Flujo activo')}</div>
+    <div class="demo-node-row">
+      ${route(2)}${node(icon, 'file-text', 'Formulario', 0)}${node(icon, 'layers', 'CRM', 1)}${node(icon, 'mail', 'Correo', 2)}
+    </div>
+    ${badge(icon, 'check', 'Prospecto registrado', 'Correo de bienvenida enviado')}`,
+
+  hosting: (icon) => `
+    <div class="demo-host-photo"></div>
+    <div class="demo-host-panel demo-panel">
+      ${heading('Panel de hosting', 'En línea')}
+      <div class="demo-service-row">${icon('globe')} <b>tuempresa.pe</b><small>SSL activo</small></div>
+      <div class="demo-host-storage"><small>Almacenamiento</small><b>8,2 / 30 GB</b></div>${meter(27)}
+    </div>
+    ${badge(icon, 'check', 'Copia completada', 'Respaldo automático')}`,
+
+  mail: (icon) => `
+    <div class="demo-mailbox demo-panel">
+      <div class="demo-mail-sidebar">${icon('mail')}<i></i><i></i><i></i></div>
+      <div class="demo-inbox">${heading('Recibidos', '@tuempresa.pe')}
+        <div class="demo-inbox-row"><i>AC</i><div><b>Ana Castillo</b><small>Propuesta aprobada</small></div><span>Ahora</span></div>
+        <div class="demo-inbox-row"><i>MR</i><div><b>Marco Rojas</b><small>Reunión del equipo</small></div><span>9:41</span></div>
+        <div class="demo-inbox-row"><i>EO</i><div><b>Equipo Operaciones</b><small>Resumen semanal</small></div><span>9:24</span></div>
+      </div>
+    </div>
+    ${badge(icon, 'mail', 'Correo nuevo', 'Propuesta aprobada')}`,
+
+  domain: (icon) => `
+    <div class="demo-domain-panel demo-panel"><b>Encuentra tu dominio</b>
+      <div class="demo-domain-search">${icon('globe')} <strong>tuempresa.pe</strong><span>Buscar</span></div>
+      <div class="demo-extensions"><span>.com</span><span>.pe</span><span>.com.pe</span></div>
+    </div>
+    ${badge(icon, 'check', 'tuempresa.pe', 'Ejemplo de disponibilidad')}`,
+
+  vps: (icon) => `
+    <div class="demo-vps-panel demo-panel">
+      ${heading('Nodo cloud 01', 'Operativo')}
+      <div class="demo-vps-body"><div><small>CPU</small><b>4 vCPU</b><small>Memoria</small><b>8 GB</b></div>
+        ${bars([32, 47, 40, 58, 51, 73, 64, 81, 68, 76, 89, 81])}
+      </div>
+    </div>
+    ${badge(icon, 'layers', 'Instancia activa', 'Recursos dedicados')}`,
+
+  maintenance: (icon) => `
+    <div class="demo-calendar demo-panel"><b>Agenda técnica</b>
+      <div>${Array.from({ length: 21 }, (_, i) => `<span>${i + 1}</span>`).join('')}</div>
+    </div>
+    <div class="demo-checklist demo-panel"><b>Rutina del sitio</b>
+      ${['Copia de seguridad', 'Actualizar plugins', 'Revisar el sitio'].map((item, index) => `<div style="--step:${index}"><i>${icon('check')}</i>${item}</div>`).join('')}
+    </div>`,
+
+  security: (icon) => `
+    <div class="demo-shield"><div></div>${icon('shield-check')}<i></i></div>
+    <div class="demo-security-panel demo-panel">
+      <b>Protección web</b>
+      <div><span>Certificado SSL</span><i>✓</i></div>
+      <div><span>Accesos seguros</span><i>✓</i></div>
+      <div><span>Copias verificadas</span><i>✓</i></div>
+    </div>`,
+
+  migration: (icon) => `
+    <div class="demo-migration-copy">${heading('Traslado del sitio', 'Servidor a servidor')}</div>
+    <div class="demo-node-row">${route(1)}${node(icon, 'layers', 'Origen', 0)}${node(icon, 'globe', 'Destino', 1)}</div>
+    ${badge(icon, 'check', 'Sitio transferido', 'Archivos y base de datos')}`,
+
+  speed: (icon) => `
+    <div class="demo-speed-panel demo-panel">
+      <div class="demo-speed-gauge"><b>98<small>Rendimiento</small></b></div>
+      <div class="demo-speed-data"><b>Auditoría móvil</b><div><small>LCP</small><strong>1,2 s</strong></div><div><small>INP</small><strong>110 ms</strong></div><div><small>CLS</small><strong>0,02</strong></div></div>
+    </div>
+    ${badge(icon, 'check', 'Recursos optimizados', 'Medición de ejemplo')}`,
+
+  chart: (icon) => `
+    <div class="demo-seo-panel demo-panel">
+      <div class="demo-seo-search">${icon('globe')} tuempresa.pe</div>
+      <div class="demo-seo-result"><small>tuempresa.pe › servicios</small><b>Servicios para tu empresa</b><span>Páginas accesibles y fáciles de encontrar.</span></div>
+      <div class="demo-seo-status"><span>✓ Sitemap</span><span>✓ Metadatos</span><span>✓ Indexación</span></div>
+    </div>`,
+
+  overview: (icon) => `
+    <div class="demo-overview-panel demo-panel">
+      ${heading('Operación digital', 'Resumen')}
+      <div class="demo-overview-metrics"><div><small>Visitantes</small><b>1.248</b></div><div><small>Contactos</small><b>36</b></div><div><small>Pedidos</small><b>24</b></div></div>
+      ${bars([28, 41, 35, 51, 47, 55, 64, 56, 77, 69, 83, 95])}
+    </div>
+    ${badge(icon, 'check', 'Servicios conectados', 'Sitio, plataforma e infraestructura')}`
+};
+
 function mockup(type, icon) {
-  const frame = body => `<div class="cat-window"><div class="cat-window-bar"><i></i><i></i><i></i><span>odisea / ${type}</span></div>${body}</div>`;
-  const bars = '<div class="cat-chart">' + [35, 52, 43, 68, 60, 82, 95].map(n => `<i style="--bar:${n}%"></i>`).join('') + '</div>';
-  if (type === 'redesign') return frame(`<div class="cat-redesign"><header><b>Una nueva experiencia.</b><span>Antes → Después</span></header><div class="cat-compare"><div class="cat-before"><small>ANTES</small><i></i><i></i><i></i><div></div></div><span>↗</span><div class="cat-after"><small>AHORA</small><b>Menos ruido.<br>Más propósito.</b><div><i></i><i></i></div><em>Descubrir →</em></div></div><footer>Diseño · Navegación · Experiencia móvil</footer></div>`);
-  if (type === 'hosting') return frame(`<div class="cat-hosting"><header><b>Mis sitios web</b><span>+ Añadir sitio</span></header><div class="cat-host-site"><i>W</i><div><b>tuempresa.pe</b><small>WordPress · Hosting administrado</small></div><em>Activo</em></div><div class="cat-host-tools">${['Archivos', 'Bases de datos', 'Certificado SSL', 'Respaldos'].map((s,i)=>`<div>${icon(['file-text','layers','shield-check','refresh-cw'][i])}<b>${s}</b></div>`).join('')}</div><footer><span>Almacenamiento</span><b>8.2 / 30 GB</b><i></i></footer></div>`);
-  if (type === 'vps') return frame(`<div class="cat-vps"><header><span><i></i> cloud-node-01</span><small>Ubuntu · VPS</small></header><div class="cat-resource-grid">${[['CPU','4 vCPU','45%'],['Memoria','8 GB','62%'],['Disco','160 GB','32%']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><i style="--resource:${c}"></i></div>`).join('')}</div><div class="cat-terminal"><span>root@cloud-node:~</span><p>$ systemctl status nginx</p><b>● active (running)</b><p>$ <i></i></p></div></div>`);
-  if (type === 'maintenance') return frame(`<div class="cat-maintenance"><header><b>Plan de mantenimiento</b><span>Este mes</span></header><div class="cat-maint-body"><div class="cat-calendar"><b>AGENDA TÉCNICA</b><div>${Array.from({length:21},(_,i)=>`<span class="${[3,8,16].includes(i)?'scheduled':''}">${i+1}</span>`).join('')}</div></div><div class="cat-maint-tasks"><p><i>✓</i><span>Respaldo realizado<small>Copia de seguridad</small></span></p><p><i>✓</i><span>Plugins actualizados<small>Revisión de versiones</small></span></p><p><i>◷</i><span>Próxima revisión<small>Programada en agenda</small></span></p></div></div></div>`);
-  if (type === 'migration') return frame(`<div class="cat-migration"><header><b>Tu web, en su nuevo hogar.</b><small>MIGRACIÓN ASISTIDA</small></header><div class="cat-transfer"><div>${icon('layers')}<b>Servidor actual</b><small>Origen</small></div><span><i>→</i><i>→</i><i>→</i></span><div>${icon('globe')}<b>Nuevo servidor</b><small>Destino</small></div></div><footer><span>Archivos <b>✓</b></span><span>Base de datos <b>✓</b></span><span>DNS <b>✓</b></span></footer></div>`);
-  if (type === 'chart') return frame(`<div class="cat-seo"><header><b>Visibilidad en buscadores</b><span>Auditoría SEO</span></header><div class="cat-seo-search">${icon('globe')} tuempresa.pe <i>⌕</i></div><div class="cat-search-result"><small>https://tuempresa.pe › servicios</small><b>Tu empresa, donde te buscan</b><p>Títulos, contenido y estructura que ayudan a los buscadores a entender tu sitio web.</p></div><footer><span>Indexación <b>✓</b></span><span>Sitemap <b>✓</b></span><span>Metadatos <b>✓</b></span></footer></div>`);
-  if (type === 'dashboard') return frame(`<div class="cat-project-board"><header><b>Tu operación, organizada.</b><span>Vista de proyectos ▦</span></header><div class="cat-kanban">${[['Por iniciar','Portal de clientes','Documentación'],['En proceso','Panel de ventas','Integración de pagos'],['Completado','Registro de usuarios','Control de accesos']].map(([label,...tasks],i)=>`<div><small><i></i>${label}</small>${tasks.map((t,j)=>`<article><span>${['DISEÑO','DESARROLLO','ENTREGA'][i]}</span><b>${t}</b><footer><i>${['AC','MV'][j]}</i><em>···</em></footer></article>`).join('')}</div>`).join('')}</div></div>`);
-  if (type === 'web') return frame(`<div class="cat-site-nav"><b>NOVA<span>®</span></b><i></i><i></i><em>Hablemos ↗</em></div><div class="cat-site-body"><div><small>IDEAS QUE TOMAN FORMA</small><b>Ideas que<br>conectan.</b><span class="cat-mini-button">Descubre más ↗</span></div><div class="cat-sculpture"><i></i><i></i><i></i></div></div><div class="cat-site-foot"><i></i><i></i><i></i></div>`);
-  if (type === 'shop') return frame(`<div class="cat-site-nav"><b>ESTUDIO.</b><span>Colección / Objetos</span>${icon('shopping-bag')}</div><div class="cat-products">${['Lámpara Aura', 'Sillón Nube', 'Jarrón Terra'].map((s, i) => `<div><div class="cat-product-shape shape-${i}"><i></i></div><b>${s}</b><small>Ver producto ↗</small></div>`).join('')}</div>`);
-  if (type === 'mail') return frame(`<div class="cat-mail"><aside>${icon('mail')}<b>Redactar +</b><span>Recibidos</span><span>Destacados</span><span>Enviados</span></aside><div><b>Tu equipo, conectado.</b>${['Propuesta de proyecto', 'Bienvenido al equipo', 'Reunión de coordinación'].map(s => `<p><i></i><span>${s}<small>contacto@tuempresa.pe</small></span></p>`).join('')}</div></div>`);
-  if (type === 'domain') return frame(`<div class="cat-domain"><span>EL INICIO DE TU MARCA</span><b>Tu nombre. Tu espacio.</b><div>tuempresa.pe <strong>Buscar ↗</strong></div><p><i>.com</i><i>.pe</i><i>.com.pe</i><i>.net</i></p></div>`);
-  if (type === 'flow') return frame(`<div class="cat-flow"><span>UN FLUJO. TODO CONECTADO.</span><div><b>${icon('file-text')}Formulario</b><i>→</i><b>${icon('layers')}CRM</b><i>→</i><b>${icon('mail')}Correo</b></div><p><i></i> Procesos que avanzan contigo</p></div>`);
-  if (type === 'security') return frame(`<div class="cat-security"><div class="cat-shield">${icon('shield-check')}</div><b>Todo bajo control.</b><div><span>Certificado SSL <i>✓</i></span><span>Copias de seguridad <i>✓</i></span><span>Actualizaciones <i>✓</i></span></div></div>`);
-  if (type === 'server') return frame(`<div class="cat-server"><div><span>INFRAESTRUCTURA CLOUD</span><b>Potencia para<br>seguir creciendo.</b><small>Recursos · Respaldos · Control</small></div><div class="cat-rack">${[1,2,3].map(() => `<div><i></i><i></i><span>•••</span></div>`).join('')}</div></div>`);
-  if (type === 'speed') return frame(`<div class="cat-speed"><div class="cat-gauge"><b>98<small>Rendimiento</small></b></div><div><b>Cada segundo cuenta.</b><p>Contenido optimizado</p><p>Recursos más ligeros</p><p>Mejor experiencia móvil</p></div></div>`);
-  if (type === 'campus') return frame(`<div class="cat-campus"><aside>${icon('layers')}<i></i><i></i><i></i></aside><div><b>Tu próximo aprendizaje.</b><div class="cat-lesson"><span>▶</span><div><small>MI CAMPUS VIRTUAL</small><b>Continúa donde lo dejaste</b></div></div><div class="cat-course-row"><span>Diseño digital <i></i></span><span>Gestión de proyectos <i></i></span></div></div></div>`);
-  return frame(`<div class="cat-dashboard"><aside>${icon('layers')}<i></i><i></i><i></i></aside><div><div class="cat-dash-title"><b>${type === 'chart' ? 'Tu crecimiento, visible.' : 'Una visión de tu negocio.'}</b><span>Este mes ↗</span></div><div class="cat-dash-stats"><div><small>${type === 'chart' ? 'Visibilidad' : 'Proyectos'}</small><b>${type === 'chart' ? '+24%' : '24'}</b></div><div><small>Actividad</small><b>128</b></div><div><small>En progreso</small><b>08</b></div></div>${bars}</div></div>`);
+  return `<div class="service-demo demo-${type}" data-service-demo aria-hidden="true">${scenes[type](icon)}</div>`;
 }
 
 function redesignDemo() {
