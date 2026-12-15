@@ -27,6 +27,8 @@ yarn-error.log*
 *.tmp*
 seo-audit*
 seo-reporte*
+/https___odiseacloud.com_-Performance-on-Search-2026-12-15.xlsx
+/https___odiseacloud.com_-Performance-on-Search-2026-12-15 (1).xlsx
 
 # Archivos del sistema operativo
 .DS_Store

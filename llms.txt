@@ -2,7 +2,7 @@
 
 > Tu proyecto, sin límites. Agencia de desarrollo web y soluciones cloud en Lima, Perú.
 
-ODISEACLOUD ofrece diseño y creación de páginas web, tiendas virtuales (eCommerce), sistemas web personalizados, aulas virtuales y eLearning, automatización de procesos e integración de CRM, hosting web, correo corporativo, registro de dominios, servidores VPS, migración web, optimización de velocidad, rediseño web, SEO técnico y seguridad web.
+ODISEACLOUD ofrece diseño y creación de páginas web, tiendas virtuales (eCommerce), desarrollo de aplicaciones móviles, sistemas web personalizados, aulas virtuales y eLearning, automatización de procesos e integración de CRM, hosting web, correo corporativo, registro de dominios, servidores VPS, migración web, optimización de velocidad, rediseño web, SEO técnico y seguridad web.
 
 ## Servicios
 - [Desarrollo Web](https://odiseacloud.com/servicios/desarrollo-web/): Creamos páginas web para empresas y emprendedores en Perú: diseño a medida, adaptación a celulares, formularios de contacto y SEO técnico.
@@ -20,6 +20,7 @@ ODISEACLOUD ofrece diseño y creación de páginas web, tiendas virtuales (eComm
 - [Migración Web](https://odiseacloud.com/servicios/migracion-web/): Traslado seguro de sitios web, tiendas y bases de datos a un nuevo hosting sin pérdida de datos ni caídas.
 - [Optimización Web](https://odiseacloud.com/servicios/optimizacion-velocidad/): Aceleración de tiempos de carga, compresión inteligente de recursos y optimización de rendimiento móvil.
 - [SEO Técnico](https://odiseacloud.com/servicios/seo-tecnico/): Estructuración de datos, sitemaps, metadatos y optimización técnica para facilitar la indexación en buscadores.
+- [Aplicaciones móviles](https://odiseacloud.com/servicios/desarrollo-aplicaciones-moviles/): Desarrollo de aplicaciones móviles a medida para Android y iOS. Diseñamos la primera versión y conectamos la app con los sistemas de tu negocio.
 
 ## Páginas
 - [Inicio](https://odiseacloud.com/)

@@ -4,6 +4,7 @@ const details = {
   'tiendas-virtuales': ['Tiendas virtuales', 'shop', 'Catálogo de productos', 'Pagos online'],
   'rediseno-web': ['Rediseño de páginas web', 'redesign', 'Nueva experiencia', 'Mejor estructura'],
   'sistemas-web': ['Sistemas web a medida', 'dashboard', 'Paneles de gestión', 'Roles y permisos'],
+  'desarrollo-aplicaciones-moviles': ['Desarrollo de aplicaciones móviles', 'mobile-app', 'Android e iOS', 'MVP a medida'],
   'aulas-virtuales': ['Aulas virtuales y eLearning', 'campus', 'Cursos y evaluaciones', 'Clases en vivo'],
   'integraciones-automatizaciones': ['Automatización e integración de CRM', 'flow', 'Procesos conectados', 'Menos tareas manuales'],
   'hosting-web': ['Hosting web', 'hosting', 'Panel de control', 'SSL y respaldos'],
@@ -64,6 +65,15 @@ const scenes = {
       <div class="demo-task"><i></i> Integrar pagos</div>
     </div>
     ${badge(icon, 'check', 'Tarea completada', 'Panel de operaciones')}`,
+
+  'mobile-app': (icon) => `
+    <div class="demo-app-device demo-panel">
+      <div class="demo-app-status">9:41</div>
+      <div class="demo-app-title">${heading('Mis servicios', 'Agenda y seguimiento')}</div>
+      <div class="demo-app-booking">${icon('clock')}<div><b>Próxima visita</b><small>Martes · 10:00</small></div></div>
+      <div class="demo-app-menu"><span>${icon('file-text')} Solicitudes</span><span>${icon('users')} Mi perfil</span></div>
+    </div>
+    ${badge(icon, 'check', 'Reserva confirmada', 'App de servicios')}`,
 
   campus: (icon) => `
     <div class="demo-campus-screen demo-panel"></div>

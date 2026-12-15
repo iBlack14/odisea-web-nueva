@@ -1,8 +1,9 @@
 const offers = [
+  { slug: 'desarrollo-aplicaciones-moviles', category: 'desarrollo', name: 'Aplicación móvil a medida', scope: 'Diseño y desarrollo según los usuarios, plataformas e integraciones de tu proyecto.', note: 'La propuesta detalla el alcance, el plazo, las integraciones y los costos de publicación o servicios externos cuando correspondan.' },
   { slug: 'desarrollo-web', category: 'web', name: 'Landing page', price: 656, regular: 669, unit: 'pago único', featured: true, scope: 'Una página de aterrizaje con hasta 6 secciones, adaptable a móvil y con botón de contacto.', note: 'Dominio y hosting se definen según el proyecto.' },
   { slug: 'desarrollo-web', category: 'web', name: 'Web corporativa', price: 713, regular: 729, unit: 'pago único', scope: 'Hasta 5 páginas, diseño responsive, formulario y acceso directo a WhatsApp.', note: 'Dominio, hosting, correo y carga de contenido se confirman en la propuesta.' },
-  { slug: 'tiendas-virtuales', category: 'tiendas', name: 'Tienda virtual por WhatsApp', price: 1278, regular: 1290, unit: 'pago único', scope: 'Catálogo inicial de hasta 20 productos y pedidos derivados a WhatsApp.', note: 'No incluye cobro en línea ni comisiones de terceros.' },
-  { slug: 'tiendas-virtuales', category: 'tiendas', name: 'Tienda virtual con pagos', price: 1424, regular: 1450, unit: 'pago único', scope: 'Catálogo inicial de hasta 30 productos y configuración de una pasarela.', note: 'Comisiones de la pasarela y carga adicional de productos no incluidas.' },
+  { slug: 'tiendas-virtuales', category: 'tiendas', name: 'Tienda virtual por WhatsApp', heroLabel: 'Pedidos por WhatsApp', price: 1278, regular: 1290, unit: 'pago único', scope: 'Catálogo inicial de hasta 20 productos y pedidos derivados a WhatsApp.', note: 'No incluye cobro en línea ni comisiones de terceros.' },
+  { slug: 'tiendas-virtuales', category: 'tiendas', name: 'Tienda virtual con pagos', heroLabel: 'Pagos con pasarela', price: 1424, regular: 1450, unit: 'pago único', scope: 'Catálogo inicial de hasta 30 productos y configuración de una pasarela.', note: 'Comisiones de la pasarela y carga adicional de productos no incluidas.' },
   { slug: 'rediseno-web', category: 'web', name: 'Rediseño web', price: 1401, regular: 1450, unit: 'desde', scope: 'Actualización visual y mejora de la experiencia de un sitio existente.', note: 'El importe final depende de páginas, migración e integraciones.' },
   { slug: 'sistemas-web', category: 'desarrollo', name: 'Sistema web a medida', price: 3325, regular: 3490, unit: 'desde', scope: 'MVP con un proceso principal, alcance definido y roles básicos.', note: 'Integraciones, infraestructura y licencias se cotizan según requisitos.' },
   { slug: 'aulas-virtuales', category: 'educacion', name: 'Aula virtual', price: 1850, regular: 1890, unit: 'desde · primer año', scope: 'Implementación inicial de plataforma educativa y configuración base.', note: 'Capacidad, almacenamiento, soporte y renovación se detallan en la propuesta.' },
@@ -21,6 +22,7 @@ const offers = [
 ];
 
 const benefits = {
+  'Aplicación móvil a medida': ['Alcance y plataformas', 'Prototipo de los flujos principales', 'Pruebas y plan de entrega'],
   'Landing page': ['Hasta 6 secciones', 'Diseño adaptable a móvil', 'Botón de contacto directo'],
   'Web corporativa': ['Hasta 5 páginas', 'Diseño adaptable a móvil', 'Formulario y acceso a WhatsApp'],
   'Tienda virtual por WhatsApp': ['Hasta 20 productos iniciales', 'Catálogo para mostrar tu oferta', 'Pedidos enviados a WhatsApp'],
@@ -43,6 +45,7 @@ const benefits = {
 };
 
 const benefitDetails = {
+  'Aplicación móvil a medida': ['Definimos si el proyecto empieza en Android, iOS o ambas plataformas.', 'Validamos cómo se usará la aplicación y qué funciones necesita la primera versión.', 'Detallamos las pruebas, los entregables y el acompañamiento para publicar cuando esté incluido.'],
   'Landing page': ['Ordenamos la propuesta, argumentos y llamado a la acción en una sola página.', 'La presentación se adapta a teléfonos, tabletas y computadoras.', 'El visitante puede iniciar una consulta desde la página.'],
   'Web corporativa': ['Espacio para presentar la empresa, servicios y formas de contacto.', 'Las páginas se ajustan a distintos tamaños de pantalla.', 'Dos vías para que un cliente potencial se comunique contigo.'],
   'Tienda virtual por WhatsApp': ['Carga inicial de artículos con la información acordada.', 'Los clientes exploran productos antes de iniciar su consulta.', 'El pedido continúa en una conversación con tu negocio.'],
@@ -93,6 +96,18 @@ function renderServicePricing(service) {
 function renderHeroPrice(service) {
   const selected = offers.filter(offer => offer.slug === service.slug);
   if (!selected.length) return '';
+  if (service.slug === 'tiendas-virtuales') {
+    const options = selected.filter(offer => offer.price).map(offer => `
+      <span class="service-hero-plan">
+        <span>${esc(offer.heroLabel || offer.name)}</span>
+        <strong>S/ ${money(offer.price)}</strong>
+      </span>`).join('');
+    return `<a class="service-hero-price service-hero-price-compare" href="#precios-servicio">
+      <span class="service-hero-plan-options">${options}
+      </span>
+      <small>Comparar planes <span aria-hidden="true">↓</span></small>
+    </a>`;
+  }
   const prices = selected.filter(offer => offer.price).map(offer => offer.price);
   if (!prices.length) {
     return `<a class="service-hero-price service-hero-price-quote" href="#precios-servicio"><span>Precio</span><strong>A medida</strong><small>Ver alcance y cotizar <span aria-hidden="true">↓</span></small></a>`;

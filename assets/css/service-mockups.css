@@ -72,6 +72,17 @@
   box-shadow: var(--shadow);
 }
 
+.demo-mobile-app { --stage: #122954; --wash: #2f69a6; }
+.demo-app-device { inset: 7% auto 6% 19%; width: 38%; padding: 2.5cqw; border: 1.2cqw solid #091b39; border-radius: 5cqw; background: #f4f8ff; }
+.demo-app-status { color: #385479; font-size: 2cqw; font-weight: 700; }
+.demo-app-title { margin-block: 2cqw; }
+.demo-app-title .demo-heading b { font-size: 3.7cqw; line-height: 1.15; }
+.demo-app-booking { display: flex; align-items: center; gap: 1.5cqw; padding: 2cqw; border-radius: 2cqw; background: #dceaff; font-size: 2.7cqw; }
+.demo-app-booking svg, .demo-app-menu svg { color: #235cb6; }
+.demo-app-menu { display: grid; gap: 1.7cqw; margin-top: 2.5cqw; color: #35516f; font-size: 2.4cqw; }
+.demo-app-menu span { display: flex; align-items: center; gap: 1.5cqw; }
+.demo-mobile-app .demo-confirm { right: 8%; bottom: 11%; }
+
 .demo-browser {
   inset: 10% auto auto 8%;
   width: 81%;

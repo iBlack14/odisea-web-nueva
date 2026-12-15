@@ -15,7 +15,7 @@ const renderSystemsPage = require('./systems-page');
 const { offers: serviceOffers, renderServicePricing, renderHeroPrice } = require('./service-pricing');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'servicios.json'), 'utf8'));
-// Locally bundled Lucide SVGs; provenance and license live alongside the assets.
+// Locally bundled service icons.
 const serviceMenuIcons = Object.fromEntries(data.services.map(service => [service.slug,
   fs.readFileSync(path.join(__dirname, 'assets', 'icons', 'services', `${service.slug}.svg`), 'utf8')
 ]));
@@ -64,6 +64,10 @@ function ensureServicePricing(html, service) {
     html = html.replace('</head>', `<script type="application/ld+json">\n${JSON.stringify(schema).replace(/</g, '\\u003c')}\n</script>\n</head>`);
   }
   if (html.includes('id="precios-servicio"')) {
+    if (service.slug === 'tiendas-virtuales') {
+      const heroPrice = /<a\b[^>]*class="service-hero-price(?: [^"]*)?"[^>]*href="#precios-servicio"[^>]*>[\s\S]*?<\/a>/;
+      html = html.replace(heroPrice, () => renderHeroPrice(service));
+    }
     const pricingSection = /<section\b(?=[^>]*class="[^"]*\bservice-pricing-section\b)[^>]*>[\s\S]*?<\/section>/;
     const existing = html.match(pricingSection);
     if (existing) {
@@ -179,7 +183,7 @@ function renderHeader(activePage = 'inicio', relativePath = '') {
             ${getSvgIcon('chevronDown')}
           </button>
           <div class="dropdown-menu services-mega-panel" id="desktop-services-menu" inert>
-            <div class="mega-heading"><div><span>EXPLORA NUESTRAS SOLUCIONES</span><p>De tu próxima web a toda tu operación digital.</p></div><a href="${relativePath}servicios/">Ver los 15 servicios ${getSvgIcon('arrowRight')}</a></div>
+            <div class="mega-heading"><div><span>EXPLORA NUESTRAS SOLUCIONES</span><p>De tu próxima web a toda tu operación digital.</p></div><a href="${relativePath}servicios/">Ver los ${data.services.length} servicios ${getSvgIcon('arrowRight')}</a></div>
             <div class="mega-grid">${data.categories.map(category => `<section class="mega-group" data-service-area="${category.id}" aria-labelledby="mega-area-${category.id}"><h3 id="mega-area-${category.id}">${category.name}</h3>${data.services.filter(service => service.category === category.id).map(service => `<a href="${relativePath}servicios/${service.slug}/" class="mega-service"><span class="mobile-service-icon" aria-hidden="true">${serviceMenuIcons[service.slug]}</span><span>${service.shortName}</span><span class="mega-service-arrow" aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}<div class="mega-help"><span>¿POR DÓNDE EMPEZAR?</span><h3>Tu idea tiene un siguiente paso.</h3><p>Cuéntanos qué necesita tu negocio y definimos contigo la solución.</p><a href="${relativePath}contacto/">Conversemos ${getSvgIcon('arrowRight')}</a></div></div>
             <div class="mega-bottom"><span>Desde Perú · Atención remota en Latinoamérica</span><a href="${relativePath}portafolio/">Conoce nuestros proyectos ↗</a></div>
           </div>
@@ -282,6 +286,7 @@ function renderFooter(relativePath = '') {
           <li><a href="${relativePath}servicios/desarrollo-web/" class="footer-link">Diseño y desarrollo web</a></li>
           <li><a href="${relativePath}servicios/tiendas-virtuales/" class="footer-link">Tiendas virtuales (eCommerce) <span class="footer-pill-tag">Top</span></a></li>
           <li><a href="${relativePath}servicios/sistemas-web/" class="footer-link">Sistemas web a medida</a></li>
+          <li><a href="${relativePath}servicios/desarrollo-aplicaciones-moviles/" class="footer-link">Desarrollo de aplicaciones móviles</a></li>
           <li><a href="${relativePath}servicios/aulas-virtuales/" class="footer-link">Aulas virtuales y eLearning</a></li>
           <li><a href="${relativePath}servicios/rediseno-web/" class="footer-link">Rediseño y modernización</a></li>
           <li><a href="${relativePath}servicios/integraciones-automatizaciones/" class="footer-link">Automatización y CRM</a></li>
@@ -310,7 +315,7 @@ function renderFooter(relativePath = '') {
           <li><a href="${relativePath}nosotros/" class="footer-link">Sobre Nosotros</a></li>
           <li><a href="${relativePath}portafolio/" class="footer-link">Portafolio de Proyectos</a></li>
           <li><a href="${relativePath}soluciones/" class="footer-link">Soluciones por Sector</a></li>
-          <li><a href="${relativePath}servicios/" class="footer-link footer-link-highlight">Catálogo de 15 servicios &rarr;</a></li>
+          <li><a href="${relativePath}servicios/" class="footer-link footer-link-highlight">Catálogo de ${data.services.length} servicios &rarr;</a></li>
           <li><a href="${relativePath}contacto/" class="footer-link">Cotizaciones y Contacto</a></li>
         </ul>
 
@@ -408,7 +413,7 @@ function renderFooter(relativePath = '') {
   `;
 }
 
-// 1. Generación de Páginas Individuales de los 15 Servicios
+// 1. Generación de páginas individuales de servicios
 data.services.forEach(service => {
   const serviceDir = path.join(__dirname, 'servicios', service.slug);
   fs.mkdirSync(serviceDir, { recursive: true });
@@ -798,7 +803,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
   fs.writeFileSync(path.join(serviceDir, 'index.html'), ensureServicePricing(html, service), 'utf8');
 });
 
-console.log(`✅ Generadas 15 páginas individuales de servicios.`);
+console.log(`✅ Generadas ${data.services.length} páginas individuales de servicios.`);
 
 // 2. Generación del Catálogo de Servicios (/servicios/)
 const serviciosCatalogDir = path.join(__dirname, 'servicios');
@@ -808,7 +813,7 @@ const serviciosCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Servicios web, software y cloud en Perú | OdiseaCloud</title>
-  <meta name="description" content="Servicios de desarrollo web, tiendas virtuales, software a medida e infraestructura cloud para empresas en Perú y Latinoamérica. Cotiza tu proyecto hoy.">
+  <meta name="description" content="Explora servicios de desarrollo web, tiendas virtuales, apps móviles, sistemas a medida e infraestructura cloud para empresas en Perú y Latinoamérica.">
   <meta name="keywords" content="servicios web, desarrollo web perú, tiendas virtuales, software a medida, hosting cloud, odiseacloud">
   <link rel="canonical" href="https://odiseacloud.com/servicios/">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
@@ -1340,6 +1345,7 @@ const contactoHtml = `<!DOCTYPE html>
                   <option value="Tiendas virtuales y eCommerce" data-msg="${data.company.defaultMessages.ecommerce}">02. Tiendas virtuales y eCommerce</option>
                   <option value="Reestructuración y rediseño web" data-msg="Hola, OdiseaCloud. Quisiera evaluar la reestructuración y rediseño de mi página web actual.">03. Reestructuración web</option>
                   <option value="Sistemas web personalizados" data-msg="${data.company.defaultMessages.custom}">04. Sistemas web personalizados</option>
+                  <option value="Desarrollo de aplicaciones móviles" data-msg="Hola, OdiseaCloud. Quisiera cotizar el desarrollo de una aplicación móvil para mi negocio.">Desarrollo de aplicaciones móviles</option>
                   <option value="Aulas virtuales y eLearning" data-msg="${data.company.defaultMessages.elearning}">05. Aulas virtuales y eLearning</option>
                   <option value="Integraciones y automatizaciones" data-msg="Hola, OdiseaCloud. Quisiera consultar sobre integraciones de sistemas y automatización de procesos.">06. Integraciones y automatizaciones</option>
                   <option value="Hosting web y dominios" data-msg="${data.company.defaultMessages.hosting}">07. Hosting web y dominios</option>
@@ -1395,7 +1401,7 @@ const homeHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diseño web, tiendas y software en Perú | OdiseaCloud</title>
-  <meta name="description" content="Diseño de páginas web, tiendas virtuales y software a medida en Lima, Perú y Latinoamérica. Atención remota en español y propuesta según tu proyecto.">
+  <meta name="description" content="Creamos páginas web, tiendas virtuales, aplicaciones móviles y sistemas a medida en Lima, Perú y Latinoamérica. Cotiza tu proyecto con OdiseaCloud.">
   <meta name="keywords" content="desarrollo web perú, diseño de páginas web lima, tiendas virtuales, software a medida, hosting cloud, odiseacloud">
   <link rel="canonical" href="https://odiseacloud.com/">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -1522,7 +1528,7 @@ const homeHtml = `<!DOCTYPE html>
       </div>
     </section>
 
-    ${serviceSections.related(['desarrollo-web','tiendas-virtuales','aulas-virtuales','sistemas-web','hosting-web','correo-corporativo'].map(slug => data.services.find(service => service.slug === slug)), getSvgIcon, { home: true })}
+    ${serviceSections.related(['desarrollo-web','tiendas-virtuales','desarrollo-aplicaciones-moviles','sistemas-web','aulas-virtuales','hosting-web'].map(slug => data.services.find(service => service.slug === slug)), getSvgIcon, { home: true })}
 
     <!-- SECCIÓN 3 — NOSOTROS -->
     <section class="section" id="nosotros-section">
@@ -1838,7 +1844,7 @@ const llmsTxt = `# ${data.company.name}
 
 > ${data.company.slogan}. Agencia de desarrollo web y soluciones cloud en ${data.company.address}.
 
-${data.company.name} ofrece diseño y creación de páginas web, tiendas virtuales (eCommerce), sistemas web personalizados, aulas virtuales y eLearning, automatización de procesos e integración de CRM, hosting web, correo corporativo, registro de dominios, servidores VPS, migración web, optimización de velocidad, rediseño web, SEO técnico y seguridad web.
+${data.company.name} ofrece diseño y creación de páginas web, tiendas virtuales (eCommerce), desarrollo de aplicaciones móviles, sistemas web personalizados, aulas virtuales y eLearning, automatización de procesos e integración de CRM, hosting web, correo corporativo, registro de dominios, servidores VPS, migración web, optimización de velocidad, rediseño web, SEO técnico y seguridad web.
 
 ## Servicios
 ${data.services.map(s => `- [${s.shortName}](https://odiseacloud.com/servicios/${s.slug}/): ${s.shortDesc || ''}`).join('\n')}
@@ -1924,7 +1930,7 @@ fs.writeFileSync(path.join(__dirname, '404.html'), `<!DOCTYPE html>
               ${getSvgIcon('arrowRight')}
             </a>
             <a href="/servicios/" class="btn btn-outline btn-lg">
-              <span>Explorar servicios (15)</span>
+              <span>Explorar servicios (${data.services.length})</span>
             </a>
           </div>
 

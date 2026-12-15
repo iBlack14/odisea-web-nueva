@@ -12,6 +12,7 @@ module.exports = function finalizeSeo(urls) {
   assets.push('assets/css/home-responsive.css');
   assets.push('assets/css/interactions.css');
   assets.push('assets/css/service-hierarchy.css');
+  assets.push('assets/css/tiendas-virtuales.css');
   const versions = Object.fromEntries(assets.map(asset => [asset, crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, asset))).digest('hex').slice(0, 10)]));
   for (const url of urls) {
     const relative = new URL(url).pathname.replace(/^\//, '');

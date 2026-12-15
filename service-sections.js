@@ -15,4 +15,4 @@ exports.related = (related, icon, options = {}) => `<section class="section serv
   const d = details[service.slug];
   const url = options.home ? `./servicios/${service.slug}/` : `../${service.slug}/`;
   return `<article class="service-related-card"><a href="${url}" class="service-related-preview" aria-label="Conocer ${d[0]}">${mockup(d[1], icon)}</a><div class="service-related-copy"><small>${service.categoryName}</small><h3><a href="${url}">${d[0]}</a></h3><p>${service.shortDesc}</p><a class="service-related-link" href="${url}">Ver servicio ${icon('arrowRight')}</a></div></article>`;
-}).join('')}</div>${options.home ? '<div class="service-related-more"><a class="btn btn-outline" href="./servicios/">Explorar los 15 servicios →</a></div>' : ''}</div></section>`;
+}).join('')}</div>${options.home ? '<div class="service-related-more"><a class="btn btn-outline" href="./servicios/">Explorar todos los servicios →</a></div>' : ''}</div></section>`;

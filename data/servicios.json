@@ -123,7 +123,7 @@
         }
       ],
       "seoTitle": "Diseño de páginas web en Lima desde S/ 656 | OdiseaCloud",
-      "seoDescription": "Landing page desde S/ 656 y web corporativa desde S/ 713. Diseño adaptable, formulario y WhatsApp; consulta el alcance y cotiza en Lima y Perú.",
+      "seoDescription": "Diseño web en Lima y todo el Perú. Landing page desde S/ 656 o web corporativa de hasta 5 páginas desde S/ 713. Compara qué incluye cada plan.",
       "overviewTitle": "Diseño y desarrollo de páginas web en Lima, Perú",
       "mascot": {
         "image": "/assets/images/mascotas/desarrollo-web.webp",
@@ -200,7 +200,7 @@
         }
       ],
       "seoTitle": "Tienda virtual en Perú desde S/ 1,278 | OdiseaCloud",
-      "seoDescription": "Tienda virtual desde S/ 1,278 con catálogo de 20 productos y pedidos por WhatsApp. Integra Izipay, Yape, Plin y tarjetas desde S/ 1,424.",
+      "seoDescription": "Crea tu tienda virtual en Perú. Recibe pedidos por WhatsApp desde S/ 1,278 o cobra con pasarela desde S/ 1,424. Compara los planes.",
       "overviewTitle": "Creación de tiendas virtuales en Perú",
       "mascot": {
         "image": "/assets/images/mascotas/tiendas-virtuales.webp",
@@ -348,8 +348,8 @@
           "a": "Acordamos los accesos de administración, la documentación y la capacitación incluidas. También definimos quién se ocupa del hosting, backups, actualizaciones y soporte. Los cambios funcionales posteriores se presupuestan según su alcance."
         }
       ],
-      "seoTitle": "Sistemas web para empresas desde S/ 3,325 | OdiseaCloud",
-      "seoDescription": "Sistemas web para empresas desde S/ 3,325 para un MVP y un proceso definido. Revisamos alcance, integraciones y propuesta antes de iniciar.",
+      "seoTitle": "Sistemas web a medida desde S/ 3,325 | OdiseaCloud",
+      "seoDescription": "Desarrollamos sistemas web a medida para empresas en Perú. MVP desde S/ 3,325 para un proceso principal, con roles básicos y alcance definido.",
       "overviewTitle": "Desarrollo de sistemas web a medida en Perú",
       "mascot": {
         "image": "/assets/images/mascotas/sistemas-web.webp",
@@ -366,9 +366,9 @@
         "text": "Si una herramienta comercial resuelve tu proceso y su costo es adecuado, puede ser suficiente. El desarrollo a medida cobra sentido cuando necesitas reglas, permisos o integraciones particulares. Para evaluar tu proyecto, describe quién usará el sistema, cómo trabaja hoy, qué datos maneja y qué operación deseas mejorar."
       },
       "relatedSlugs": [
+        "desarrollo-aplicaciones-moviles",
         "integraciones-automatizaciones",
-        "servidores-vps",
-        "mantenimiento-web"
+        "servidores-vps"
       ],
       "seoKeywords": "sistemas web a medida, software empresarial perú, desarrollo sistemas web, odiseacloud"
     },
@@ -426,8 +426,8 @@
           "a": "Cantidad de estudiantes y docentes, usuarios simultáneos, cursos, tipos de evaluación, almacenamiento y herramientas existentes. También revisamos si necesitas migrar contenidos o integrar matrículas y pagos."
         }
       ],
-      "seoTitle": "Aula virtual en Perú desde S/ 1,850 | OdiseaCloud",
-      "seoDescription": "Implementación de aula virtual desde S/ 1,850 por el primer año. Plataforma eLearning, evaluaciones y videoconferencias; consulta capacidad y renovación.",
+      "seoTitle": "Aula virtual Moodle en Perú desde S/ 1,850 | OdiseaCloud",
+      "seoDescription": "Implementa un aula virtual desde S/ 1,850 el primer año. Organiza cursos, evaluaciones y clases en vivo. Consulta capacidad y renovación.",
       "overviewTitle": "Implementación de aulas virtuales en Perú",
       "mascot": {
         "image": "/assets/images/mascotas/aulas-virtuales.webp",
@@ -875,7 +875,7 @@
           "a": "Revisamos la aplicación, la base de datos, el volumen de archivos y los usuarios simultáneos. Partimos de una configuración justificada y acordamos cómo monitorizar y ampliar recursos si cambia el uso."
         }
       ],
-      "seoTitle": "Servidor VPS desde S/ 47 al mes | OdiseaCloud",
+      "seoTitle": "Servidor VPS en Perú desde S/ 47 al mes | OdiseaCloud",
       "seoDescription": "Servidor VPS Linux desde S/ 47 al mes. Dimensionamos CPU, memoria y almacenamiento; administración, respaldos y soporte se cotizan según el uso.",
       "overviewTitle": "Servidores VPS para empresas en Perú",
       "mascot": {
@@ -1295,6 +1295,74 @@
         "optimizacion-velocidad"
       ],
       "seoKeywords": "auditoría seo técnico perú, posicionamiento google técnico, schema sitemap, odiseacloud"
+    },
+    {
+      "id": 16,
+      "slug": "desarrollo-aplicaciones-moviles",
+      "number": "16",
+      "name": "Desarrollo de aplicaciones móviles en Perú",
+      "shortName": "Aplicaciones móviles",
+      "category": "plataformas-sistemas",
+      "categoryName": "Plataformas y Sistemas",
+      "shortDesc": "Desarrollo de aplicaciones móviles a medida para Android y iOS. Diseñamos la primera versión y conectamos la app con los sistemas de tu negocio.",
+      "heroTagline": "Creamos apps para Android y iOS con las funciones que tu negocio necesita, desde una primera versión hasta su conexión con tus sistemas.",
+      "fullDesc": "Desarrollamos aplicaciones móviles para empresas y emprendedores en Perú. Podemos plantear una app para gestionar pedidos, reservar citas, atender a tus clientes o registrar el trabajo de tu equipo en campo. Empezamos por los usuarios, el problema que quieres resolver y las funciones que necesitas para lanzar la primera versión.",
+      "icon": "code",
+      "whatsappMessage": "Hola, OdiseaCloud. Quisiera cotizar el desarrollo de una aplicación móvil para mi negocio.",
+      "primaryCta": "Cotizar mi aplicación",
+      "benefits": [
+        "Valida la idea con un prototipo antes de desarrollar todas las funciones",
+        "Lanza una primera versión con los flujos prioritarios",
+        "Conecta la app a tu sistema o panel de administración cuando el proyecto lo requiera"
+      ],
+      "features": [
+        "Prototipo UX/UI de los flujos principales",
+        "App para Android, iOS o ambas plataformas según alcance",
+        "Acceso de usuarios y permisos según su función",
+        "Integración con APIs, sistemas web o paneles administrativos",
+        "Funciones como notificaciones, cámara o ubicación cuando el flujo lo requiere",
+        "Pruebas en dispositivos y preparación para la entrega"
+      ],
+      "technologies": ["APIs REST", "Webhooks", "SSL/TLS"],
+      "faqs": [
+        {
+          "q": "¿Cuánto cuesta desarrollar una aplicación móvil en Perú?",
+          "a": "Cotizamos según las funciones, las plataformas, las integraciones y el trabajo de diseño. Podemos definir primero una versión mínima viable (MVP). La propuesta indica los entregables y los costos de servicios externos que correspondan."
+        },
+        {
+          "q": "¿Puedo empezar con Android y añadir iOS después?",
+          "a": "Sí. Podemos plantear un lanzamiento por etapas. La decisión depende de los dispositivos de tu público y de las funciones que necesitará la app."
+        },
+        {
+          "q": "¿Qué diferencia hay entre una app móvil y un sistema web?",
+          "a": "Un sistema web se abre en el navegador. Una app móvil instalada puede aprovechar funciones del dispositivo, como cámara, ubicación o notificaciones, según los permisos y el alcance. Ambas pueden compartir datos si se planifica la integración."
+        },
+        {
+          "q": "¿Pueden conectar la app con mi sistema actual?",
+          "a": "Revisamos qué datos deben compartir, qué permisos se necesitan y si tu sistema ofrece una API u otro medio de integración. Con esa información definimos el alcance."
+        },
+        {
+          "q": "¿Qué incluye el acompañamiento para publicar la app?",
+          "a": "La cotización indica si incluye preparar y enviar la app a Google Play o App Store, además de las cuentas y materiales que necesitas. La aprobación corresponde a cada tienda."
+        }
+      ],
+      "seoTitle": "Desarrollo de apps móviles en Perú | OdiseaCloud",
+      "seoDescription": "Desarrollo de aplicaciones móviles en Perú para Android y iOS. Diseñamos tu MVP, integramos tus sistemas y probamos en dispositivos. Cotiza tu app.",
+      "seoKeywords": "desarrollo de aplicaciones móviles en Perú, desarrollo de apps Android e iOS, apps a medida, MVP móvil",
+      "overviewTitle": "Apps para clientes y equipos de trabajo",
+      "mascot": {
+        "image": "/assets/images/robot-asistente.webp",
+        "alt": "Mascota de OdiseaCloud",
+        "width": 1213,
+        "height": 1297
+      },
+      "targetAudience": "Negocios que quieren llevar sus reservas, pedidos, atención al cliente u operaciones de campo a un celular.",
+      "clientReceives": "Una propuesta con plataformas, funciones, integraciones, pruebas y entregables. Si el proyecto incluye publicación y soporte, quedan definidos en el alcance.",
+      "selectionAdvice": {
+        "title": "¿Conviene una app instalable o una solución web?",
+        "text": "Si tus usuarios realizan la tarea ocasionalmente, empezar por el navegador puede ser suficiente. Si usan la herramienta con frecuencia o necesitan aprovechar funciones del dispositivo, vale la pena evaluar una app móvil."
+      },
+      "relatedSlugs": ["sistemas-web", "integraciones-automatizaciones", "desarrollo-web"]
     }
   ],
   "portfolioClients": [
