@@ -6,6 +6,7 @@ body .btn-whatsapp {border:1px solid #168444;}
 body .btn-whatsapp:is(:hover,:focus-visible) {background:#fff;color:#168444;border-color:#168444;box-shadow:0 6px 18px #16844418;}
 body .btn-outline-white:is(:hover,:focus-visible) {background:#fff;color:#10294c;border-color:#fff;}
 :where(a,button,input,select,textarea,summary):focus-visible {outline:2px solid #0866f5;outline-offset:4px;}
+.site-header :is(a,button):focus-visible {outline-color:#e0f2fe;}
 .site-footer :where(a,button):focus-visible {outline-color:#38bdf8;}
 
 :is(.latam-secondary,.cat-text-link,.service-related-link,.cat-card-link,.service-related-copy h3 a,.cat-card h3 a,.about-slide-link,.domain-spotlight-footer a,.domain-spotlight-service,.mega-heading > a,.mega-help a,.mega-bottom a,.cat-next-actions > a:not(.btn)):is(:hover,:focus-visible) {color:#075bc5;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
@@ -20,7 +21,7 @@ body .btn-outline-white:is(:hover,:focus-visible) {background:#fff;color:#10294c
 .footer-legal-link:focus-visible {color:#fff;text-decoration:underline;}
 .footer-contact-box:focus-visible .contact-card-main {color:#38bdf8;}
 .btn-scroll-top:is(:hover,:focus-visible) {background:#0866f5;color:#fff;border-color:#0866f5;}
-.nav-link:focus-visible {color:#0866f5;}
+.nav-link:focus-visible {color:#e0f2fe;}
 .mobile-nav-link:focus-visible {color:#0866f5;}
 @media(hover:none) {
   :is(.btn,.mega-service,.mobile-services-list a,.card-motion-control):active {opacity:.85;}

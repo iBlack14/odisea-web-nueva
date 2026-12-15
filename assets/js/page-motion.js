@@ -17,7 +17,7 @@
   };
   const hero = document.querySelector('main > section:first-of-type') || document.querySelector('main > :first-child');
   // These pages already have dedicated hero entrance effects.
-  const hasHeroMotion = document.body.matches('.home-page, .web-motion-page, .shop-page');
+  const hasHeroMotion = document.body.matches('.home-page, .web-motion-page, .shop-page, .portfolio-page');
   if (hero && !hasHeroMotion) {
     const container = hero.querySelector('.container');
     const targets = [...hero.querySelectorAll('.service-intro-copy > *, .cat-hero-copy > *, .cat-hero-visual')];

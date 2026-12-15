@@ -15,6 +15,10 @@ mockups/
 .claude/
 .mcp.json
 
+# Skills y material local de diseño
+skills/
+.skill/
+
 # Registros, temporales y auditorías locales
 *.log
 npm-debug.log*

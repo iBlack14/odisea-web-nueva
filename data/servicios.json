@@ -1304,6 +1304,7 @@
       "category": "hosting-web",
       "service": "Hosting web",
       "description": "Alojamos el sitio institucional del Centro Internacional de Arbitraje, Resolución de Conflictos y Dispute Boards.",
+      "features": ["SSL y HTTP/2", "Backups diarios", "CDN global", "Panel de control"],
       "url": "https://ciard.com.pe/",
       "linkLabel": "Visitar sitio web",
       "image": "/assets/images/portfolio-ciard-captura.jpg",
