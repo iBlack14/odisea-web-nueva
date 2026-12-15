@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const organizeService = require('./service-hierarchy');
+const { services } = require('./data/servicios.json');
 
 module.exports = function finalizeSeo(urls) {
   const assets = ['assets/css/main.css', 'assets/css/catalogo.css', 'assets/js/main.js', 'assets/js/catalogo.js', 'assets/js/page-motion.js', 'assets/css/domain-panel.css', 'assets/js/domain-search.js', 'assets/css/service-sections.css', 'assets/css/service-pricing.css', 'assets/css/desarrollo-web.css', 'assets/css/sistemas-web.css', 'assets/js/sistemas-web.js', 'assets/js/floating-contact.js'];
@@ -14,6 +15,9 @@ module.exports = function finalizeSeo(urls) {
   assets.push('assets/css/service-hierarchy.css');
   assets.push('assets/css/tiendas-virtuales.css');
   const versions = Object.fromEntries(assets.map(asset => [asset, crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, asset))).digest('hex').slice(0, 10)]));
+  const serviceImages = new Map(services.filter(service => service.socialImage).map(service => [
+    `servicios/${service.slug}/`, service.socialImage
+  ]));
   for (const url of urls) {
     const relative = new URL(url).pathname.replace(/^\//, '');
     const file = path.join(__dirname, relative, 'index.html');
@@ -43,11 +47,15 @@ module.exports = function finalizeSeo(urls) {
     }
     const title = html.match(/<title>(.*?)<\/title>/)[1];
     const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    const socialImage = serviceImages.get(relative) || {
+      path: '/assets/images/social-preview.jpg', width: 1200, height: 800, alt: title
+    };
+    const socialImageUrl = `https://odiseacloud.com${socialImage.path}`;
     const tags = [];
     for (const [property, content] of Object.entries({
       'og:title': title, 'og:description': description, 'og:type': 'website',
-      'og:url': url, 'og:image': 'https://odiseacloud.com/assets/images/social-preview.jpg',
-      'og:image:width': '1200', 'og:image:height': '800', 'og:image:alt': title,
+      'og:url': url, 'og:image': socialImageUrl,
+      'og:image:width': socialImage.width, 'og:image:height': socialImage.height, 'og:image:alt': socialImage.alt,
       'og:locale': 'es_PE', 'og:site_name': 'OdiseaCloud'
     })) {
       const tag = `<meta property="${property}" content="${content}">`;
@@ -56,12 +64,12 @@ module.exports = function finalizeSeo(urls) {
       else tags.push(tag);
     }
     // Replace generated Twitter metadata so repeated builds do not duplicate it.
-    html = html.replace(/<meta\s+name="twitter:(?:card|title|description|image)"[^>]*>\r?\n?/g, '');
-    const socialImage = html.match(/property="og:image" content="([^"]+)"/);
+    html = html.replace(/<meta\s+name="twitter:(?:card|title|description|image(?::alt)?)"[^>]*>\r?\n?/g, '');
     tags.push('<meta name="twitter:card" content="summary_large_image">',
       `<meta name="twitter:title" content="${title}">`,
       `<meta name="twitter:description" content="${description}">`,
-      `<meta name="twitter:image" content="${socialImage ? socialImage[1] : 'https://odiseacloud.com/assets/images/social-preview.jpg'}">`);
+      `<meta name="twitter:image" content="${socialImageUrl}">`);
+    if (serviceImages.has(relative)) tags.push(`<meta name="twitter:image:alt" content="${socialImage.alt}">`);
     // Ensure robots index/follow and rich-snippet directives are present on all indexable pages.
     if (!/<meta\s+name="robots"/i.test(html)) {
       tags.push('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">');

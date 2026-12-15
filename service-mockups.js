@@ -26,6 +26,17 @@ const node = (icon, symbol, label, step) => `<div class="demo-node" style="--ste
 const route = (count) => `<div class="demo-route">${Array.from({ length: count }, (_, i) => `<i style="--step:${i}"></i>`).join('')}</div>`;
 const heading = (title, context) => `<div class="demo-heading"><b>${title}</b><small>${context}</small></div>`;
 
+function appScreenshots(decorative = false) {
+  return `<div class="app-screens">
+    <div class="app-screen app-screen-access">
+      <img src="/assets/images/aplicacion-odiseacloud/app-odiseacloud-acceso-movil.jpg" alt="${decorative ? '' : 'Pantalla de inicio de sesión de la aplicación móvil de OdiseaCloud'}" width="720" height="1600" loading="${decorative ? 'lazy' : 'eager'}" decoding="async">
+    </div>
+    <div class="app-screen app-screen-catalog">
+      <img src="/assets/images/aplicacion-odiseacloud/app-odiseacloud-catalogo-servicios-hosting.jpg" alt="${decorative ? '' : 'Pantalla de Operaciones de la app OdiseaCloud con el catálogo de servicios y las pestañas de renovaciones y proveedores'}" width="720" height="1600" ${decorative ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+    </div>
+  </div>`;
+}
+
 const scenes = {
   web: () => `
     ${browser('estudionorte.pe', `<div class="demo-web-content">
@@ -66,14 +77,7 @@ const scenes = {
     </div>
     ${badge(icon, 'check', 'Tarea completada', 'Panel de operaciones')}`,
 
-  'mobile-app': (icon) => `
-    <div class="demo-app-device demo-panel">
-      <div class="demo-app-status">9:41</div>
-      <div class="demo-app-title">${heading('Mis servicios', 'Agenda y seguimiento')}</div>
-      <div class="demo-app-booking">${icon('clock')}<div><b>Próxima visita</b><small>Martes · 10:00</small></div></div>
-      <div class="demo-app-menu"><span>${icon('file-text')} Solicitudes</span><span>${icon('users')} Mi perfil</span></div>
-    </div>
-    ${badge(icon, 'check', 'Reserva confirmada', 'App de servicios')}`,
+  'mobile-app': () => appScreenshots(true),
 
   campus: (icon) => `
     <div class="demo-campus-screen demo-panel"></div>
@@ -188,4 +192,4 @@ function redesignDemo() {
 }
 
 
-module.exports = { details, mockup, redesignDemo };
+module.exports = { appScreenshots, details, mockup, redesignDemo };

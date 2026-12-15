@@ -1305,7 +1305,7 @@
       "category": "plataformas-sistemas",
       "categoryName": "Plataformas y Sistemas",
       "shortDesc": "Desarrollo de aplicaciones móviles a medida para Android y iOS. Diseñamos la primera versión y conectamos la app con los sistemas de tu negocio.",
-      "heroTagline": "Creamos apps para Android y iOS con las funciones que tu negocio necesita, desde una primera versión hasta su conexión con tus sistemas.",
+      "heroTagline": "Diseñamos y desarrollamos apps para Android y iOS. Definimos contigo la primera versión y la conectamos a los sistemas que tu negocio ya usa.",
       "fullDesc": "Desarrollamos aplicaciones móviles para empresas y emprendedores en Perú. Podemos plantear una app para gestionar pedidos, reservar citas, atender a tus clientes o registrar el trabajo de tu equipo en campo. Empezamos por los usuarios, el problema que quieres resolver y las funciones que necesitas para lanzar la primera versión.",
       "icon": "code",
       "whatsappMessage": "Hola, OdiseaCloud. Quisiera cotizar el desarrollo de una aplicación móvil para mi negocio.",
@@ -1346,8 +1346,14 @@
           "a": "La cotización indica si incluye preparar y enviar la app a Google Play o App Store, además de las cuentas y materiales que necesitas. La aprobación corresponde a cada tienda."
         }
       ],
-      "seoTitle": "Desarrollo de apps móviles en Perú | OdiseaCloud",
-      "seoDescription": "Desarrollo de aplicaciones móviles en Perú para Android y iOS. Diseñamos tu MVP, integramos tus sistemas y probamos en dispositivos. Cotiza tu app.",
+      "seoTitle": "Desarrollo de apps a medida en Perú | OdiseaCloud",
+      "seoDescription": "Desarrollo de apps móviles para Android y iOS en Perú. Conoce nuestra app de hosting y servicios, y cotiza una aplicación a medida para tu empresa.",
+      "socialImage": {
+        "path": "/assets/images/aplicacion-odiseacloud/desarrollo-apps-moviles-odiseacloud.jpg",
+        "width": 1200,
+        "height": 630,
+        "alt": "Capturas de acceso y del catálogo de servicios en la aplicación móvil de OdiseaCloud"
+      },
       "seoKeywords": "desarrollo de aplicaciones móviles en Perú, desarrollo de apps Android e iOS, apps a medida, MVP móvil",
       "overviewTitle": "Apps para clientes y equipos de trabajo",
       "mascot": {

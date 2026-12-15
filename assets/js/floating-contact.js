@@ -30,7 +30,7 @@
     document.addEventListener('click', (event) => {
       if (root.classList.contains('is-open') && !root.contains(event.target)) setOpen(false);
     });
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!root.hasAttribute('data-contact-manual') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       window.setTimeout(() => {
         if (!root.dataset.contactDismissed && !root.classList.contains('is-open')) setOpen(true);
       }, 2000);

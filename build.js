@@ -252,7 +252,7 @@ function renderClaimsCard(relativePath = '') {
           </a>`;
 }
 
-function renderFooter(relativePath = '') {
+function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
   return `
   <!-- FOOTER CORPORATIVO OFICIAL ODISEACLOUD -->
   <footer class="site-footer">
@@ -392,7 +392,7 @@ function renderFooter(relativePath = '') {
   </footer>
 
   <!-- Acceso flotante de WhatsApp con ventana de contacto -->
-  <div class="floating-contact" data-floating-contact>
+  <div class="floating-contact" data-floating-contact${autoOpenContact ? '' : ' data-contact-manual'}>
     <section class="floating-contact-panel" id="floating-contact-panel" aria-labelledby="floating-contact-title" aria-hidden="true" inert>
       <div class="floating-contact-panel-head"><div class="floating-contact-brand"><span class="floating-contact-avatar">${getSvgIcon('whatsapp')}</span><div><strong id="floating-contact-title">Conversemos</strong><small>OdiseaCloud · disponibles 24/7</small></div></div><button type="button" class="floating-contact-close" aria-label="Cerrar ventana de contacto" data-floating-close>${getSvgIcon('x')}</button></div>
       <div class="floating-contact-message"><span class="floating-contact-kicker">ATENCIÓN PERSONALIZADA</span><p>¿Qué proyecto tienes en mente?</p><small>Escríbenos y te ayudamos a encontrar el siguiente paso.</small></div>
@@ -419,6 +419,7 @@ data.services.forEach(service => {
   fs.mkdirSync(serviceDir, { recursive: true });
 
   const mascotOnLeft = service.id % 2 === 0;
+  const isMobileApp = service.slug === 'desarrollo-aplicaciones-moviles';
   const explicitRelated = Array.isArray(service.relatedSlugs)
     ? service.relatedSlugs.map(slug => data.services.find(item => item.slug === slug)).filter(Boolean)
     : [];
@@ -484,15 +485,15 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
 
   <main>
     <!-- HERO DEL SERVICIO -->
-    <section class="section section-soft-blue service-intro ${service.slug === 'dominios' ? 'domain-search-hero' : ''}">
-      <div class="container service-intro-grid ${mascotOnLeft ? 'mascot-on-left' : ''}">
+    <section class="section section-soft-blue service-intro ${service.slug === 'dominios' ? 'domain-search-hero' : isMobileApp ? 'app-service-hero' : ''}">
+      <div class="container service-intro-grid ${mascotOnLeft && !isMobileApp ? 'mascot-on-left' : ''}">
         <div class="service-intro-copy">
-        <span class="section-badge">${service.categoryName} &bull; Servicio ${service.number}</span>
-        <h1 style="margin-bottom: 20px;">${service.slug === 'dominios' ? 'Encuentra tu dominio ideal' : (service.heroTitle || service.name)}</h1>
-        <p class="section-subtitle" style="margin: 0 0 32px;">
+        ${isMobileApp ? '' : `<span class="section-badge">${service.categoryName} &bull; Servicio ${service.number}</span>
+        `}<h1 style="margin-bottom: 20px;">${service.slug === 'dominios' ? 'Encuentra tu dominio ideal' : (service.heroTitle || service.name)}</h1>
+        <p class="section-subtitle"${isMobileApp ? '' : ' style="margin: 0 0 32px;"'}>
           ${service.slug === 'dominios' ? 'Registro y gestión de dominios para tu marca. Escribe un nombre y consulta su registro.' : service.heroTagline}
-        </p>
-        ${renderHeroPrice(service)}
+        </p>${isMobileApp ? '' : `
+        ${renderHeroPrice(service)}`}
         ${service.slug === 'dominios' ? `<ul class="domain-hero-points"><li>${getSvgIcon('search')}<span><b>Busca el nombre de tu marca</b>Consulta un dominio o compara varias extensiones.</span></li><li>${getSvgIcon('globe')}<span><b>Elige tu espacio online</b>Explora opciones como .com, .pe y .com.pe.</span></li><li>${getSvgIcon('shield-check')}<span><b>Te ayudamos con el registro</b>Asesoría para registrar, configurar o trasladar tu dominio.</span></li></ul><a class="domain-hero-link" href="#traslado-dominio">Ya tengo un dominio: quiero trasladarlo →</a>` : ''}
         ${service.slug !== 'dominios' ? `
         <div class="service-intro-actions">
@@ -500,19 +501,36 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
             ${getSvgIcon('whatsapp')}
             <span>${service.primaryCta || 'Consultar por WhatsApp'}</span>
           </a>
-          <a href="#" class="btn btn-outline" data-mailto="${service.whatsappMessage}" data-subject="Consulta sobre ${service.name} - ODISEACLOUD">
+          ${isMobileApp ? '<a href="#app-odiseacloud" class="btn btn-outline">Conoce nuestra app</a>' : `<a href="#" class="btn btn-outline" data-mailto="${service.whatsappMessage}" data-subject="Consulta sobre ${service.name} - ODISEACLOUD">
             ${getSvgIcon('mail')}
             <span>Solicitar propuesta por correo</span>
-          </a>
+          </a>`}
         </div>` : ''}
         </div>
-        ${service.slug === 'dominios' ? renderDomainPanel(getSvgIcon) : `        <div class="service-intro-art">
+        ${service.slug === 'dominios' ? renderDomainPanel(getSvgIcon) : isMobileApp ? `<figure class="app-showcase">
+          ${serviceMockups.appScreenshots()}
+          <figcaption>Capturas de la app de OdiseaCloud para administrar hosting y servicios.</figcaption>
+        </figure>` : `        <div class="service-intro-art">
           <div aria-hidden="true">${service.slug === 'rediseno-web' ? serviceMockups.redesignDemo() : serviceMockups.mockup(serviceMockups.details[service.slug][1], getSvgIcon)}</div>
           <div class="service-mock-caption"><span>${serviceMockups.details[service.slug][2]}</span><span>${serviceMockups.details[service.slug][3]}</span></div>
           <small class="service-mock-note">Vista ilustrativa · Adaptamos la solución a tu proyecto</small>
         </div>`}
       </div>
-    </section>
+    </section>${isMobileApp ? `
+
+    <section class="section app-case-section" id="app-odiseacloud" aria-labelledby="app-case-title">
+      <div class="container app-case-layout">
+        <div>
+          <h2 id="app-case-title">Nuestra app de gestión de hosting y servicios</h2>
+          <p>Desarrollamos esta aplicación para reunir la operación de OdiseaCloud en el celular. El equipo puede consultar el catálogo, organizar renovaciones y acceder al seguimiento de clientes y soporte desde la misma app.</p>
+        </div>
+        <ul class="app-case-modules">
+          <li><strong>Catálogo de servicios</strong> Busca planes y servicios y revisa su disponibilidad.</li>
+          <li><strong>Renovaciones y proveedores</strong> Accede a ambos módulos desde la pantalla de Operaciones.</li>
+          <li><strong>Clientes, finanzas y soporte</strong> Consulta estas áreas desde la navegación de la aplicación.</li>
+        </ul>
+      </div>
+    </section>` : ''}
 
     ${renderServicePricing(service)}
 
@@ -752,7 +770,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     </section>
   </main>
 
-  ${renderFooter('../../')}
+  ${renderFooter('../../', { autoOpenContact: !isMobileApp })}
 
 </body>
 </html>`;

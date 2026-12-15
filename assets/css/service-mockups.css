@@ -72,16 +72,53 @@
   box-shadow: var(--shadow);
 }
 
-.demo-mobile-app { --stage: #122954; --wash: #2f69a6; }
-.demo-app-device { inset: 7% auto 6% 19%; width: 38%; padding: 2.5cqw; border: 1.2cqw solid #091b39; border-radius: 5cqw; background: #f4f8ff; }
-.demo-app-status { color: #385479; font-size: 2cqw; font-weight: 700; }
-.demo-app-title { margin-block: 2cqw; }
-.demo-app-title .demo-heading b { font-size: 3.7cqw; line-height: 1.15; }
-.demo-app-booking { display: flex; align-items: center; gap: 1.5cqw; padding: 2cqw; border-radius: 2cqw; background: #dceaff; font-size: 2.7cqw; }
-.demo-app-booking svg, .demo-app-menu svg { color: #235cb6; }
-.demo-app-menu { display: grid; gap: 1.7cqw; margin-top: 2.5cqw; color: #35516f; font-size: 2.4cqw; }
-.demo-app-menu span { display: flex; align-items: center; gap: 1.5cqw; }
-.demo-mobile-app .demo-confirm { right: 8%; bottom: 11%; }
+.demo-mobile-app { --stage: #091e30; --wash: #174f66; }
+.app-showcase { min-width: 0; margin: 0; }
+.app-screens {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.14;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 60% 18%, #25627b, transparent 70%), #091e30;
+}
+.app-screens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#a9ddf41c 1px, transparent 1px), linear-gradient(90deg, #a9ddf41c 1px, transparent 1px);
+  background-size: 10cqw 10cqw;
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+.app-screen {
+  position: absolute;
+  overflow: hidden;
+  border: 1.3cqw solid #081828;
+  border-radius: 5cqw;
+  outline: 1px solid #d4f0ff66;
+  background: #eaf1f5;
+  box-shadow: 0 4cqw 9cqw #040f1c88;
+}
+.app-screen img { display: block; width: 100%; height: auto; margin-top: -8.5%; }
+.app-screen-access { width: 38%; left: 9%; top: 17%; transform: rotate(-8deg); }
+.app-screen-catalog { width: 45%; right: 10%; top: 8%; transform: rotate(6deg); }
+.demo-mobile-app .app-screens { aspect-ratio: inherit; border-radius: 0; }
+.app-showcase figcaption { margin-top: 12px; color: #445971; font-size: .83rem; }
+.app-service-hero .service-intro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); }
+.app-service-hero h1 { max-width: 16ch; }
+.app-service-hero .section-subtitle { max-width: 51ch; margin: 0 0 24px; }
+.app-case-section { scroll-margin-top: 140px; }
+.app-case-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(24px, 5vw, 76px); }
+.app-case-layout h2 { margin-bottom: 16px; }
+.app-case-modules { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.app-case-modules li { padding: 0 0 14px 15px; border-inline-start: 2px solid #1683a3; }
+.app-case-modules strong { display: block; margin-bottom: 2px; color: #102b47; }
+@media (max-width: 900px) {
+  .app-service-hero .service-intro-grid, .app-case-layout { grid-template-columns: minmax(0, 1fr); }
+  .app-showcase { width: min(100%, 540px); margin-inline: auto; }
+  .app-service-hero h1, .app-service-hero .section-subtitle { margin-inline: auto; }
+}
 
 .demo-browser {
   inset: 10% auto auto 8%;

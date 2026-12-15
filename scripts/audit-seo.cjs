@@ -33,7 +33,7 @@ for (const url of urls) {
   }
   const service = serviceData.find(item => `/servicios/${item.slug}/` === pathname);
   if (service) {
-    check(html.includes('service-hero-price') && html.includes('service-pricing-section'), 'Visible service pricing: ' + url);
+    check(html.includes('href="#precios-servicio"') && html.includes('id="precios-servicio"') && html.includes('service-pricing-section'), 'Visible service pricing: ' + url);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
       try { const schema = JSON.parse(match[1]); return schema['@graph'] || [schema]; } catch { return []; }
     });

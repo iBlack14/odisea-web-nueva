@@ -29,6 +29,7 @@ module.exports = function organizeService(html) {
     let order = 35, label;
     if (section.index === 0) order = 0;
     else if (/stats/.test(classes)) order = 10;
+    else if (/app-case-section/.test(classes)) { order = 15; label = 'Nuestra app'; }
     else if (/overview|sys-context/.test(classes)) { order = 20; label = 'Resumen'; }
     else if (/features|capabilities/.test(classes)) { order = 30; label = 'Qué incluye'; }
     else if (/showcase/.test(classes)) { order = 40; label = 'Vista previa'; }
