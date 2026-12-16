@@ -8,12 +8,20 @@
 }
 
 .cloud-hero {
-  padding: clamp(62px, 9vw, 144px) 0;
+  --cloud-hero-padding: clamp(62px, 9vw, 144px);
+  padding: calc(var(--cloud-hero-padding) + var(--cloud-header-space, 0px)) 0 var(--cloud-hero-padding);
   background-color: var(--cloud-navy);
   background-image:
     radial-gradient(ellipse at 84% 21%, #1252c6 0%, transparent 52%),
     radial-gradient(ellipse at 66% 100%, #0b4359 0%, transparent 45%);
   color: var(--color-white);
+}
+
+@media screen {
+  body:has(> .site-header):has(> main > .cloud-hero:first-child) {
+    --cloud-header-space: 84px;
+    padding-top: 0;
+  }
 }
 
 .cloud-hero-grid {
@@ -300,7 +308,7 @@
 }
 
 @media (max-width: 600px) {
-  .cloud-hero { padding-block: 55px 30px; }
+  .cloud-hero { --cloud-hero-padding: 55px; padding-bottom: 30px; }
   .cloud-hero-actions .btn { width: 100%; justify-content: center; }
   .cloud-window-dots { display: none; }
   .cloud-features-heading, .cloud-features-list li { grid-template-columns: minmax(0, 1fr); }
