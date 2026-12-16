@@ -37,6 +37,59 @@ function appScreenshots(decorative = false) {
   </div>`;
 }
 
+function appProjectsGallery() {
+  const projects = [
+    {
+      id: 'kora',
+      name: 'Kora Vendedor',
+      description: 'Aplicación para administrar productos, pedidos, pagos y entregas desde el celular.',
+      images: [
+        ['kora-01-resumen-vendedor.jpg', 'Resumen de ventas de Kora Vendedor'],
+        ['kora-02-resumen-tienda.jpg', 'Resumen de la tienda en Kora Vendedor'],
+        ['kora-03-seguimiento-pedido.jpg', 'Seguimiento de un pedido en Kora Vendedor'],
+        ['kora-04-estado-pedido.jpg', 'Estado del pedido en Kora Vendedor'],
+        ['kora-05-compra-confirmada.jpg', 'Compra confirmada en Kora Vendedor'],
+        ['kora-06-pedidos.jpg', 'Listado de pedidos en Kora Vendedor'],
+        ['kora-07-pago.jpg', 'Pago con tarjeta en Kora Vendedor'],
+        ['kora-08-metodo-entrega.jpg', 'Método de entrega en Kora Vendedor'],
+        ['kora-09-direccion-entrega.jpg', 'Dirección de entrega en Kora Vendedor'],
+        ['kora-10-confirmar-compra.jpg', 'Confirmación de compra en Kora Vendedor'],
+        ['../odiseaedu/odiseaedu-02-inicio.jpg', 'Inicio de la tienda Kora'],
+        ['../odiseaedu/odiseaedu-01-mis-favoritos.jpg', 'Productos favoritos en Kora'],
+        ['../odiseaedu/odiseaedu-05-carrito.jpg', 'Carrito de compras de Kora']
+      ]
+    },
+    {
+      id: 'odiseaedu',
+      name: 'OdiseaEdu',
+      description: 'Experiencia educativa móvil para revisar cursos, clases, tareas y progreso académico.',
+      images: [
+        ['odiseaedu-03-resumen-academico.jpg', 'Resumen académico de OdiseaEdu'],
+        ['odiseaedu-04-panel-colegio.jpg', 'Panel del colegio en OdiseaEdu'],
+        ['odiseaedu-06-clases-y-tareas.jpg', 'Clases y tareas en OdiseaEdu'],
+        ['odiseaedu-07-progreso-academico.jpg', 'Progreso académico en OdiseaEdu']
+      ]
+    }
+  ];
+  return `<section class="section app-projects-section" aria-labelledby="app-projects-title">
+    <div class="container">
+      <div class="section-header app-projects-heading">
+        <span class="section-badge">Aplicaciones en acción</span>
+        <h2 class="section-title" id="app-projects-title">Dos experiencias móviles, dos formas de crecer</h2>
+        <p class="section-subtitle">Explora capturas reales de soluciones pensadas para vender, enseñar y administrar desde cualquier lugar.</p>
+      </div>
+      <div class="app-projects-grid">
+        ${projects.map(project => `<article class="app-project-card" aria-labelledby="app-project-${project.id}">
+          <div class="app-project-copy"><span class="app-project-kicker">Aplicación móvil</span><h3 id="app-project-${project.id}">${project.name}</h3><p>${project.description}</p><span class="app-project-count">${project.images.length} pantallas · Vista móvil</span></div>
+          <div class="app-project-shots" aria-label="Capturas de ${project.name}">
+            ${project.images.map(([file, alt], index) => `<figure class="app-project-shot"><img src="/assets/images/aplicaciones/${project.id}/${file}" alt="${alt}" width="360" height="800" loading="${index < 2 ? 'lazy' : 'lazy'}" decoding="async"><figcaption>${String(index + 1).padStart(2, '0')}</figcaption></figure>`).join('')}
+          </div>
+        </article>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
 const scenes = {
   web: () => `
     ${browser('estudionorte.pe', `<div class="demo-web-content">
@@ -192,4 +245,4 @@ function redesignDemo() {
 }
 
 
-module.exports = { appScreenshots, details, mockup, redesignDemo };
+module.exports = { appScreenshots, appProjectsGallery, details, mockup, redesignDemo };

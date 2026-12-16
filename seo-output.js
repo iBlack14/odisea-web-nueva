@@ -11,6 +11,7 @@ module.exports = function finalizeSeo(urls) {
   assets.push('assets/css/service-mockups.css');
   assets.push('assets/css/portfolio.css');
   assets.push('assets/css/home-responsive.css');
+  assets.push('assets/css/home-agency.css');
   assets.push('assets/css/interactions.css');
   assets.push('assets/css/service-hierarchy.css');
   assets.push('assets/css/tiendas-virtuales.css');
