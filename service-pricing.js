@@ -13,6 +13,18 @@ const hostingPlans = [
   note: `${plan.storage} GB NVMe, hasta ${plan.sites} ${plan.sites === 1 ? 'sitio' : 'sitios'} y ${plan.mailboxes} buzones. cPanel, SSL y registro .com incluido el primer año. Dominio .pe con costo adicional.`
 }));
 
+const mailPlans = [
+  { id: 'correo-individual', name: 'Individual', price: 47, scope: 'Un buzón para trabajar con tu propio dominio.', specs: [['Buzones', '1'], ['Plataforma', 'cPanel'], ['Acceso', 'Webmail e IMAP']] },
+  { id: 'correo-equipo', name: 'Equipo', price: 129, featured: true, scope: 'Buzones separados para ventas, administración y atención.', specs: [['Buzones', '3'], ['Plataforma', 'cPanel'], ['Acceso', 'Webmail e IMAP']] },
+  { id: 'correo-teams', name: 'Correo Teams', scope: 'Para migrar tu correo o configurar Microsoft 365 o Google Workspace.', specs: [['Buzones', 'Según tu equipo'], ['Plataforma', 'Según tus necesidades'], ['Migración', 'Opcional']] }
+].map(plan => ({
+  ...plan,
+  slug: 'correo-corporativo',
+  category: 'infraestructura',
+  unit: 'por año',
+  note: plan.price ? `${plan.specs[0][1]} ${plan.specs[0][1] === '1' ? 'buzón' : 'buzones'} con dominio propio. Registro del dominio y migración por separado.` : 'Configuración, licencias y migración según el alcance acordado.'
+}));
+
 const offers = [
   { slug: 'desarrollo-aplicaciones-moviles', category: 'desarrollo', name: 'Aplicación móvil a medida', scope: 'Diseño y desarrollo según los usuarios, plataformas e integraciones de tu proyecto.', note: 'La propuesta detalla el alcance, el plazo, las integraciones y los costos de publicación o servicios externos cuando correspondan.' },
   { slug: 'desarrollo-web', category: 'web', name: 'Landing page', price: 656, regular: 669, unit: 'pago único', featured: true, scope: 'Una página de aterrizaje con hasta 6 secciones, adaptable a móvil y con botón de contacto.', note: 'Dominio y hosting se definen según el proyecto.' },
@@ -24,7 +36,7 @@ const offers = [
   { slug: 'aulas-virtuales', category: 'educacion', name: 'Aula virtual', price: 1850, regular: 1890, unit: 'desde · primer año', scope: 'Implementación inicial de plataforma educativa y configuración base.', note: 'Capacidad, almacenamiento, soporte y renovación se detallan en la propuesta.' },
   { slug: 'integraciones-automatizaciones', category: 'desarrollo', name: 'Automatización de un proceso', price: 1425, regular: 1490, unit: 'desde', scope: 'Automatización de un flujo sencillo entre herramientas compatibles.', note: 'Licencias externas, consumo de APIs y mantenimiento se cotizan aparte.' },
   ...hostingPlans,
-  { slug: 'correo-corporativo', category: 'infraestructura', name: 'Correo corporativo', price: 47, regular: 49, unit: 'por cuenta · año', scope: 'Cuenta de correo profesional con dominio propio.', note: 'Para buzones independientes. Confirmamos el espacio y el costo del dominio si necesitas registrarlo.' },
+  ...mailPlans,
   { slug: 'dominios', category: 'infraestructura', name: 'Dominio .pe / .edu.pe', price: 110, regular: 110, unit: 'por año', heroLabel: 'Precio para dominios .pe y .edu.pe', scope: 'Registro o renovación de dominios .pe y .edu.pe por un año.', note: '.edu.pe está reservado para instituciones educativas. .com, .com.pe y otras extensiones se cotizan aparte a precios accesibles.' },
   { slug: 'servidores-vps', category: 'infraestructura', name: 'Servidor VPS', price: 47, regular: 50, unit: 'por mes · desde', scope: 'Servidor virtual de entrada con recursos definidos para tu proyecto.', note: 'Administración, respaldos y recursos adicionales se especifican al cotizar.' },
   { slug: 'mantenimiento-web', category: 'soporte', name: 'Mantenimiento web', price: 189, regular: 199, unit: 'por mes · desde', scope: 'Actualizaciones y revisión periódica de un sitio web.', note: 'Nuevas funciones, emergencias y cambios mayores no están incluidos.' },
@@ -46,7 +58,6 @@ const benefits = {
   'Sistema web a medida': ['Un proceso principal digitalizado', 'Roles de acceso básicos', 'Alcance inicial definido'],
   'Aula virtual': ['Plataforma educativa inicial', 'Configuración base', 'Preparación para cursos y usuarios'],
   'Automatización de un proceso': ['Un flujo de trabajo automatizado', 'Conexión de herramientas compatibles', 'Alcance acordado antes de iniciar'],
-  'Correo corporativo': ['Correo con tu propio dominio', 'Una cuenta profesional', 'Configuración según el proveedor'],
   'Dominio .pe / .edu.pe': ['Registro o renovación por un año', 'Dominio .pe o .edu.pe', 'Revisión de disponibilidad'],
   'Servidor VPS': ['Servidor virtual de entrada', 'Recursos definidos para el proyecto', 'Escalabilidad según necesidad'],
   'Mantenimiento web': ['Actualizaciones periódicas', 'Revisión del sitio', 'Trabajo mensual acordado'],
@@ -68,7 +79,6 @@ const benefitDetails = {
   'Sistema web a medida': ['Convertimos un flujo de trabajo acordado en una primera versión funcional.', 'Preparamos niveles de acceso para los perfiles incluidos en el MVP.', 'Precisamos las funciones de esta etapa antes del desarrollo.'],
   'Aula virtual': ['Preparamos una primera versión del entorno de aprendizaje.', 'Ajustamos la estructura y opciones iniciales del sistema.', 'Dejamos definida la organización inicial para operar la plataforma.'],
   'Automatización de un proceso': ['Reducimos pasos manuales de una tarea concreta.', 'Vinculamos los sistemas que admitan la conexión prevista.', 'Acordamos entradas, acciones y resultado esperado del flujo.'],
-  'Correo corporativo': ['Una dirección profesional asociada a tu marca.', 'El precio corresponde a una cuenta por año.', 'Definimos la plataforma y sus ajustes antes de activarla.'],
   'Dominio .pe / .edu.pe': ['Un año de registro o renovación de la extensión indicada.', 'Elegimos la extensión adecuada según tu organización.', 'Comprobamos el nombre antes de avanzar con el trámite.'],
   'Servidor VPS': ['Una instancia virtual para alojar tu proyecto.', 'La propuesta especifica capacidad, límites y uso previsto.', 'Evaluamos ampliaciones si el proyecto requiere más recursos.'],
   'Mantenimiento web': ['Atendemos las actualizaciones acordadas durante el periodo.', 'Revisamos el estado del sitio de forma periódica.', 'Delimitamos tareas y frecuencia en la propuesta mensual.'],
@@ -88,19 +98,25 @@ function whatsappLink(message, label, className) {
   return `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-whatsapp="${esc(message)}" data-cta="${esc(label)}">${esc(label)}</a>`;
 }
 
-function renderHostingPricing() {
-  const cards = hostingPlans.map(plan => `<article class="hosting-plan${plan.featured ? ' hosting-plan-featured' : ''}" aria-labelledby="plan-${plan.name.toLowerCase()}">
-    <header><h3 id="plan-${plan.name.toLowerCase()}">${plan.name}</h3>${plan.featured ? '<span class="hosting-plan-recommended">Recomendado</span>' : ''}
+function renderPlan(plan, id, specs, message, button) {
+  return `<article id="${id}" class="hosting-plan${plan.featured ? ' hosting-plan-featured' : ''}" aria-labelledby="${id}-title">
+    <header><h3 id="${id}-title">${esc(plan.name)}</h3>${plan.featured ? '<span class="hosting-plan-recommended">Recomendado</span>' : ''}
       <p>${esc(plan.scope)}</p>
     </header>
-    <p class="hosting-plan-price"><strong><span>S/</span> ${money(plan.price)}</strong> al año</p>
+    <p class="hosting-plan-price">${plan.price ? `<strong><span>S/</span> ${money(plan.price)}</strong> al año` : '<strong class="hosting-plan-quote">A medida</strong>'}</p>
     <dl class="hosting-plan-specs">
-      <div><dt>Almacenamiento NVMe</dt><dd>${plan.storage} GB</dd></div>
-      <div><dt>Sitios web</dt><dd>${plan.sites === 1 ? '1' : `Hasta ${plan.sites}`}</dd></div>
-      <div><dt>Buzones corporativos</dt><dd>Hasta ${plan.mailboxes}</dd></div>
+      ${specs.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}
     </dl>
-    ${whatsappLink(`Hola, OdiseaCloud. Me interesa el plan de hosting ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar el dominio y la activación?`, `Solicitar ${plan.name} por WhatsApp`, `service-price-cta${plan.featured ? '' : ' is-outline'}`)}
-  </article>`).join('');
+    ${whatsappLink(message, button, `service-price-cta${plan.featured ? '' : ' is-outline'}`)}
+  </article>`;
+}
+
+function renderHostingPricing() {
+  const cards = hostingPlans.map(plan => renderPlan(plan, `hosting-${plan.name.toLowerCase()}`, [
+    ['Almacenamiento NVMe', `${plan.storage} GB`],
+    ['Sitios web', plan.sites === 1 ? '1' : `Hasta ${plan.sites}`],
+    ['Buzones corporativos', `Hasta ${plan.mailboxes}`]
+  ], `Hola, OdiseaCloud. Me interesa el plan de hosting ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar el dominio y la activación?`, `Solicitar ${plan.name} por WhatsApp`)).join('');
   return `<section class="section service-pricing-section hosting-pricing" id="precios-servicio" aria-labelledby="service-pricing-title">
     <div class="container">
       <div class="hosting-pricing-heading"><h2 id="service-pricing-title">Planes de hosting web</h2><p>Elige el espacio, los sitios y los buzones que necesita tu negocio. Precios anuales en soles peruanos.</p></div>
@@ -114,25 +130,41 @@ function renderHostingPricing() {
         </ul>
       </div>
       <aside class="hosting-mail-panel" aria-labelledby="hosting-mail-title">
-        <div><h3 id="hosting-mail-title">Correo profesional para tu equipo</h3><p>Usa direcciones como <b>ventas@tuempresa.com</b> o <b>soporte@tuempresa.com</b>. Si necesitas migrar buzones, configurar Outlook o preparar Microsoft 365 o Google Workspace, solicita una propuesta de Correo Pro.</p></div>
-        <a class="btn btn-outline" href="../correo-corporativo/#correo-pro">Ver Correo Pro</a>
+        <div><h3 id="hosting-mail-title">Correo profesional para tu equipo</h3><p>Usa direcciones como <b>ventas@tuempresa.com</b> o <b>soporte@tuempresa.com</b>. Si necesitas migrar buzones, configurar Outlook o preparar Microsoft 365 o Google Workspace, solicita una propuesta de Correo Teams.</p></div>
+        <a class="btn btn-outline" href="../correo-corporativo/#correo-teams">Ver Correo Teams</a>
       </aside>
     </div>
   </section>`;
 }
 
-function renderMailPro() {
-  return `<aside class="hosting-mail-panel mail-pro-panel" id="correo-pro" aria-labelledby="mail-pro-title">
-    <div><h3 id="mail-pro-title">Correo Pro para equipos</h3><p>Te ayudamos a poner en marcha el correo con tu dominio, ya sea en cPanel, Microsoft 365 o Google Workspace. Cotizamos la configuración, las licencias y la migración según el número de usuarios y el historial que necesites conservar.</p>
-      <ul><li>Alta de buzones y ayuda para conectarlos a Outlook o al celular.</li><li>Configuración de DNS y autenticación con SPF, DKIM y DMARC según la plataforma.</li><li>Plan de migración para los buzones y carpetas que quieras conservar.</li></ul>
-      <a class="mail-pro-hosting-link" href="../hosting-web/#precios-servicio">Ver planes de hosting con buzones incluidos</a>
+function renderMailPricing() {
+  const cards = mailPlans.map(plan => renderPlan(plan, plan.id, plan.specs,
+    plan.price ? `Hola, OdiseaCloud. Me interesa el plan de correo ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar mi dominio y la activación?` : `Hola, OdiseaCloud. Quiero cotizar ${plan.name} para mi equipo. ¿Podemos revisar el número de buzones, el dominio y si necesitamos migrar correos?`,
+    `${plan.price ? 'Solicitar' : 'Cotizar'} ${plan.name} por WhatsApp`
+  )).join('');
+  return `<section class="section service-pricing-section hosting-pricing" id="precios-servicio" aria-labelledby="service-pricing-title">
+    <div class="container">
+      <div class="hosting-pricing-heading"><h2 id="service-pricing-title">Planes de correo corporativo</h2><p>Contrata buzones con tu dominio, incluso si tienes el hosting con otro proveedor. Precios anuales en soles peruanos.</p></div>
+      <div class="hosting-plan-grid">${cards}</div>
+      <div class="hosting-included">
+        <h3>Configuración y costos adicionales</h3>
+        <ul>
+          <li><strong>Tu dominio</strong><span>Puedes conectar el dominio que ya usas. Si necesitas registrar uno, se cotiza por separado.</span></li>
+          <li><strong>Tus buzones</strong><span>Te ayudamos con la activación y la autenticación del dominio. Confirmamos la cuota por buzón antes de contratar.</span></li>
+          <li><strong>Migración y licencias</strong><span>Cotizamos el traslado de mensajes y carpetas, y las licencias de Microsoft 365 o Google Workspace según tu equipo.</span></li>
+        </ul>
+      </div>
+      <aside class="hosting-mail-panel" aria-labelledby="mail-hosting-title">
+        <div><h3 id="mail-hosting-title">¿También necesitas alojar tu web?</h3><p>Los planes de hosting incluyen alojamiento NVMe, cPanel y buzones corporativos en una misma cuenta.</p></div>
+        <a class="btn btn-outline" href="../hosting-web/#precios-servicio">Ver planes de hosting</a>
+      </aside>
     </div>
-    ${whatsappLink('Hola, OdiseaCloud. Quiero cotizar Correo Pro para mi equipo. ¿Podemos revisar el número de buzones, el dominio y si necesitamos migrar correos?', 'Cotizar Correo Pro por WhatsApp', 'btn btn-primary')}
-  </aside>`;
+  </section>`;
 }
 
 function renderServicePricing(service) {
   if (service.slug === 'hosting-web') return renderHostingPricing();
+  if (service.slug === 'correo-corporativo') return renderMailPricing();
   const selected = offers.filter(offer => offer.slug === service.slug);
   if (!selected.length) return '';
   const cards = selected.map(offer => {
@@ -146,17 +178,13 @@ function renderServicePricing(service) {
       ${offer.note ? `<p class="service-price-note"><strong>A tener en cuenta</strong>${esc(offer.note)}</p>` : ''}<a class="service-price-cta${offer.price ? '' : ' is-outline'}" href="#" data-whatsapp="${esc(message)}" data-cta="Cotizar ${esc(offer.name)}">Consultar este servicio <span aria-hidden="true">↗</span></a></div>
     </article>`;
   }).join('');
-  const isMail = service.slug === 'correo-corporativo';
-  const title = isMail ? 'Correo corporativo por cuenta' : selected.every(offer => !offer.price) ? 'Definimos el alcance contigo' : selected.length > 1 ? 'Elige cómo quieres empezar' : 'Una inversión clara para empezar';
-  const introduction = isMail
-    ? 'Contrata buzones con tu dominio aunque ya tengas hosting en otro proveedor o todavía no tengas una página web.'
-    : 'Te mostramos un punto de partida y qué incluye. Antes de comenzar confirmamos contigo el alcance, los plazos y cualquier costo de terceros.';
+  const title = selected.every(offer => !offer.price) ? 'Definimos el alcance contigo' : selected.length > 1 ? 'Elige cómo quieres empezar' : 'Una inversión clara para empezar';
   return `<section class="section service-pricing-section" id="precios-servicio" aria-labelledby="service-pricing-title"><div class="container service-pricing-layout">
     <div class="service-pricing-copy"><span class="section-badge">${selected.some(offer => offer.price) ? 'Precios y alcance' : 'Alcance a medida'}</span><h2 id="service-pricing-title">${title}</h2>
-      <p>${introduction}</p><p>Precios en soles peruanos (PEN). Si nos escribes desde otro país de Latinoamérica, confirmamos la moneda y la forma de pago en tu propuesta.</p>
+      <p>Te mostramos un punto de partida y qué incluye. Antes de comenzar confirmamos contigo el alcance, los plazos y cualquier costo de terceros.</p><p>Precios en soles peruanos (PEN). Si nos escribes desde otro país de Latinoamérica, confirmamos la moneda y la forma de pago en tu propuesta.</p>
       <div class="service-pricing-assurance"><span aria-hidden="true">✓</span><span>La propuesta final deja claros los entregables y costos antes de contratar.</span></div>
     </div><div class="service-pricing-cards">${cards}</div>
-  </div>${isMail ? `<div class="container">${renderMailPro()}</div>` : ''}</section>`;
+  </div></section>`;
 }
 
 function renderHeroPrice(service) {

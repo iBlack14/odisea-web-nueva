@@ -13,6 +13,7 @@ const renderDomainPanel = require('./domain-panel');
 const serviceSections = require('./service-sections');
 const renderSystemsPage = require('./systems-page');
 const { offers: serviceOffers, renderServicePricing, renderHeroPrice } = require('./service-pricing');
+const { renderCloudHero, renderCloudFeatures } = require('./cloud-service');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'servicios.json'), 'utf8'));
 // Locally bundled service icons.
@@ -65,6 +66,9 @@ function ensureServicePricing(html, service) {
   }
   if (['hosting-web', 'correo-corporativo'].includes(service.slug) && !html.includes('assets/css/hosting-plans.css')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="../../assets/css/hosting-plans.css">\n</head>');
+  }
+  if (['hosting-web', 'correo-corporativo'].includes(service.slug) && !html.includes('assets/js/cloud-preview.js')) {
+    html = html.replace('</head>', '<script src="../../assets/js/cloud-preview.js" defer></script>\n</head>');
   }
   if (html.includes('id="precios-servicio"')) {
     if (service.slug === 'tiendas-virtuales') {
@@ -423,6 +427,7 @@ data.services.forEach(service => {
 
   const mascotOnLeft = service.id % 2 === 0;
   const isMobileApp = service.slug === 'desarrollo-aplicaciones-moviles';
+  const isHosting = service.slug === 'hosting-web';
   const explicitRelated = Array.isArray(service.relatedSlugs)
     ? service.relatedSlugs.map(slug => data.services.find(item => item.slug === slug)).filter(Boolean)
     : [];
@@ -488,7 +493,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
 
   <main>
     <!-- HERO DEL SERVICIO -->
-    <section class="section section-soft-blue service-intro ${service.slug === 'dominios' ? 'domain-search-hero' : isMobileApp ? 'app-service-hero' : ''}">
+    ${isHosting ? renderCloudHero(service, getSvgIcon) : `<section class="section section-soft-blue service-intro ${service.slug === 'dominios' ? 'domain-search-hero' : isMobileApp ? 'app-service-hero' : ''}">
       <div class="container service-intro-grid ${mascotOnLeft && !isMobileApp ? 'mascot-on-left' : ''}">
         <div class="service-intro-copy">
         ${isMobileApp ? '' : `<span class="section-badge">${service.categoryName} &bull; Servicio ${service.number}</span>
@@ -519,7 +524,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
           <small class="service-mock-note">Vista ilustrativa · Adaptamos la solución a tu proyecto</small>
         </div>`}
       </div>
-    </section>${isMobileApp ? `
+    </section>`}${isMobileApp ? `
 
     <section class="section app-case-section" id="app-odiseacloud" aria-labelledby="app-case-title">
       <div class="container app-case-layout">
@@ -544,7 +549,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     ${serviceSections.overview(service, getSvgIcon)}
 
     <!-- CARACTERÍSTICAS Y ALCANCE -->
-    <section class="section service-features-section" aria-labelledby="features-heading">
+    ${isHosting ? renderCloudFeatures(service) : `<section class="section service-features-section" aria-labelledby="features-heading">
       <div class="container">
         <div class="features-heading">
           <div><span class="section-badge">Alcance y funcionalidades</span>
@@ -556,7 +561,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
         ${renderFeatures(service)}
         <div class="features-closing"><p>Revisamos contigo las funciones y prioridades para definir el alcance de tu propuesta.</p><a href="#" data-whatsapp="${service.whatsappMessage}">Conversemos sobre tu proyecto ${getSvgIcon('arrowRight')}</a></div>
       </div>
-    </section>
+    </section>`}
 
     ${service.useCases ? `<section class="section"><div class="container">
       <div class="section-header"><span class="section-badge">Aplicaciones para tu negocio</span>
@@ -772,7 +777,7 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     </section>
   </main>
 
-  ${renderFooter('../../', { autoOpenContact: !isMobileApp })}
+  ${renderFooter('../../', { autoOpenContact: !isMobileApp && !isHosting })}
 
 </body>
 </html>`;
@@ -792,6 +797,10 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     const currentContent = fs.readFileSync(currentFilePath, 'utf8');
     if (currentContent.includes('av-page') || currentContent.includes('shop-page') || currentContent.includes('web-motion-page') || currentContent.includes('mail-page')) {
       let preserved = currentContent;
+      if (service.slug === 'correo-corporativo') {
+        preserved = preserved.replace(/<section class="(?:mail-hero|cloud-hero cloud-hero-mail)"[^>]*>[\s\S]*?<\/section>/, () => renderCloudHero(service, getSvgIcon));
+        preserved = preserved.replace(/<section class="section (?:mail-features|cloud-features)"[^>]*>[\s\S]*?<\/section>/, () => renderCloudFeatures(service));
+      }
       // Custom service layouts share the same navigation and footer as every page.
       const sharedHeader = renderHeader('servicios', '../../');
       const sharedFooter = renderFooter('../../');
