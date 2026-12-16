@@ -99,9 +99,9 @@ const scenes = {
     <div class="demo-host-panel demo-panel">
       ${heading('Panel de hosting', 'En línea')}
       <div class="demo-service-row">${icon('globe')} <b>tuempresa.pe</b><small>SSL activo</small></div>
-      <div class="demo-host-storage"><small>Almacenamiento</small><b>8,2 / 30 GB</b></div>${meter(27)}
+      <div class="demo-host-storage"><small>Almacenamiento</small><b>2,7 / 10 GB</b></div>${meter(27)}
     </div>
-    ${badge(icon, 'check', 'Copia completada', 'Respaldo automático')}`,
+    ${badge(icon, 'check', 'Correo activado', 'ventas@tuempresa.pe')}`,
 
   mail: (icon) => `
     <div class="demo-mailbox demo-panel">

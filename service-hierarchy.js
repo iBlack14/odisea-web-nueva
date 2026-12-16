@@ -30,11 +30,13 @@ module.exports = function organizeService(html) {
     if (section.index === 0) order = 0;
     else if (/stats/.test(classes)) order = 10;
     else if (/app-case-section/.test(classes)) { order = 15; label = 'Nuestra app'; }
+    else if (/hosting-pricing/.test(classes)) { order = 18; label = 'Planes'; }
     else if (/overview|sys-context/.test(classes)) { order = 20; label = 'Resumen'; }
     else if (/features|capabilities/.test(classes)) { order = 30; label = 'Qué incluye'; }
     else if (/showcase/.test(classes)) { order = 40; label = 'Vista previa'; }
     else if (/technologies|stack|architecture/.test(classes) || /Tecnologías e integraciones/i.test(title)) order = 50;
     else if (/guide|sys-team/.test(classes)) order = 60;
+    else if (/hosting-activation/.test(classes)) { order = 70; label = 'Activación'; }
     else if (/process/.test(classes) || /puesta en marcha|paso a paso|cómo trabajamos/i.test(title)) { order = 70; label = 'Cómo trabajamos'; }
     else if (/service-pricing-section/.test(classes)) { order = 80; label = 'Precios'; }
     else if (/faq/.test(classes) || /preguntas frecuentes|resolvemos tus dudas/i.test(title)) { order = 90; label = 'Preguntas'; }

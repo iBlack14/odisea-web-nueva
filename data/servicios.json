@@ -556,12 +556,12 @@
       "categoryName": "Infraestructura Cloud",
       "featured": true,
       "shortDesc": "Alojamiento confiable con cPanel, discos SSD NVMe, certificados SSL gratuitos y soporte técnico.",
-      "heroTagline": "Velocidad, estabilidad y seguridad para alojar tus proyectos web",
-      "fullDesc": "Ofrecemos alojamiento web para páginas corporativas, tiendas virtuales y aplicaciones de empresas en Perú. Revisamos el espacio ocupado, el consumo de recursos, las versiones de PHP y bases de datos y la frecuencia de respaldo que requiere tu proyecto. La propuesta especifica recursos, acceso al panel, certificado SSL y soporte. Si vienes de otro proveedor, evaluamos la migración de archivos, base de datos y correo antes de coordinar el cambio de DNS.",
+      "heroTagline": "Aloja tu web desde 5 GB NVMe y usa tu propio dominio para el correo de tu negocio. Todos los planes incluyen cPanel, SSL y un .com el primer año.",
+      "fullDesc": "Alojamos páginas web para negocios y profesionales en Perú. Elige tu plan anual según el número de sitios, los buzones y el espacio que necesitas. Desde cPanel puedes gestionar los archivos, las bases de datos y el correo. Si vienes de otro proveedor, revisamos tu sitio y tus buzones antes de coordinar el cambio de DNS.",
       "icon": "server",
       "whatsappMessage": "Hola, OdiseaCloud. Deseo recibir información sobre sus planes de hosting y servidores.",
       "benefits": [
-        "Disponibilidad superior al 99.9% para que tu sitio nunca se detenga",
+        "Planes anuales desde 5 GB de almacenamiento NVMe",
         "Velocidad de carga acelerada con unidades de almacenamiento NVMe",
         "Panel cPanel líder de la industria en español",
         "Certificados de seguridad SSL instalados y renovados sin costo"
@@ -570,14 +570,13 @@
         "Panel de control cPanel intuitivo y completo",
         "Discos de alta velocidad SSD NVMe",
         "Certificados SSL Let's Encrypt gratuitos incluidos",
-        "Copias de seguridad programadas y restaurables",
-        "Soporte para múltiples versiones de PHP y bases de datos MySQL",
-        "Protección contra ataques de denegación de servicio (DDoS)"
+        "Subdominios y acceso FTP para gestionar archivos",
+        "Alojamiento compatible con PHP y bases de datos MySQL",
+        "Correo con dominio propio, webmail y conexión IMAP/SMTP"
       ],
       "technologies": [
         "cPanel",
-        "CloudLinux",
-        "Apache/LiteSpeed",
+        "PHP",
         "MySQL",
         "SSL/TLS"
       ],
@@ -596,7 +595,11 @@
         },
         {
           "q": "¿El hosting incluye dominio y correo corporativo?",
-          "a": "Son servicios diferentes. La propuesta indica si incluye registro o renovación del dominio y cuentas de correo, con sus límites. Puedes conservar un dominio registrado en otra empresa y configurar los DNS para usar el alojamiento."
+          "a": "Sí. Los planes anuales incluyen el registro de un dominio .com disponible el primer año y hasta 5, 15 o 30 cuentas de correo, según el plan. El .pe y la renovación del dominio se cotizan por separado. También puedes conectar un dominio que ya tengas."
+        },
+        {
+          "q": "¿Cómo se reparte el espacio del plan?",
+          "a": "El espacio NVMe es el total de la cuenta cPanel. Tus sitios, bases de datos y buzones ocupan parte de ese mismo espacio."
         },
         {
           "q": "¿Qué diferencia hay entre hosting compartido y VPS?",
@@ -607,8 +610,8 @@
           "a": "Antes de contratar confirmamos frecuencia, retención, qué archivos y bases de datos se respaldan y cómo se solicita una restauración. Conviene mantener también una copia independiente de los datos importantes."
         }
       ],
-      "seoTitle": "Hosting para empresas desde S/ 377/año | OdiseaCloud",
-      "seoDescription": "Hosting web empresarial desde S/ 377 al año. Revisa almacenamiento, correo, cPanel, SSL, copias y renovación antes de elegir tu plan.",
+      "seoTitle": "Hosting web desde S/ 120 al año | OdiseaCloud",
+      "seoDescription": "Planes de hosting en Perú desde S/ 120 al año con 5 GB NVMe, cPanel, SSL y correo corporativo. Dominio .com incluido el primer año.",
       "overviewTitle": "Hosting web para empresas en Perú",
       "mascot": {
         "image": "/assets/images/mascotas/hosting-web.webp",
@@ -616,20 +619,25 @@
         "width": 960,
         "height": 1200
       },
-      "primaryCta": "Contrata tu hosting empresarial",
-      "targetAudience": "Empresas y profesionales que buscan máxima estabilidad, certificados SSL incluidos y soporte técnico en español sin caídas inesperadas.",
-      "clientReceives": "Alojamiento web en servidores de alta velocidad (NVMe), copias de seguridad periódicas, cPanel intuitivo y soporte técnico directo.",
+      "primaryCta": "Consultar por hosting en WhatsApp",
+      "targetAudience": "Negocios y profesionales que necesitan alojamiento web y buzones con su dominio.",
+      "clientReceives": "Acceso a cPanel, almacenamiento NVMe, certificado SSL y buzones corporativos según el plan elegido.",
       "migrationOffer": {
-        "badge": "Beneficio Exclusivo",
-        "title": "¿Ya tienes tu página en otro proveedor? Te la migramos GRATIS a OdiseaCloud",
-        "desc": "Si sufres por servidores lentos, caídas frecuentes o soporte deficiente, cámbiate a OdiseaCloud. Al contratar tu plan de Hosting Empresarial, nuestro equipo técnico realiza la migración completa de tu web, base de datos y cuentas de correo sin costo adicional de mano de obra.",
+        "badge": "Migración web",
+        "title": "¿Ya tienes tu página en otro proveedor?",
+        "desc": "Revisamos la compatibilidad, el tamaño y los buzones de tu sitio. Según el alcance, tu plan anual puede incluir la mano de obra de migración. Te confirmamos las condiciones antes de coordinar el traslado.",
         "ctaText": "Quiero migrar mi web a OdiseaCloud",
-        "ctaMsg": "Hola, OdiseaCloud. Tengo mi página web en otro proveedor y quisiera migrarla gratis a su hosting."
+        "ctaMsg": "Hola, OdiseaCloud. Tengo mi página web en otro proveedor y quisiera consultar la migración a su hosting."
       },
       "heroTitle": "Hosting web para empresas en Perú",
+      "activationSteps": [
+        { "step": "01", "title": "Elige tu plan", "desc": "Indícanos cuántas webs y buzones necesitas." },
+        { "step": "02", "title": "Confirma tu dominio", "desc": "Revisamos si tu .com está disponible o conectamos el dominio que ya usas." },
+        { "step": "03", "title": "Activa tu hosting", "desc": "Recibe el acceso a cPanel para publicar tu sitio y crear los buzones de tu equipo." }
+      ],
       "selectionAdvice": {
         "title": "Cómo elegir un hosting para tu negocio",
-        "text": "Compara recursos y límites del plan, no solo el precio anunciado. Revisa almacenamiento, CPU y memoria, cantidad de sitios, backups y recuperación, compatibilidad con tu aplicación, soporte y precio de renovación. Un hosting compartido puede servir a una web corporativa; una aplicación con procesos exigentes puede necesitar un VPS. Atender desde Perú no significa que el centro de datos esté ubicado en Perú: confirmamos la región del alojamiento en la propuesta."
+        "text": "Cuenta tus sitios y buzones, y estima el espacio que ocupan juntos. Si ya tienes una web, indícanos qué plataforma usas y cuánto espacio necesita para recomendarte un plan compatible. Antes de contratar puedes consultar los límites de recursos, los respaldos y la renovación."
       },
       "relatedSlugs": [
         "dominios",

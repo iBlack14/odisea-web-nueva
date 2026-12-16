@@ -14,6 +14,7 @@ module.exports = function finalizeSeo(urls) {
   assets.push('assets/css/interactions.css');
   assets.push('assets/css/service-hierarchy.css');
   assets.push('assets/css/tiendas-virtuales.css');
+  assets.push('assets/css/hosting-plans.css');
   const versions = Object.fromEntries(assets.map(asset => [asset, crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, asset))).digest('hex').slice(0, 10)]));
   const serviceImages = new Map(services.filter(service => service.socialImage).map(service => [
     `servicios/${service.slug}/`, service.socialImage

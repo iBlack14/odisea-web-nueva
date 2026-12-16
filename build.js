@@ -63,6 +63,9 @@ function ensureServicePricing(html, service) {
     };
     html = html.replace('</head>', `<script type="application/ld+json">\n${JSON.stringify(schema).replace(/</g, '\\u003c')}\n</script>\n</head>`);
   }
+  if (['hosting-web', 'correo-corporativo'].includes(service.slug) && !html.includes('assets/css/hosting-plans.css')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="../../assets/css/hosting-plans.css">\n</head>');
+  }
   if (html.includes('id="precios-servicio"')) {
     if (service.slug === 'tiendas-virtuales') {
       const heroPrice = /<a\b[^>]*class="service-hero-price(?: [^"]*)?"[^>]*href="#precios-servicio"[^>]*>[\s\S]*?<\/a>/;
@@ -721,16 +724,15 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
     ` : ''}
 
     <!-- PROCESO DE TRABAJO -->
-    <section class="section section-dark">
+    <section class="section section-dark${service.activationSteps ? ' hosting-activation' : ''}">
       <div class="container">
         <div class="section-header">
           <span class="section-badge section-badge-dark">Metodología</span>
-          <h2 class="section-title">De tu idea a la puesta en marcha</h2>
-          <p class="section-subtitle">Un proceso claro y transparente en 4 fases bien definidas.</p>
+          <h2 class="section-title">${service.activationSteps ? 'Cómo activamos tu hosting' : 'De tu idea a la puesta en marcha'}</h2>${service.activationSteps ? '' : '\n          <p class="section-subtitle">Un proceso claro y transparente en 4 fases bien definidas.</p>'}
         </div>
 
         <div class="workflow-grid">
-          ${data.workflow.map(w => `
+          ${(service.activationSteps || data.workflow).map(w => `
             <div class="workflow-card" style="background-color: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1);">
               <div class="workflow-step-badge">${w.step}</div>
               <h3 class="workflow-title" style="color: var(--color-white);">${w.title}</h3>
