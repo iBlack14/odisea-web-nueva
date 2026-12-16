@@ -16,7 +16,7 @@ const hostingPlans = [
 const mailPlans = [
   { id: 'correo-individual', name: 'Individual', price: 47, scope: 'Un buzón para trabajar con tu propio dominio.', specs: [['Buzones', '1'], ['Plataforma', 'cPanel'], ['Acceso', 'Webmail e IMAP']] },
   { id: 'correo-equipo', name: 'Equipo', price: 129, featured: true, scope: 'Buzones separados para ventas, administración y atención.', specs: [['Buzones', '3'], ['Plataforma', 'cPanel'], ['Acceso', 'Webmail e IMAP']] },
-  { id: 'correo-teams', name: 'Correo Teams', scope: 'Para migrar tu correo o configurar Microsoft 365 o Google Workspace.', specs: [['Buzones', 'Según tu equipo'], ['Plataforma', 'Según tus necesidades'], ['Migración', 'Opcional']] }
+  { id: 'correo-teams', name: 'Empresarial', scope: 'Para empresas que necesitan más.', specs: [['Buzones', 'Personalizado'], ['Plataforma', 'Según tus necesidades'], ['Migración', 'Opcional']] }
 ].map(plan => ({
   ...plan,
   slug: 'correo-corporativo',
@@ -112,15 +112,45 @@ function renderPlan(plan, id, specs, message, button) {
 }
 
 function renderHostingPricing() {
-  const cards = hostingPlans.map(plan => renderPlan(plan, `hosting-${plan.name.toLowerCase()}`, [
-    ['Almacenamiento NVMe', `${plan.storage} GB`],
-    ['Sitios web', plan.sites === 1 ? '1' : `Hasta ${plan.sites}`],
-    ['Buzones corporativos', `Hasta ${plan.mailboxes}`]
-  ], `Hola, OdiseaCloud. Me interesa el plan de hosting ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar el dominio y la activación?`, `Solicitar ${plan.name} por WhatsApp`)).join('');
+  const features = [
+    ['Precio anual', plan => `S/ ${money(plan.price)}`],
+    ['Almacenamiento NVMe', plan => `${plan.storage} GB`],
+    ['Sitios web', plan => String(plan.sites)],
+    ['Correos corporativos', plan => String(plan.mailboxes)],
+    ['Certificado SSL', () => 'Gratis'],
+    ['Panel cPanel', () => 'Incluido'],
+    ['Bases de datos MySQL', () => 'Incluidas'],
+    ['Acceso FTP', () => 'Incluido'],
+    ['Subdominios', () => 'Incluidos'],
+    ['Soporte técnico', () => 'Incluido']
+  ];
+  const planHeaders = hostingPlans.map(plan => {
+    const label = `Solicitar ${plan.name} por WhatsApp`;
+    const message = `Hola, OdiseaCloud. Me interesa el plan de hosting ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar el dominio y la activación?`;
+    return `<th scope="col" class="hosting-comparison-plan${plan.featured ? ' is-featured' : ''}">
+      <div class="hosting-comparison-plan-head">
+        ${plan.featured ? '<span class="hosting-plan-recommended">Recomendado</span>' : ''}
+        <h3 id="hosting-${plan.name.toLowerCase()}-title">${esc(plan.name)}</h3>
+        <p>${esc(plan.scope)}</p>
+        ${whatsappLink(message, label, `service-price-cta${plan.featured ? '' : ' is-outline'}`)}
+      </div>
+    </th>`;
+  }).join('');
+  const featureRows = features.map(([label, value]) => `<tr>
+    <th scope="row">${esc(label)}</th>
+    ${hostingPlans.map(plan => `<td${plan.featured ? ' class="is-featured"' : ''}>${esc(value(plan))}</td>`).join('')}
+  </tr>`).join('');
+  const comparison = `<div class="hosting-comparison-wrap">
+    <table class="hosting-comparison">
+      <caption class="visually-hidden">Comparación de planes de hosting web</caption>
+      <thead><tr><th scope="col" class="hosting-comparison-label">Características</th>${planHeaders}</tr></thead>
+      <tbody>${featureRows}</tbody>
+    </table>
+  </div>`;
   return `<section class="section service-pricing-section hosting-pricing" id="precios-servicio" aria-labelledby="service-pricing-title">
     <div class="container">
       <div class="hosting-pricing-heading"><h2 id="service-pricing-title">Planes de hosting web</h2><p>Elige el espacio, los sitios y los buzones que necesita tu negocio. Precios anuales en soles peruanos.</p></div>
-      <div class="hosting-plan-grid">${cards}</div>
+      ${comparison}
       <div class="hosting-included">
         <h3>Incluido en todos los planes</h3>
         <ul>
@@ -138,14 +168,34 @@ function renderHostingPricing() {
 }
 
 function renderMailPricing() {
-  const cards = mailPlans.map(plan => renderPlan(plan, plan.id, plan.specs,
-    plan.price ? `Hola, OdiseaCloud. Me interesa el plan de correo ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar mi dominio y la activación?` : `Hola, OdiseaCloud. Quiero cotizar ${plan.name} para mi equipo. ¿Podemos revisar el número de buzones, el dominio y si necesitamos migrar correos?`,
-    `${plan.price ? 'Solicitar' : 'Cotizar'} ${plan.name} por WhatsApp`
-  )).join('');
-  return `<section class="section service-pricing-section hosting-pricing" id="precios-servicio" aria-labelledby="service-pricing-title">
+  const benefits = {
+    'correo-individual': ['Correo con dominio propio', 'Webmail desde navegador', 'IMAP / POP3 / SMTP', 'SSL / TLS', 'Antispam', 'cPanel'],
+    'correo-equipo': ['Todo lo de Individual', 'Cuentas independientes', 'Correos para cada área', 'Acceso multidispositivo', 'Administración centralizada', 'Configuración inicial'],
+    'correo-teams': ['Buzones según necesidad', 'Migración de correos', 'Configuración DNS', 'Google Workspace opcional', 'Microsoft 365 opcional', 'Asesoría técnica']
+  };
+  const cards = mailPlans.map(plan => {
+    const message = plan.price
+      ? `Hola, OdiseaCloud. Me interesa el plan de correo ${plan.name} de S/ ${money(plan.price)} al año. ¿Podemos revisar mi dominio y la activación?`
+      : `Hola, OdiseaCloud. Quiero cotizar ${plan.name} para mi equipo. ¿Podemos revisar el número de buzones, el dominio y si necesitamos migrar correos?`;
+    const button = plan.price ? 'Solicitar' : 'Cotizar';
+    return `<article id="${plan.id}" class="mail-plan-card${plan.featured ? ' is-featured' : ''}" aria-labelledby="${plan.id}-title">
+      <header class="mail-plan-card-head">
+        ${plan.featured ? '<span class="mail-plan-label">Recomendado</span>' : ''}
+        <h3 id="${plan.id}-title">${esc(plan.name)}</h3>
+        <p>${esc(plan.scope)}</p>
+        <div class="mail-plan-price">${plan.price ? `<strong>S/ ${money(plan.price)}</strong><span>al año</span>` : '<strong>Cotización</strong><span>Según requerimientos</span>'}</div>
+      </header>
+      <div class="mail-plan-card-body">
+        <h4>${esc(plan.specs[0][1])} ${plan.price ? plan.specs[0][1] === '1' ? 'buzón' : 'buzones' : ''}</h4>
+        <ul>${benefits[plan.id].map(item => `<li>${item}</li>`).join('')}</ul>
+        ${whatsappLink(message, button, `mail-plan-cta${plan.featured ? '' : ' is-outline'}`)}
+      </div>
+    </article>`;
+  }).join('');
+  return `<section class="section service-pricing-section hosting-pricing mail-pricing" id="precios-servicio" aria-labelledby="service-pricing-title">
     <div class="container">
       <div class="hosting-pricing-heading"><h2 id="service-pricing-title">Planes de correo corporativo</h2><p>Contrata buzones con tu dominio, incluso si tienes el hosting con otro proveedor. Precios anuales en soles peruanos.</p></div>
-      <div class="hosting-plan-grid">${cards}</div>
+      <div class="mail-plan-grid">${cards}</div>
       <div class="hosting-included">
         <h3>Configuración y costos adicionales</h3>
         <ul>

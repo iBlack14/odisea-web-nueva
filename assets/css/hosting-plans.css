@@ -156,6 +156,155 @@
 
 .hosting-pricing-heading p { margin: 0; }
 
+.hosting-comparison-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--cloud-rule);
+  border-radius: 22px;
+  background: var(--color-white);
+  box-shadow: 0 20px 45px rgba(13, 38, 71, .08);
+  scrollbar-color: var(--cloud-blue) #e8eff9;
+}
+
+.hosting-comparison {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--cloud-navy);
+  text-align: left;
+}
+
+.hosting-comparison caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hosting-comparison th,
+.hosting-comparison td {
+  border-bottom: 1px solid #e3ebf6;
+}
+
+.hosting-comparison thead th {
+  vertical-align: top;
+}
+
+.hosting-comparison thead tr > th:first-child {
+  width: 27%;
+  min-width: 190px;
+  padding: 28px 24px;
+  color: var(--color-text-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hosting-comparison-plan {
+  width: 24.33%;
+  padding: 0;
+  background: #fff;
+}
+
+.hosting-comparison-plan.is-featured {
+  background: linear-gradient(165deg, var(--cloud-blue), var(--cloud-navy));
+  color: #fff;
+}
+
+.hosting-comparison-plan-head {
+  display: flex;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 24px 24px;
+  border-top: 4px solid #8bb7ee;
+}
+
+.hosting-comparison-plan.is-featured .hosting-comparison-plan-head {
+  border-top-color: var(--cloud-green);
+}
+
+.hosting-comparison-plan h3 {
+  margin: 0 0 8px;
+  color: var(--cloud-navy);
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  letter-spacing: -.045em;
+}
+
+.hosting-comparison-plan.is-featured h3 { color: #fff; }
+
+.hosting-comparison-plan p {
+  flex: 1;
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: .86rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.hosting-comparison-plan.is-featured p { color: var(--cloud-ice); }
+
+.hosting-comparison-plan .hosting-plan-recommended {
+  order: -1;
+  margin-bottom: 11px;
+}
+
+.hosting-comparison-plan .service-price-cta {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 100px;
+  text-align: center;
+}
+
+.hosting-comparison-plan .service-price-cta.is-outline {
+  border-color: #c9d8eb;
+  color: var(--cloud-navy);
+}
+
+.hosting-comparison-plan.is-featured .service-price-cta {
+  background: var(--cloud-green);
+  border-color: var(--cloud-green);
+  color: var(--cloud-navy);
+}
+
+.hosting-comparison tbody th,
+.hosting-comparison tbody td {
+  padding: 15px 24px;
+  font-size: .9rem;
+}
+
+.hosting-comparison tbody th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.hosting-comparison tbody td {
+  color: var(--cloud-navy);
+  font-weight: 750;
+}
+
+.hosting-comparison tbody td.is-featured {
+  background: #f1f6ff;
+  color: var(--cloud-blue);
+}
+
+.hosting-comparison tbody tr:first-child th,
+.hosting-comparison tbody tr:first-child td { border-top: 1px solid #e3ebf6; }
+
+.hosting-comparison tbody tr:last-child th,
+.hosting-comparison tbody tr:last-child td { border-bottom: 0; }
+
+.hosting-comparison tbody tr:hover th,
+.hosting-comparison tbody tr:hover td { background: #f8fbff; }
+
+.hosting-comparison tbody tr:hover td.is-featured { background: #e8f1ff; }
+
 .hosting-plan-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -283,6 +432,139 @@
 .hosting-mail-panel .btn { justify-self: start; white-space: normal; text-align: center; }
 .hosting-mail-panel :is(a, button):focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
 
+.mail-pricing {
+  background: #f4f7fb;
+}
+
+.mail-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #26344d;
+  border-radius: 20px;
+  background: #05070b;
+  box-shadow: 0 24px 55px rgba(5, 18, 43, .18);
+}
+
+.mail-plan-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: #05070b;
+  color: #fff;
+}
+
+.mail-plan-card + .mail-plan-card { border-left: 1px solid #26344d; }
+
+.mail-plan-card.is-featured {
+  background: linear-gradient(165deg, #173984 0%, #102c6b 100%);
+}
+
+.mail-plan-card-head {
+  min-height: 220px;
+  padding: 25px 24px 22px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.mail-plan-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #25e17a;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.mail-plan-card h3 {
+  margin: 0 0 7px;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: -.035em;
+}
+
+.mail-plan-card-head p {
+  min-height: 43px;
+  margin: 0 0 18px;
+  color: #e4ebf7;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.mail-plan-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mail-plan-price strong {
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  letter-spacing: -.05em;
+}
+
+.mail-plan-price span { color: #c5d5ef; font-size: .88rem; }
+
+.mail-plan-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+}
+
+.mail-plan-card-body h4 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.mail-plan-card-body ul {
+  display: grid;
+  gap: 15px;
+  margin: 0 0 27px;
+  padding: 0;
+  list-style: none;
+}
+
+.mail-plan-card-body li {
+  position: relative;
+  padding-left: 20px;
+  color: #f0f4fb;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.mail-plan-card-body li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #1ee879;
+  content: '✓';
+  font-weight: 800;
+}
+
+.mail-plan-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: 1px solid #00c95b;
+  border-radius: 999px;
+  background: #00a94c;
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mail-plan-cta:hover { background: #12c966; color: #fff; }
+.mail-plan-cta.is-outline { border-color: #506078; background: transparent; color: #fff; }
+.mail-plan-cta.is-outline:hover { border-color: #8da2c4; background: #172132; }
+.mail-plan-cta:focus-visible { outline: 3px solid #65e7ff; outline-offset: 4px; }
+
 .cloud-features.section { padding: clamp(55px, 8vw, 105px) 0; background: var(--cloud-navy); color: #fff; }
 .cloud-features-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 35px; align-items: end; margin-bottom: 30px; }
 .cloud-features-heading h2 { max-width: 16ch; margin: 0; color: #fff; font-size: clamp(2rem, 4.5vw, 3.85rem); line-height: 1.03; letter-spacing: -.06em; }
@@ -299,12 +581,13 @@
 }
 
 @media (max-width: 860px) {
-  .cloud-hero-grid, .hosting-plan-grid, .hosting-included ul, .hosting-mail-panel { grid-template-columns: minmax(0, 1fr); }
+  .cloud-hero-grid, .hosting-plan-grid, .mail-plan-grid, .hosting-included ul, .hosting-mail-panel { grid-template-columns: minmax(0, 1fr); }
   .cloud-hero h1 { max-width: min(15ch, 100%); }
   .cloud-preview { width: min(100%, 510px); }
   .cloud-tag-end { right: 9px; }
   .cloud-tag-start { left: 9px; }
   .hosting-plan + .hosting-plan { border-top: 1px solid var(--cloud-rule); }
+  .mail-plan-card + .mail-plan-card { border-top: 1px solid #26344d; border-left: 0; }
 }
 
 @media (max-width: 600px) {
@@ -313,4 +596,11 @@
   .cloud-window-dots { display: none; }
   .cloud-features-heading, .cloud-features-list li { grid-template-columns: minmax(0, 1fr); }
   .cloud-feature-example { justify-self: start; }
+  .hosting-comparison-wrap {
+    margin-inline: -4px;
+    border-radius: 16px;
+  }
+  .hosting-comparison-plan-head { padding-inline: 18px; }
+  .hosting-comparison tbody th,
+  .hosting-comparison tbody td { padding-inline: 18px; }
 }
