@@ -286,8 +286,7 @@ html:has(.portfolio-page) {
 }
 
 .portfolio-page .pf-case {
-  position: sticky;
-  top: 100px;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(28px, 4vw, 56px);
@@ -296,6 +295,25 @@ html:has(.portfolio-page) {
   border-radius: var(--pf-radius);
   overflow: clip;
   isolation: isolate;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (min-width: 861px) {
+  .portfolio-page .pf-case:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 55px rgba(0, 16, 50, .28);
+  }
+
+  .portfolio-page .pf-browser {
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+  }
+
+  .portfolio-page .pf-case:hover .pf-browser {
+    box-shadow: 0 38px 75px rgba(6, 18, 43, .48);
+  }
+
+  .portfolio-page .pf-case--blue:hover .pf-browser { transform: rotate(1.5deg) translateY(-8px) scale(1.015); }
+  .portfolio-page .pf-case--paper:hover .pf-browser { transform: rotate(-1.5deg) translateY(-8px) scale(1.015); }
 }
 
 .portfolio-page .pf-case--sky {

@@ -185,7 +185,7 @@ function renderPortfolioPage(data, renderHeader, renderFooter, renderHeadAnalyti
     </section>
   </main>
 
-  ${renderFooter('../')}
+  ${renderFooter('../', { autoOpenContact: false })}
 
 </body>
 </html>`;
