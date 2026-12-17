@@ -43,7 +43,7 @@ function renderCaseMedia(project) {
             <span class="pf-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="pf-browser-url">${domain}</span>
           </div>
-          <img src="..${project.image}" width="1440" height="${project.imageHeight}" alt="${project.imageAlt}" loading="lazy" decoding="async">
+          <img src="..${project.image}" width="${project.imageWidth || 1440}" height="${project.imageHeight}" alt="${project.imageAlt}" loading="lazy" decoding="async">
         </div>${mobile}
       </div>`;
 }

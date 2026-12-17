@@ -43,7 +43,7 @@ module.exports = function homeAgency({ services, portfolioClients }, icon) {
         </a>`).join('')}
       </div>
       <div class="studio-clients">
-        ${portfolioClients.map(p => `<a href="portafolio/#${p.id}"><img src="${p.image}" alt="${p.imageAlt}" width="1440" height="${p.imageHeight}" loading="lazy"><h3>${p.name} ↗</h3><p>${p.service}</p></a>`).join('')}
+        ${portfolioClients.map(p => `<a href="portafolio/#${p.id}"><img src="${p.image}" alt="${p.imageAlt}" width="${p.imageWidth || 1440}" height="${p.imageHeight}" loading="lazy"><h3>${p.name} ↗</h3><p>${p.service}</p></a>`).join('')}
       </div>
     </section>
     <section class="studio-services" id="servicios">

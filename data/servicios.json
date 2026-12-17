@@ -1405,9 +1405,10 @@
       "features": ["Catálogo de cursos", "Filtros por categoría y precio", "Acceso e inscripción"],
       "url": "https://academico.tmarc.pe/",
       "linkLabel": "Visitar aula virtual",
-      "image": "/assets/images/portfolio-tmarc-cursos.jpg",
-      "imageAlt": "Catálogo público de TMARC Académico con filtros y programas de especialización",
-      "imageHeight": 900,
+      "image": "/assets/images/portfolio-tmarc-cursos.png",
+      "imageAlt": "Portada del aula virtual TMARC con acceso a cursos, clases y seguimiento académico",
+      "imageWidth": 1299,
+      "imageHeight": 790,
       "device": "laptop",
       "quoteLabel": "Cotizar aula virtual",
       "whatsappMsg": "Hola, OdiseaCloud. Vi TMARC Académico y quisiera cotizar un aula virtual para mi institución."
