@@ -95,6 +95,14 @@ Abre tu navegador en:
 
 ---
 
+## 🐳 Despliegue Docker / Coolify
+
+- Define `SECURITY_SECRET_KEY` en Coolify o en el entorno de Docker con un valor aleatorio de al menos 32 bytes (por ejemplo, `openssl rand -hex 32`). No lo guardes en Git y conserva el mismo valor entre despliegues: el token del formulario es HMAC sin estado y no depende de sesiones PHP ni de almacenamiento temporal.
+- Apache confía en `X-Forwarded-For` únicamente cuando la conexión llega desde `10.11.0.4`, la IP del proxy observada en producción. Si cambia la IP interna del proxy, actualiza `RemoteIPInternalProxy` en el `Dockerfile` al valor verificado.
+- La imagen comprueba cada 30 segundos que Apache y el endpoint de token responden; si falta el secreto, el contenedor se marcará como no saludable.
+
+---
+
 ## 🌐 5. Cómo Publicar en un Hosting Tradicional con cPanel
 
 El sitio fue diseñado específicamente para no depender de Node.js en producción y funcionar al 100% en cualquier hosting compartido con cPanel:
@@ -108,7 +116,8 @@ El sitio fue diseñado específicamente para no depender de Node.js en producci�
    - carpeta `data/`
    - archivo `contact.php`
    - `robots.txt` y `sitemap.xml`
-4. ¡Listo! El sitio web quedará activo inmediatamente con certificados SSL, carga ultrarrápida y envío seguro de formularios.
+4. Configura `SECURITY_SECRET_KEY` en el entorno de PHP con al menos 32 bytes aleatorios; el formulario no funcionará sin esta clave.
+5. ¡Listo! El sitio web quedará activo inmediatamente con certificados SSL, carga ultrarrápida y envío seguro de formularios.
 
 ---
 

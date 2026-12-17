@@ -20,6 +20,7 @@ services:
       - RESEND_FROM=${RESEND_FROM:-}
       - CLAIMS_TO=${CLAIMS_TO:-reclamos@odiseacloud.com}
       - CONTACT_TO=${CONTACT_TO:-contacto@odiseacloud.com}
+      - SECURITY_SECRET_KEY=${SECURITY_SECRET_KEY:?Define SECURITY_SECRET_KEY with at least 32 random bytes}
       - N8N_CONTACT_WEBHOOK_URL=${N8N_CONTACT_WEBHOOK_URL:-}
       - N8N_CONTACT_WEBHOOK_TOKEN=${N8N_CONTACT_WEBHOOK_TOKEN:-}
       - CLAIMS_ENABLED=${CLAIMS_ENABLED:-false}

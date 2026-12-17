@@ -10,8 +10,17 @@ RUN node build.js
 
 FROM php:8.2-apache
 
-# Habilitar mod_rewrite y mod_headers en Apache
-RUN a2enmod rewrite headers expires deflate
+# contact.php valida campos Unicode con mb_strlen.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig-dev \
+    && docker-php-ext-install mbstring \
+    && rm -rf /var/lib/apt/lists/*
+
+# Habilitar mod_rewrite, cabeceras, compresión y resolución de IP del proxy
+RUN a2enmod rewrite headers expires deflate remoteip \
+    && printf '\nServerName odiseacloud.com\n' >> /etc/apache2/apache2.conf \
+    && printf 'RemoteIPHeader X-Forwarded-For\nRemoteIPInternalProxy 10.11.0.4\n' > /etc/apache2/conf-available/odisea-proxy.conf \
+    && a2enconf odisea-proxy
 
 # Configurar ServerTokens y cabeceras seguras
 RUN echo "ServerTokens Prod" >> /etc/apache2/apache2.conf \
@@ -40,5 +49,7 @@ RUN mkdir -p /var/lib/odisea/claims \
 
 # Puerto HTTP estándar
 EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD php -r '$r=@file_get_contents("http://127.0.0.1/contact.php?action=token"); exit($r === false ? 1 : 0);'
 
 CMD ["apache2-foreground"]

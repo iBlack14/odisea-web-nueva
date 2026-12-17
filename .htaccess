@@ -7,6 +7,9 @@
   RewriteEngine On
   RewriteBase /
 
+  # Compatibilidad con clientes que solicitan el favicon convencional.
+  RewriteRule ^favicon\.ico$ assets/images/favicon.png [END,NC]
+
   # Feed de comentarios del antiguo WordPress: devolver un 404 real.
   RewriteCond %{QUERY_STRING} (^|&)feed=comments-rss2(&|$) [NC]
   RewriteRule ^$ - [R=404,L]
