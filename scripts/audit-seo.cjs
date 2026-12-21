@@ -25,7 +25,20 @@ for (const url of urls) {
   check(html.includes(`<meta property="og:title" content="${title}">`), 'Open Graph title differs: ' + url);
   check(html.includes(`<meta property="og:description" content="${description}">`), 'Open Graph description differs: ' + url);
   check(/<meta[^>]+name="robots"[^>]+index/i.test(html) && !/<meta[^>]+name="robots"[^>]+noindex/i.test(html), 'Robots index: ' + url);
-  check(html.includes('<html lang="es">'), 'Language: ' + url);
+  const expectedLang = pathname.startsWith('/en/') ? 'en' : 'es';
+  check(html.includes(`<html lang="${expectedLang}">`), 'Language: ' + url);
+  check(!html.includes('__ALT_ES__') && !html.includes('__ALT_EN__'), 'Unresolved language switch link: ' + url);
+  // hreflang: cada alternativa debe existir y enlazar de vuelta a esta URL.
+  const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => ({ lang: m[1], href: m[2] }));
+  if (alternates.length) {
+    check(alternates.some(a => a.lang === expectedLang && a.href === url), 'hreflang self reference: ' + url);
+    check(alternates.some(a => a.lang === 'x-default'), 'hreflang x-default: ' + url);
+    for (const alt of alternates) {
+      const altFile = path.join(root, new URL(alt.href).pathname, 'index.html');
+      if (!fs.existsSync(altFile)) { errors.push('hreflang target missing: ' + url + ' -> ' + alt.href); continue; }
+      check(fs.readFileSync(altFile, 'utf8').includes(`hreflang="${expectedLang}" href="${url}"`), 'hreflang not reciprocal: ' + alt.href + ' -> ' + url);
+    }
+  }
   const ldJsonMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   check(ldJsonMatches.length > 0, 'Missing JSON-LD: ' + url);
   for (const m of ldJsonMatches) {

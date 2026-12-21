@@ -14,6 +14,8 @@ const serviceSections = require('./service-sections');
 const renderSystemsPage = require('./systems-page');
 const { offers: serviceOffers, renderServicePricing, renderHeroPrice } = require('./service-pricing');
 const { renderCloudHero, renderCloudFeatures } = require('./cloud-service');
+const { UI, SERVICES_EN, CATEGORIES_EN, MENU_DESC, SITE, alternatesFor } = require('./i18n');
+const { startingPrice } = require('./agency-pages');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'servicios.json'), 'utf8'));
 // Locally bundled service icons.
@@ -165,49 +167,77 @@ function renderHeadAnalytics() {
   return tags;
 }
 
-// Generador de Header Reutilizable con URLs Limpias
-function renderHeader(activePage = 'inicio', relativePath = '') {
-  const homeUrl = relativePath || './';
+// Generador de Header Reutilizable con URLs Limpias (bilingüe: lang = 'es' | 'en')
+function renderLangSwitch(lang, extraClass = '') {
+  const t = UI[lang];
+  return `<div class="lang-switch ${extraClass}" role="group" aria-label="${t.langLabel}">
+          <a href="__ALT_ES__" hreflang="es" lang="es" data-lang-choice="es"${lang === 'es' ? ' aria-current="true"' : ''}>ES</a>
+          <a href="__ALT_EN__" hreflang="en" lang="en" data-lang-choice="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a>
+        </div>`;
+}
+
+function navLinks(relativePath, lang) {
+  if (lang === 'en') {
+    const base = `${relativePath}en/`;
+    return {
+      home: base, about: `${base}about/`, services: `${base}services/`, service: slug => `${base}services/#${slug}`,
+      work: `${base}#work`, contact: `${base}contact/`, sectors: null, serviceName: s => SERVICES_EN[s.slug].short,
+      categoryName: c => CATEGORIES_EN[c.id] || c.name
+    };
+  }
+  return {
+    home: relativePath || './', about: `${relativePath}nosotros/`, services: `${relativePath}servicios/`, service: slug => `${relativePath}servicios/${slug}/`,
+    work: `${relativePath}portafolio/`, contact: `${relativePath}contacto/`, sectors: `${relativePath}soluciones/`, serviceName: s => s.shortName,
+    categoryName: c => c.name
+  };
+}
+
+function renderHeader(activePage = 'inicio', relativePath = '', lang = 'es') {
+  const t = UI[lang];
+  const L = navLinks(relativePath, lang);
+  const homeUrl = L.home;
+  const isActive = page => activePage === page ? 'active' : '';
   return `
   <!-- HEADER & NAVEGACIÓN -->
   <header class="site-header">
     <div class="container navbar">
       <!-- Logotipo Oficial OdiseaCloud -->
-      <a href="${homeUrl}" class="nav-brand" aria-label="OdiseaCloud - Inicio">
+      <a href="${homeUrl}" class="nav-brand" aria-label="${t.homeAria}">
         <img src="${relativePath}assets/images/logo.webp" alt="" class="brand-logo" width="1180" height="780">
         <span class="brand-wordmark" aria-hidden="true">Odisea<span>Cloud</span></span>
       </a>
 
       <!-- Menú de Navegación de Escritorio -->
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="${homeUrl}" class="nav-link ${activePage === 'inicio' ? 'active' : ''}">Inicio</a>
-        <a href="${relativePath}nosotros/" class="nav-link ${activePage === 'nosotros' ? 'active' : ''}">Nosotros</a>
+      <nav class="nav-links" aria-label="${t.mainNav}">
+        <a href="${homeUrl}" class="nav-link ${isActive('inicio')}">${t.home}</a>
+        <a href="${L.about}" class="nav-link ${isActive('nosotros')}">${t.about}</a>
         
         <!-- Dropdown Servicios -->
         <div class="has-dropdown services-mega">
-          <button type="button" class="nav-link ${activePage === 'servicios' ? 'active' : ''}" aria-expanded="false" aria-controls="desktop-services-menu" data-mega-toggle>
-            Servicios
+          <button type="button" class="nav-link ${isActive('servicios')}" aria-expanded="false" aria-controls="desktop-services-menu" data-mega-toggle>
+            ${t.services}
             ${getSvgIcon('chevronDown')}
           </button>
           <div class="dropdown-menu services-mega-panel" id="desktop-services-menu" inert>
-            <div class="mega-heading"><div><span>EXPLORA NUESTRAS SOLUCIONES</span><p>De tu próxima web a toda tu operación digital.</p></div><a href="${relativePath}servicios/">Ver los ${data.services.length} servicios ${getSvgIcon('arrowRight')}</a></div>
-            <div class="mega-grid">${data.categories.map(category => `<section class="mega-group" data-service-area="${category.id}" aria-labelledby="mega-area-${category.id}"><h3 id="mega-area-${category.id}">${category.name}</h3>${data.services.filter(service => service.category === category.id).map(service => `<a href="${relativePath}servicios/${service.slug}/" class="mega-service"><span class="mobile-service-icon" aria-hidden="true">${serviceMenuIcons[service.slug]}</span><span>${service.shortName}</span><span class="mega-service-arrow" aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}<div class="mega-help"><span>¿POR DÓNDE EMPEZAR?</span><h3>Tu idea tiene un siguiente paso.</h3><p>Cuéntanos qué necesita tu negocio y definimos contigo la solución.</p><a href="${relativePath}contacto/">Conversemos ${getSvgIcon('arrowRight')}</a></div></div>
-            <div class="mega-bottom"><span>Desde Perú · Atención remota en Latinoamérica</span><a href="${relativePath}portafolio/">Conoce nuestros proyectos ↗</a></div>
+            <div class="mega-heading"><div><span>${t.megaKicker}</span><p>${t.megaLead}</p></div><a href="${L.services}">${t.megaAll(data.services.length)} ${getSvgIcon('arrowRight')}</a></div>
+            <div class="mega-grid">${data.categories.map(category => `<section class="mega-group" data-service-area="${category.id}" aria-labelledby="mega-area-${category.id}"><h3 id="mega-area-${category.id}">${L.categoryName(category)}</h3>${data.services.filter(service => service.category === category.id).map(service => `<a href="${L.service(service.slug)}" class="mega-service"><span class="mega-service-icon" aria-hidden="true">${serviceMenuIcons[service.slug]}</span><span class="mega-service-text"><strong>${L.serviceName(service)}</strong><small>${MENU_DESC[service.slug][lang === 'en' ? 1 : 0]}</small></span><span class="mega-service-arrow" aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}<div class="mega-aside"><a class="mega-feature" href="${L.service('tiendas-virtuales')}"><span class="mega-feature-kicker">${t.megaFeatKicker}</span><strong>${L.serviceName(data.services.find(s => s.slug === 'tiendas-virtuales'))}</strong><span class="mega-feature-price">${t.megaFrom} <b>S/ ${startingPrice('tiendas-virtuales').amount}</b></span><span class="mega-feature-cta">${t.megaFeatCta} ${getSvgIcon('arrowRight')}</span></a><div class="mega-help"><span>${t.megaHelpKicker}</span><h3>${t.megaHelpTitle}</h3><p>${t.megaHelpText}</p><a href="${L.contact}">${t.megaHelpCta} ${getSvgIcon('arrowRight')}</a></div></div></div>
+            <div class="mega-bottom"><span>${t.megaBottom}</span><a href="${L.work}">${t.megaProjects}</a></div>
           </div>
         </div>
 
-        <a href="${relativePath}portafolio/" class="nav-link ${activePage === 'portafolio' ? 'active' : ''}">Portafolio</a>
-        <a href="${relativePath}soluciones/" class="nav-link ${activePage === 'soluciones' ? 'active' : ''}">Soluciones</a>
-        <a href="${relativePath}contacto/" class="nav-link ${activePage === 'contacto' ? 'active' : ''}">Contacto</a>
+        <a href="${L.work}" class="nav-link ${isActive('portafolio')}">${t.work}</a>
+        ${L.sectors ? `<a href="${L.sectors}" class="nav-link ${isActive('soluciones')}">${t.sectors}</a>` : ''}
+        <a href="${L.contact}" class="nav-link ${isActive('contacto')}">${t.contact}</a>
       </nav>
 
-      <!-- Botón Destacado Solicitar Cotización -->
+      <!-- Selector de idioma + Botón Destacado Solicitar Cotización -->
       <div class="nav-actions">
-        <a href="#" class="btn btn-whatsapp btn-header" data-whatsapp="${data.company.name}: Hola, quisiera solicitar una cotización para un proyecto para mi empresa.">
+        ${renderLangSwitch(lang, 'lang-switch-header')}
+        <a href="#" class="btn btn-whatsapp btn-header" data-whatsapp="${lang === 'en' ? t.waHeader : `${data.company.name}: ${t.waHeader}`}">
           ${getSvgIcon('whatsapp')}
-          <span>Solicitar cotización</span>
+          <span>${t.quote}</span>
         </a>
-        <button class="mobile-toggle" aria-label="Abrir menú de navegación">
+        <button class="mobile-toggle" aria-label="${t.openMenu}">
           ${getSvgIcon('menu')}
         </button>
       </div>
@@ -216,36 +246,37 @@ function renderHeader(activePage = 'inicio', relativePath = '') {
 
   <!-- Menú Móvil Lateral -->
   <div class="mobile-menu-backdrop"></div>
-  <aside class="mobile-menu" aria-label="Menú móvil">
+  <aside class="mobile-menu" aria-label="${t.mobileMenu}">
     <div class="mobile-menu-header">
-      <a href="${homeUrl}" class="nav-brand mobile-menu-brand" aria-label="OdiseaCloud - Inicio">
+      <a href="${homeUrl}" class="nav-brand mobile-menu-brand" aria-label="${t.homeAria}">
         <img src="${relativePath}assets/images/logo.webp" alt="" class="brand-logo" width="1180" height="780">
         <span class="brand-wordmark" aria-hidden="true">Odisea<span>Cloud</span></span>
       </a>
-      <button class="mobile-close-btn" aria-label="Cerrar menú">
+      <button class="mobile-close-btn" aria-label="${t.closeMenu}">
         ${getSvgIcon('x')}
       </button>
     </div>
     <nav class="mobile-nav-links">
-      <a href="${homeUrl}" class="mobile-nav-link">Inicio</a>
-      <a href="${relativePath}nosotros/" class="mobile-nav-link">Nosotros</a>
+      <a href="${homeUrl}" class="mobile-nav-link">${t.home}</a>
+      <a href="${L.about}" class="mobile-nav-link">${t.about}</a>
       <div class="mobile-services-dropdown">
-        <div class="mobile-services-row"><a href="${relativePath}servicios/" class="mobile-nav-link">Catálogo de Servicios</a><button type="button" class="mobile-services-toggle" aria-label="Desplegar servicios" aria-expanded="false" aria-controls="mobile-services-list">${getSvgIcon('chevronDown')}</button></div>
+        <div class="mobile-services-row"><a href="${L.services}" class="mobile-nav-link">${t.catalog}</a><button type="button" class="mobile-services-toggle" aria-label="${t.toggleServices}" aria-expanded="false" aria-controls="mobile-services-list">${getSvgIcon('chevronDown')}</button></div>
         <div class="mobile-services-list" id="mobile-services-list" hidden>
-          ${data.categories.map(category => `<section class="mobile-service-group" data-service-area="${category.id}" aria-labelledby="mobile-area-${category.id}"><h3 id="mobile-area-${category.id}">${category.name}</h3>${data.services.filter(service => service.category === category.id).map(service => `<a href="${relativePath}servicios/${service.slug}/"><span class="mobile-service-icon" aria-hidden="true">${serviceMenuIcons[service.slug]}</span><span class="mobile-service-name">${service.shortName}</span><span class="mobile-service-arrow" aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}
+          ${data.categories.map(category => `<section class="mobile-service-group" data-service-area="${category.id}" aria-labelledby="mobile-area-${category.id}"><h3 id="mobile-area-${category.id}">${L.categoryName(category)}</h3>${data.services.filter(service => service.category === category.id).map(service => `<a href="${L.service(service.slug)}"><span class="mobile-service-icon" aria-hidden="true">${serviceMenuIcons[service.slug]}</span><span class="mobile-service-name">${L.serviceName(service)}</span><span class="mobile-service-arrow" aria-hidden="true">↗</span></a>`).join('')}</section>`).join('')}
         </div>
       </div>
-      <a href="${relativePath}portafolio/" class="mobile-nav-link">Portafolio</a>
-      <a href="${relativePath}soluciones/" class="mobile-nav-link">Soluciones por Sector</a>
-      <a href="${relativePath}contacto/" class="mobile-nav-link">Contacto</a>
+      <a href="${L.work}" class="mobile-nav-link">${t.work}</a>
+      ${L.sectors ? `<a href="${L.sectors}" class="mobile-nav-link">${t.sectorsLong}</a>` : ''}
+      <a href="${L.contact}" class="mobile-nav-link">${t.contact}</a>
     </nav>
     <div class="mobile-cta">
-      <a href="#" class="btn btn-whatsapp" style="width: 100%;" data-whatsapp="${data.company.name}: Hola, quisiera solicitar una cotización para mi empresa.">
+      ${renderLangSwitch(lang, 'lang-switch-mobile')}
+      <a href="#" class="btn btn-whatsapp" style="width: 100%;" data-whatsapp="${lang === 'en' ? t.waMobile : `${data.company.name}: ${t.waMobile}`}">
         ${getSvgIcon('whatsapp')}
-        <span>Solicitar cotización</span>
+        <span>${t.quote}</span>
       </a>
       <p style="font-size: 0.85rem; text-align: center; margin-top: 14px; color: var(--color-text-muted);">
-        Atención directa: <span class="display-whatsapp">${data.company.whatsappDisplay}</span>
+        ${t.directLine} <span class="display-whatsapp">${data.company.whatsappDisplay}</span>
       </p>
     </div>
   </aside>
@@ -259,24 +290,29 @@ function renderClaimsCard(relativePath = '') {
           </a>`;
 }
 
-function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
+function renderFooter(relativePath = '', { autoOpenContact = true, lang = 'es' } = {}) {
+  const t = UI[lang];
+  const L = navLinks(relativePath, lang);
+  const en = lang === 'en';
+  const svc = (slug, label, extra = '') => `<li><a href="${L.service(slug)}" class="footer-link">${en ? SERVICES_EN[slug].short : label}${extra}</a></li>`;
+  const brandMsg = message => en ? message : `${data.company.name}: ${message}`;
   return `
   <!-- FOOTER CORPORATIVO OFICIAL ODISEACLOUD -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <!-- Columna 1: Marca, Misión y Medios de Pago -->
       <div class="footer-brand-col">
-        <a href="${relativePath || './'}" class="footer-logo-link" aria-label="OdiseaCloud - Inicio">
+        <a href="${L.home}" class="footer-logo-link" aria-label="${t.homeAria}">
           <img src="${relativePath}assets/images/logo.webp" alt="" class="footer-logo" width="1180" height="780" loading="lazy"><span class="footer-wordmark" aria-hidden="true">Odisea<span>Cloud</span></span>
         </a>
-        <p class="footer-slogan">✦ ${data.company.slogan}</p>
+        <p class="footer-slogan">✦ ${en ? 'Your project, without limits' : data.company.slogan}</p>
         <p class="footer-desc">
-          Agencia tecnológica especializada en desarrollo web de alto rendimiento, comercio electrónico, sistemas cloud y automatización de procesos para empresas en Perú y Latinoamérica.
+          ${t.footerDesc}
         </p>
 
         <!-- Métodos de Pago y Seguridad -->
         <div class="footer-trust-box">
-          <span class="footer-trust-label">Medios de pago & transferencias:</span>
+          <span class="footer-trust-label">${t.payments}</span>
           <div class="footer-payments-list">
             <span class="pay-badge" title="Yape"><img src="${relativePath}assets/images/yape.png" alt="Yape" width="26" height="26" loading="lazy"><span>Yape</span></span>
             <span class="pay-badge" title="Plin"><img src="${relativePath}assets/images/plin.png" alt="Plin" width="26" height="26" loading="lazy"><span>Plin</span></span>
@@ -288,42 +324,42 @@ function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
 
       <!-- Columna 2: Servicios de Desarrollo & Software -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Desarrollo Web & Apps</h4>
+        <h4 class="footer-col-title">${t.colDev}</h4>
         <ul class="footer-links">
-          <li><a href="${relativePath}servicios/desarrollo-web/" class="footer-link">Diseño y desarrollo web</a></li>
-          <li><a href="${relativePath}servicios/tiendas-virtuales/" class="footer-link">Tiendas virtuales (eCommerce) <span class="footer-pill-tag">Top</span></a></li>
-          <li><a href="${relativePath}servicios/sistemas-web/" class="footer-link">Sistemas web a medida</a></li>
-          <li><a href="${relativePath}servicios/desarrollo-aplicaciones-moviles/" class="footer-link">Desarrollo de aplicaciones móviles</a></li>
-          <li><a href="${relativePath}servicios/aulas-virtuales/" class="footer-link">Aulas virtuales y eLearning</a></li>
-          <li><a href="${relativePath}servicios/rediseno-web/" class="footer-link">Rediseño y modernización</a></li>
-          <li><a href="${relativePath}servicios/integraciones-automatizaciones/" class="footer-link">Automatización y CRM</a></li>
+          ${svc('desarrollo-web', 'Diseño y desarrollo web')}
+          ${svc('tiendas-virtuales', 'Tiendas virtuales (eCommerce)', ' <span class="footer-pill-tag">Top</span>')}
+          ${svc('sistemas-web', 'Sistemas web a medida')}
+          ${svc('desarrollo-aplicaciones-moviles', 'Desarrollo de aplicaciones móviles')}
+          ${svc('aulas-virtuales', 'Aulas virtuales y eLearning')}
+          ${svc('rediseno-web', 'Rediseño y modernización')}
+          ${svc('integraciones-automatizaciones', 'Automatización y CRM')}
         </ul>
       </div>
 
       <!-- Columna 3: Servicios Cloud & Optimización -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Cloud & Infraestructura</h4>
+        <h4 class="footer-col-title">${t.colCloud}</h4>
         <ul class="footer-links">
-          <li><a href="${relativePath}servicios/hosting-web/" class="footer-link">Hosting web SSD NVMe <span class="footer-pill-cloud">NVMe</span></a></li>
-          <li><a href="${relativePath}servicios/servidores-vps/" class="footer-link">Servidores VPS y Cloud</a></li>
-          <li><a href="${relativePath}servicios/correo-corporativo/" class="footer-link">Correo corporativo seguro</a></li>
-          <li><a href="${relativePath}servicios/dominios/" class="footer-link">Registro de dominios</a></li>
-          <li><a href="${relativePath}servicios/seguridad-web/" class="footer-link">Seguridad web & SSL</a></li>
-          <li><a href="${relativePath}servicios/optimizacion-velocidad/" class="footer-link">Optimización Core Web Vitals</a></li>
-          <li><a href="${relativePath}servicios/seo-tecnico/" class="footer-link">SEO técnico y visibilidad</a></li>
+          ${svc('hosting-web', 'Hosting web SSD NVMe', ' <span class="footer-pill-cloud">NVMe</span>')}
+          ${svc('servidores-vps', 'Servidores VPS y Cloud')}
+          ${svc('correo-corporativo', 'Correo corporativo seguro')}
+          ${svc('dominios', 'Registro de dominios')}
+          ${svc('seguridad-web', 'Seguridad web & SSL')}
+          ${svc('optimizacion-velocidad', 'Optimización Core Web Vitals')}
+          ${svc('seo-tecnico', 'SEO técnico y visibilidad')}
         </ul>
       </div>
 
       <!-- Columna 4: Navegación & Empresa -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Compañía</h4>
+        <h4 class="footer-col-title">${t.colCompany}</h4>
         <ul class="footer-links">
-          <li><a href="${relativePath || './'}" class="footer-link">Inicio</a></li>
-          <li><a href="${relativePath}nosotros/" class="footer-link">Sobre Nosotros</a></li>
-          <li><a href="${relativePath}portafolio/" class="footer-link">Portafolio de Proyectos</a></li>
-          <li><a href="${relativePath}soluciones/" class="footer-link">Soluciones por Sector</a></li>
-          <li><a href="${relativePath}servicios/" class="footer-link footer-link-highlight">Catálogo de ${data.services.length} servicios &rarr;</a></li>
-          <li><a href="${relativePath}contacto/" class="footer-link">Cotizaciones y Contacto</a></li>
+          <li><a href="${L.home}" class="footer-link">${t.home}</a></li>
+          <li><a href="${L.about}" class="footer-link">${t.fAbout}</a></li>
+          <li><a href="${L.work}" class="footer-link">${t.fWork}</a></li>
+          ${L.sectors ? `<li><a href="${L.sectors}" class="footer-link">${t.fSectors}</a></li>` : ''}
+          <li><a href="${L.services}" class="footer-link footer-link-highlight">${t.fCatalog(data.services.length)}</a></li>
+          <li><a href="${L.contact}" class="footer-link">${t.fContact}</a></li>
         </ul>
 
         <!-- Acceso al Libro de Reclamaciones Oficial -->
@@ -334,39 +370,39 @@ function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
 
       <!-- Columna 5: Contacto Directo & Atención -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Atención & Contacto</h4>
+        <h4 class="footer-col-title">${t.colContact}</h4>
         <div class="footer-contact-cards">
-          <a href="#" class="footer-contact-box" data-whatsapp="${data.company.name}: Hola, quisiera hacer una consulta comercial sobre sus servicios.">
+          <a href="#" class="footer-contact-box" data-whatsapp="${brandMsg(t.waFooter)}">
             <span class="footer-contact-icon-box wa-accent">${getSvgIcon('whatsapp')}</span>
             <div class="footer-contact-info">
-              <span class="contact-card-sub">WhatsApp Inmediato</span>
+              <span class="contact-card-sub">${t.waNow}</span>
               <strong class="contact-card-main display-whatsapp">${data.company.whatsappDisplay}</strong>
-              <span class="contact-card-badge">Respuesta promedio &lt; 15 min</span>
+              <span class="contact-card-badge">${t.waAvg}</span>
             </div>
           </a>
 
-          <a href="#" class="footer-contact-box" data-mailto="${data.company.name}: Consulta comercial desde el sitio web.">
+          <a href="#" class="footer-contact-box" data-mailto="${brandMsg(t.mailFooter)}">
             <span class="footer-contact-icon-box mail-accent">${getSvgIcon('mail')}</span>
             <div class="footer-contact-info">
-              <span class="contact-card-sub">Correo Oficial</span>
+              <span class="contact-card-sub">${t.mailOfficial}</span>
               <strong class="contact-card-main display-email">${data.company.email}</strong>
-              <span class="contact-card-badge">Atención a empresas</span>
+              <span class="contact-card-badge">${t.mailBiz}</span>
             </div>
           </a>
 
           <div class="footer-info-item footer-availability">
             <span class="info-icon">${getSvgIcon('clock')}</span>
             <div class="info-text">
-              <strong>Servicios disponibles 24/7</strong>
-              <p>Plataformas y sistemas en línea todo el día.</p>
+              <strong>${t.avail}</strong>
+              <p>${t.availSub}</p>
             </div>
           </div>
 
           <div class="footer-info-item">
             <span class="info-icon">${getSvgIcon('mapPin')}</span>
             <div class="info-text">
-              <strong>Sede principal:</strong>
-              <p class="footer-location">Lima, Perú 🇵🇪 • Cobertura en toda Latinoamérica</p>
+              <strong>${t.hq}</strong>
+              <p class="footer-location">${t.hqText}</p>
             </div>
           </div>
         </div>
@@ -377,20 +413,20 @@ function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
     <div class="footer-bottom-bar">
       <div class="container footer-bottom-flex">
         <div class="footer-copyright">
-          &copy; 2026 <strong>ODISEACLOUD</strong>. Todos los derechos reservados. Desarrollado con tecnología web y cloud de alto rendimiento.
+          &copy; 2026 <strong>ODISEACLOUD</strong>. ${t.rights}
         </div>
         <div class="footer-legal-nav">
-          <a href="${relativePath}terminos/" class="footer-legal-link">Términos de servicio</a>
+          <a href="${relativePath}terminos/" class="footer-legal-link"${en ? ' hreflang="es"' : ''}>${t.terms}</a>
           <span class="legal-separator">•</span>
-          <a href="${relativePath}privacidad/" class="footer-legal-link">Política de privacidad</a>
+          <a href="${relativePath}privacidad/" class="footer-legal-link"${en ? ' hreflang="es"' : ''}>${t.privacy}</a>
           <span class="legal-separator">•</span>
-          <a href="${relativePath}cookies/" class="footer-legal-link">Política de cookies</a>
+          <a href="${relativePath}cookies/" class="footer-legal-link"${en ? ' hreflang="es"' : ''}>${t.cookies}</a>
           <span class="legal-separator">•</span>
-          <a href="${relativePath}libro-de-reclamaciones/" class="footer-legal-link">Libro de Reclamaciones</a>
+          <a href="${relativePath}libro-de-reclamaciones/" class="footer-legal-link"${en ? ' hreflang="es"' : ''}>${t.claims}</a>
         </div>
         <div class="footer-scroll-top">
-          <button type="button" class="btn-scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'});" aria-label="Volver arriba">
-            <span>Subir</span>
+          <button type="button" class="btn-scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'});" aria-label="${t.upAria}">
+            <span>${t.up}</span>
             ${getSvgIcon('arrowUp')}
           </button>
         </div>
@@ -401,12 +437,12 @@ function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
   <!-- Acceso flotante de WhatsApp con ventana de contacto -->
   <div class="floating-contact" data-floating-contact${autoOpenContact ? '' : ' data-contact-manual'}>
     <section class="floating-contact-panel" id="floating-contact-panel" aria-labelledby="floating-contact-title" aria-hidden="true" inert>
-      <div class="floating-contact-panel-head"><div class="floating-contact-brand"><span class="floating-contact-avatar">${getSvgIcon('whatsapp')}</span><div><strong id="floating-contact-title">Conversemos</strong><small>OdiseaCloud · disponibles 24/7</small></div></div><button type="button" class="floating-contact-close" aria-label="Cerrar ventana de contacto" data-floating-close>${getSvgIcon('x')}</button></div>
-      <div class="floating-contact-message"><span class="floating-contact-kicker">ATENCIÓN PERSONALIZADA</span><p>¿Qué proyecto tienes en mente?</p><small>Escríbenos y te ayudamos a encontrar el siguiente paso.</small></div>
-      <a href="#" class="floating-contact-cta" data-whatsapp="${data.company.name}: Hola, estoy navegando en su sitio web y quisiera hacer una consulta sobre sus servicios." data-cta="Abrir chat flotante de WhatsApp"><span>${getSvgIcon('whatsapp')}</span> Escribir por WhatsApp ${getSvgIcon('arrowRight')}</a>
-      <small class="floating-contact-hours">Atención comercial en horario de oficina</small>
+      <div class="floating-contact-panel-head"><div class="floating-contact-brand"><span class="floating-contact-avatar">${getSvgIcon('whatsapp')}</span><div><strong id="floating-contact-title">${t.chatTitle}</strong><small>${t.chatSub}</small></div></div><button type="button" class="floating-contact-close" aria-label="${t.chatClose}" data-floating-close>${getSvgIcon('x')}</button></div>
+      <div class="floating-contact-message"><span class="floating-contact-kicker">${t.chatKicker}</span><p>${t.chatQ}</p><small>${t.chatHint}</small></div>
+      <a href="#" class="floating-contact-cta" data-whatsapp="${brandMsg(t.waChat)}" data-cta="Abrir chat flotante de WhatsApp"><span>${getSvgIcon('whatsapp')}</span> ${t.chatCta} ${getSvgIcon('arrowRight')}</a>
+      <small class="floating-contact-hours">${t.chatHours}</small>
     </section>
-    <button type="button" class="floating-whatsapp" aria-label="Abrir ventana de contacto por WhatsApp" aria-controls="floating-contact-panel" aria-expanded="false" data-floating-toggle>
+    <button type="button" class="floating-whatsapp" aria-label="${t.chatOpen}" aria-controls="floating-contact-panel" aria-expanded="false" data-floating-toggle>
       <span class="floating-whatsapp-open">${getSvgIcon('whatsapp')}</span>
     </button>
   </div>
@@ -419,6 +455,7 @@ function renderFooter(relativePath = '', { autoOpenContact = true } = {}) {
   <script src="${relativePath}assets/js/page-motion.js?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'assets/js/page-motion.js'))).digest('hex').slice(0, 10)}" defer></script>
   `;
 }
+
 
 // 1. Generación de páginas individuales de servicios
 data.services.forEach(service => {
@@ -821,6 +858,10 @@ ${service.slug === 'dominios' ? '<link rel="stylesheet" href="../../assets/css/d
         const finalSection = preserved.lastIndexOf('<section', mainEnd);
         preserved = preserved.slice(0, finalSection) + relatedBlock + '\n' + preserved.slice(finalSection);
       }
+      // Título y descripción siempre desde data/servicios.json (también en diseños preservados).
+      const attr = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      if (service.seoTitle) preserved = preserved.replace(/<title>[^<]*<\/title>/, () => `<title>${attr(service.seoTitle)}</title>`);
+      if (service.seoDescription) preserved = preserved.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${attr(service.seoDescription)}">`);
       for (const stylesheet of ['catalogo.css', 'service-sections.css']) {
         if (!preserved.includes('assets/css/' + stylesheet)) preserved = preserved.replace('</head>', '<link rel="stylesheet" href="../../assets/css/' + stylesheet + '">\n</head>');
       }
@@ -850,6 +891,7 @@ const serviciosCatalogHtml = `<!DOCTYPE html>
   <!-- Estilos Corporativos -->
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/catalogo.css?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'assets/css/catalogo.css'))).digest('hex').slice(0, 10)}">
+  <link rel="stylesheet" href="../assets/css/agency-pages.css">
   <script src="../assets/js/catalogo.js?v=1" defer></script>
   ${renderHeadAnalytics()}
 </head>
@@ -867,273 +909,17 @@ const serviciosCatalogHtml = `<!DOCTYPE html>
 fs.writeFileSync(path.join(serviciosCatalogDir, 'index.html'), serviciosCatalogHtml, 'utf8');
 console.log(`✅ Generado catálogo de servicios: /servicios/`);
 
-// 3. Generación de Página Nosotros (/nosotros/)
-const nosotrosDir = path.join(__dirname, 'nosotros');
-fs.mkdirSync(nosotrosDir, { recursive: true });
-const nosotrosHtml = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Nosotros | Agencia web y cloud OdiseaCloud Perú</title>
-  <meta name="description" content="Conoce OdiseaCloud: equipo en Lima, Perú especializado en desarrollo web, software a medida e infraestructura cloud para empresas de Latinoamérica.">
-  <meta name="keywords" content="sobre odiseacloud, agencia desarrollo web perú, empresa tecnología lima, soluciones digitales">
-  <link rel="canonical" href="https://odiseacloud.com/nosotros/">
-  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  ${renderHeadAnalytics()}
-</head>
-<body>
-
-  ${renderHeader('nosotros', '../')}
-
-  <main>
-    <!-- HERO NOSOTROS -->
-    <section class="about-slider" aria-label="Conoce OdiseaCloud" aria-roledescription="carrusel" tabindex="0">
-      <div class="about-slide about-slide-split" role="group" aria-roledescription="diapositiva" aria-label="1 de 2">
-        <div class="container about-slide-layout">
-          <div class="about-slide-copy">
-            <span class="section-badge">Somos OdiseaCloud</span>
-            <h1>Tecnología con propósito.<br><span>Un equipo contigo.</span></h1>
-            <p>Diseñamos y desarrollamos soluciones web y cloud que acompañan a tu empresa, desde la primera idea hasta su siguiente etapa.</p>
-            <a class="btn btn-primary" href="#nuestro-enfoque">Conoce nuestro enfoque ${getSvgIcon('arrowRight')}</a>
-          </div>
-          <div class="about-slide-photo"><img src="../assets/images/infra-datacenter.webp" alt="Infraestructura tecnológica como representación de nuestros servicios cloud" width="1024" height="1024" fetchpriority="high"><span>Diseño · Desarrollo · Cloud</span></div>
-        </div>
-      </div>
-      <div class="about-slide about-slide-centered" role="group" aria-roledescription="diapositiva" aria-label="2 de 2" hidden>
-        <div class="container about-slide-center-copy">
-          <span class="section-badge">Nuestra forma de trabajar</span>
-          <h2>Tu proyecto, sin límites.<br><span>Con bases para crecer.</span></h2>
-          <p>Escuchamos lo que necesitas, definimos un alcance claro y construimos tecnología que pueda evolucionar junto a tu negocio.</p>
-          <div class="about-slide-principles"><span>${getSvgIcon('check')} Código propio</span><span>${getSvgIcon('check')} Comunicación directa</span><span>${getSvgIcon('check')} Visión a futuro</span></div>
-          <a class="about-slide-link" href="../contacto/">Conversemos sobre tu proyecto ${getSvgIcon('arrowRight')}</a>
-        </div>
-      </div>
-      <div class="container about-slider-controls">
-        <div class="about-slider-pagination"><button type="button" data-about-slide="0" aria-label="Ver diapositiva 1" aria-current="true"></button><button type="button" data-about-slide="1" aria-label="Ver diapositiva 2" aria-current="false"></button><span class="about-slide-counter" aria-live="off">01 / 02</span></div>
-        <div class="about-slider-arrows"><button type="button" data-about-prev aria-label="Diapositiva anterior">${getSvgIcon('arrowRight')}</button><button type="button" data-about-pause aria-label="Pausar cambio automático">Pausar</button><button type="button" data-about-next aria-label="Siguiente diapositiva">${getSvgIcon('arrowRight')}</button></div>
-      </div>
-    </section>
-    <script src="../assets/js/about-slider.js" defer></script>
-
-    <!-- COMPOSICIÓN 2 COLUMNAS -->
-    <section class="section" id="nuestro-enfoque">
-      <div class="container">
-        <div class="about-grid">
-          <div>
-            <span class="section-badge">Qué hacemos</span>
-            <h2 style="margin-bottom: 24px;">Desarrollo web profesional con código propio y visión de futuro</h2>
-            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px;">
-              Creemos firmemente en el poder de la tecnología bien construida. Huimos de las soluciones improvisadas y las plantillas pesadas; en su lugar, priorizamos la arquitectura limpia, la velocidad de carga, la seguridad informática y la adaptabilidad a dispositivos móviles.
-            </p>
-            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px;">
-              Nuestro equipo combina diseño UI/UX de nivel SaaS con robusta ingeniería de software, brindando a cada cliente la seguridad de que su infraestructura digital está en manos expertas y comprometidas.
-            </p>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-              <div style="padding: 20px; background-color: var(--color-soft-blue); border-radius: var(--radius-md); border-left: 4px solid var(--color-primary);">
-                <h4 style="color: var(--color-navy); margin-bottom: 8px;">Nuestra Misión</h4>
-                <p style="font-size: 0.9rem; color: var(--color-text-muted);">
-                  Construir herramientas digitales de máxima calidad y rendimiento que permitan a las organizaciones competir con ventaja en la economía moderna.
-                </p>
-              </div>
-              <div style="padding: 20px; background-color: var(--color-soft-cyan); border-radius: var(--radius-md); border-left: 4px solid var(--color-tech);">
-                <h4 style="color: var(--color-navy); margin-bottom: 8px;">Nuestra Visión</h4>
-                <p style="font-size: 0.9rem; color: var(--color-text-muted);">
-                  Ser el referente tecnológico de confianza para empresas que buscan soluciones de software y cloud robustas, estables y sin límites de crecimiento.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Banner Lema -->
-          <div>
-            <div class="about-card-banner">
-              <p class="about-slogan-large">Tu proyecto, sin límites</p>
-              <p class="about-slogan-sub">
-                No imponemos restricciones a tu crecimiento. Diseñamos para que tu plataforma pueda evolucionar tanto como lo demande tu negocio.
-              </p>
-              <div style="border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 24px;">
-                <h4 style="color: var(--color-white); margin-bottom: 12px;">Principios innegociables:</h4>
-                <ul style="display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--color-text-light);">
-                  <li style="display: flex; gap: 10px;">${getSvgIcon('check')} Código limpio, mantenible y documentado</li>
-                  <li style="display: flex; gap: 10px;">${getSvgIcon('check')} Sin datos inventados ni falsas promesas</li>
-                  <li style="display: flex; gap: 10px;">${getSvgIcon('check')} Atención directa por canales ágiles</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NUESTROS VALORES -->
-    <section class="section section-light">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Cultura Corporativa</span>
-          <h2 class="section-title">Valores que guían nuestro trabajo</h2>
-          <p class="section-subtitle">Principios éticos y técnicos presentes en cada etapa de nuestros proyectos.</p>
-        </div>
-
-        <div class="values-grid">
-          ${data.values.map(v => `
-            <div class="value-card">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background-color: var(--color-soft-blue); color: var(--color-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
-                ${getSvgIcon('check')}
-              </div>
-              <h3 class="value-name">${v.name}</h3>
-              <p class="value-desc">${v.desc}</p>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESO DE TRABAJO -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Metodología Comprobada</span>
-          <h2 class="section-title">Cómo trabajamos contigo</h2>
-          <p class="section-subtitle">Claridad de inicio a fin para garantizar resultados que superen tus expectativas.</p>
-        </div>
-
-        <div class="workflow-grid">
-          ${data.workflow.map(w => `
-            <div class="workflow-card">
-              <div class="workflow-step-badge">${w.step}</div>
-              <h3 class="workflow-title">${w.title}</h3>
-              <p class="workflow-desc">${w.desc}</p>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- POLÍTICAS Y COMPROMISOS CORPORATIVOS -->
-    <section class="section section-soft-blue" id="politicas-servicio">
-      <div class="container">
-        <div class="section-header" style="text-align: center; max-width: 820px; margin: 0 auto 48px auto;">
-          <span class="section-badge">Compromiso y Transparencia</span>
-          <h2 class="section-title">Políticas de servicio y garantías para tu empresa</h2>
-          <p class="section-subtitle">
-            Establecemos reglas de juego claras desde el primer día. Sin letras pequeñas, sin sorpresas técnicas ni sobrecostos imprevistos.
-          </p>
-        </div>
-
-        <div class="company-policies-grid">
-          <!-- Política 1: Garantía Técnica -->
-          <div class="company-policy-card">
-            <div class="policy-card-icon-wrap icon-warranty">
-              ${getSvgIcon('shield-check')}
-            </div>
-            <div class="policy-card-body">
-              <span class="policy-tag">Garantía Asegurada</span>
-              <h3 class="policy-title">Garantía Técnica Post-Entrega</h3>
-              <p class="policy-desc">
-                Tras la publicación oficial de tu página web, tienda virtual o sistema, cuentas con <strong>30 días calendario de garantía de soporte técnico sin costo adicional</strong> para resolver cualquier ajuste, incidencia o detalle imprevisto del alcance acordado.
-              </p>
-              <ul class="policy-checklist">
-                <li>${getSvgIcon('check')} <span>Corrección inmediata de errores de código o diseño.</span></li>
-                <li>${getSvgIcon('check')} <span>Pruebas de funcionamiento y navegación asistidas.</span></li>
-                <li>${getSvgIcon('check')} <span>Acompañamiento en el lanzamiento a producción.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Política 2: Pagos e Hitos -->
-          <div class="company-policy-card">
-            <div class="policy-card-icon-wrap icon-payment">
-              ${getSvgIcon('trending-up')}
-            </div>
-            <div class="policy-card-body">
-              <span class="policy-tag">Presupuesto Cerrado</span>
-              <h3 class="policy-title">Modalidad de Pagos por Hitos (50 / 50)</h3>
-              <p class="policy-desc">
-                Cuidamos tu inversión dividiendo el pago en dos momentos justos: <strong>50% de anticipo</strong> para iniciar la arquitectura técnica y el <strong>50% final contra entrega y conformidad</strong> tras probar tu web en el entorno privado.
-              </p>
-              <ul class="policy-checklist">
-                <li>${getSvgIcon('check')} <span>Transferencia bancaria directa (BCP, BBVA, Interbank).</span></li>
-                <li>${getSvgIcon('check')} <span>Facilidad inmediata con billeteras digitales Yape y Plin.</span></li>
-                <li>${getSvgIcon('check')} <span>Sin cobros sorpresa: el precio acordado en la propuesta no cambia.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Política 3: Propiedad Intelectual -->
-          <div class="company-policy-card">
-            <div class="policy-card-icon-wrap icon-ownership">
-              ${getSvgIcon('lock')}
-            </div>
-            <div class="policy-card-body">
-              <span class="policy-tag">Cero Ataduras</span>
-              <h3 class="policy-title">100% Titularidad y Propiedad del Cliente</h3>
-              <p class="policy-desc">
-                Tu proyecto es tuyo. Al finalizar y cancelar el saldo de tu desarrollo, te entregamos todas las <strong>credenciales maestras, archivos fuente y accesos administrativos</strong>. No encriptamos código ni retenemos tus dominios.
-              </p>
-              <ul class="policy-checklist">
-                <li>${getSvgIcon('check')} <span>Código limpio, modular y completamente transferible.</span></li>
-                <li>${getSvgIcon('check')} <span>Registro y titularidad de dominios a nombre de tu empresa.</span></li>
-                <li>${getSvgIcon('check')} <span>Libertad total para gestionar tu infraestructura digital.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Política 4: Confidencialidad -->
-          <div class="company-policy-card">
-            <div class="policy-card-icon-wrap icon-security">
-              ${getSvgIcon('mail')}
-            </div>
-            <div class="policy-card-body">
-              <span class="policy-tag">Privacidad Estricta</span>
-              <h3 class="policy-title">Confidencialidad y Protección de Datos</h3>
-              <p class="policy-desc">
-                Tratamos tus contraseñas, bases de datos comerciales, catálogos de clientes y estrategias con estricta reserva profesional. Nunca compartimos ni comercializamos información de nuestros clientes con terceros.
-              </p>
-              <ul class="policy-checklist">
-                <li>${getSvgIcon('check')} <span>Canales cifrados y seguros para el intercambio de accesos.</span></li>
-                <li>${getSvgIcon('check')} <span>Tratamiento conforme a la Ley de Protección de Datos Personales.</span></li>
-                <li>${getSvgIcon('check')} <span>Compromiso formal de no divulgación en cada propuesta.</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="section section-dark">
-      <div class="container">
-        <div class="cta-banner" style="border: none; background: transparent; box-shadow: none;">
-          <div class="cta-content">
-            <h2 class="cta-title">Hablemos sobre tu próximo proyecto</h2>
-            <p class="cta-desc">
-              Ponte en contacto con nosotros y descubre cómo podemos ayudarte a construir una presencia digital sólida.
-            </p>
-            <div class="cta-buttons">
-              <a href="#" class="btn btn-whatsapp btn-lg" data-whatsapp="${data.company.name}: Hola, leí sobre su equipo en la página de Nosotros y quisiera hacer una consulta sobre un proyecto.">
-                ${getSvgIcon('whatsapp')}
-                <span>Consultar por WhatsApp</span>
-              </a>
-              <a href="../contacto/" class="btn btn-outline-white btn-lg">
-                <span>Escríbenos por correo</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  ${renderFooter('../')}
-
-</body>
-</html>`;
-
-fs.writeFileSync(path.join(nosotrosDir, 'index.html'), nosotrosHtml, 'utf8');
-console.log(`✅ Generada página Nosotros: /nosotros/`);
+// 3. Generación de Página Nosotros (/nosotros/) y About (/en/about/)
+const agencyPages = require('./agency-pages');
+const pageCtx = { data, icon: getSvgIcon, renderHeader, renderFooter, renderHeadAnalytics, renderTech, serviceMenuIcons };
+function writePage(relativeDir, html) {
+  const dir = path.join(__dirname, relativeDir);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
+}
+writePage('nosotros', agencyPages.renderAbout(pageCtx, 'es'));
+writePage('en/about', agencyPages.renderAbout(pageCtx, 'en'));
+console.log('✅ Generadas páginas Nosotros: /nosotros/ y /en/about/');
 
 // 4. Generación de Página Portafolio (/portafolio/)
 const renderPortfolioPage = require('./portfolio-page');
@@ -1143,349 +929,83 @@ fs.writeFileSync(path.join(portafolioDir, 'index.html'), renderPortfolioPage(dat
 console.log(`✅ Generada página Portafolio: /portafolio/`);
 
 // 5. Generación de Página Soluciones por Sector (/soluciones/)
-const solucionesDir = path.join(__dirname, 'soluciones');
-fs.mkdirSync(solucionesDir, { recursive: true });
-const solucionesHtml = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soluciones digitales por sector | OdiseaCloud Perú</title>
-  <meta name="description" content="Soluciones web y software a medida para pymes, emprendedores, comercios, institutos educativos y profesionales en Perú y Latinoamérica.">
-  <meta name="keywords" content="soluciones digitales empresas, software por sector, páginas web pymes, plataformas educativas perú">
-  <link rel="canonical" href="https://odiseacloud.com/soluciones/">
-  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  ${renderHeadAnalytics()}
-</head>
-<body>
-
-  ${renderHeader('soluciones', '../')}
-
-  <main>
-    <!-- HERO SOLUCIONES -->
-    <section class="section section-soft-blue" style="padding: 72px 0 56px 0;">
-      <div class="container container-narrow" style="text-align: center;">
-        <span class="section-badge">Enfoque Vertical</span>
-        <h1 style="margin-bottom: 20px;">Tecnología adaptada a cada tipo de negocio</h1>
-        <p class="section-subtitle">
-          Cada industria tiene dinámicas y necesidades particulares. Entendemos tu sector y adaptamos nuestras herramientas para maximizar tu eficiencia y retorno de inversión.
-        </p>
-      </div>
-    </section>
-
-    <!-- LISTADO DE SECTORES -->
-    <section class="section">
-      <div class="container">
-        <div class="sectors-grid">
-          ${data.sectors.map(sec => `
-            <div class="sector-card">
-              <div class="sector-header">
-                <div class="sector-icon">${getSvgIcon(sec.icon)}</div>
-                <h3 class="sector-title">${sec.title}</h3>
-              </div>
-              <div class="sector-body">
-                <div>
-                  <h4 class="sector-item-title">Desafío común:</h4>
-                  <p class="sector-item-text" style="color: var(--color-text-muted);">${sec.need}</p>
-                </div>
-                <div>
-                  <h4 class="sector-item-title">Solución OdiseaCloud:</h4>
-                  <p class="sector-item-text"><strong>${sec.solution}</strong></p>
-                </div>
-                <div style="margin-top: auto; padding-top: 16px;">
-                  <a href="#" class="btn btn-whatsapp" style="width: 100%; font-size: 0.9rem;" data-whatsapp="${data.company.name}: Hola, pertenezco al sector de ${sec.title} y quisiera asesoría sobre soluciones para mi negocio.">
-                    ${getSvgIcon('whatsapp')}
-                    <span>Consultar para mi sector</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="section section-light">
-      <div class="container">
-        <div class="cta-banner">
-          <div class="cta-content">
-            <h2 class="cta-title">¿No encuentras tu sector específico?</h2>
-            <p class="cta-desc">
-              Contamos con la flexibilidad para estudiar tu modelo operativo y diseñar una arquitectura a la medida exacta de tus requerimientos.
-            </p>
-            <div class="cta-buttons">
-              <a href="#" class="btn btn-whatsapp btn-lg" data-whatsapp="${data.company.name}: Hola, quisiera conversar sobre una solución digital especializada para mi empresa.">
-                ${getSvgIcon('whatsapp')}
-                <span>Conversar por WhatsApp</span>
-              </a>
-              <a href="../contacto/" class="btn btn-outline-white btn-lg">
-                <span>Escríbenos por correo</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  ${renderFooter('../')}
-
-</body>
-</html>`;
-
-fs.writeFileSync(path.join(solucionesDir, 'index.html'), solucionesHtml, 'utf8');
+writePage('soluciones', agencyPages.renderSolutions(pageCtx));
 console.log(`✅ Generada página Soluciones: /soluciones/`);
 
-// 6. Generación de Página Contacto (/contacto/)
-const contactoDir = path.join(__dirname, 'contacto');
-fs.mkdirSync(contactoDir, { recursive: true });
-const contactoHtml = `<!DOCTYPE html>
-<html lang="es">
+// 6. Generación de Página Contacto (/contacto/) y Contact (/en/contact/)
+writePage('contacto', agencyPages.renderContact(pageCtx, 'es'));
+writePage('en/contact', agencyPages.renderContact(pageCtx, 'en'));
+writePage('en/services', agencyPages.renderServicesEn(pageCtx));
+data.services.forEach(service => writePage(`en/services/${service.slug}`, agencyPages.renderServicePageEn(pageCtx, service)));
+console.log('✅ Generadas páginas Contacto (/contacto/, /en/contact/) y /en/services/');
+
+// 7. Generación de Página Principal (/ y /en/) con URLs limpias
+const HOME_META = {
+  es: {
+    title: 'Agencia de diseño y desarrollo web en Perú | OdiseaCloud',
+    description: 'Agencia de desarrollo web en Lima: páginas web desde S/ 656, tiendas virtuales, apps y sistemas a medida para empresas de Perú y Latam. Cotiza gratis.',
+    keywords: 'agencia de desarrollo web, empresa de diseño web, desarrollo web perú, diseño de páginas web lima, tiendas virtuales, software a medida, hosting cloud, odiseacloud',
+    canonical: 'https://odiseacloud.com/', prefix: '', orgDescription: 'Desarrollo de páginas web, tiendas virtuales, aplicaciones móviles, sistemas a medida e infraestructura cloud para empresas.'
+  },
+  en: {
+    title: 'Web Design & Custom Software Agency | OdiseaCloud',
+    description: 'OdiseaCloud builds websites, online stores, mobile apps and custom software from Lima, Peru for companies worldwide. Get a free proposal.',
+    keywords: 'web design agency, custom software development, nearshore development peru, ecommerce development, latin america web agency',
+    canonical: 'https://odiseacloud.com/en/', prefix: '../', orgDescription: 'Websites, online stores, mobile apps, custom software and cloud infrastructure for businesses.'
+  }
+};
+
+function renderHome(lang) {
+  const m = HOME_META[lang];
+  const organization = {
+    '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://odiseacloud.com/#organization',
+    name: 'OdiseaCloud', legalName: 'ODISEACLOUD', url: 'https://odiseacloud.com/', logo: 'https://odiseacloud.com/assets/images/logo.webp',
+    image: 'https://odiseacloud.com/assets/images/social-preview.jpg', slogan: lang === 'en' ? 'Your project, without limits' : data.company.slogan,
+    description: m.orgDescription, email: data.company.email, telephone: `+${data.company.whatsappNumber}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressRegion: 'Lima', addressCountry: 'PE' },
+    areaServed: [{ '@type': 'Country', name: 'Perú' }, { '@type': 'Place', name: 'Latinoamérica' }, { '@type': 'Place', name: 'Worldwide' }],
+    knowsLanguage: ['es', 'en'],
+    contactPoint: { '@type': 'ContactPoint', telephone: `+${data.company.whatsappNumber}`, email: data.company.email, contactType: 'sales', areaServed: 'Worldwide', availableLanguage: ['Spanish', 'English'] }
+  };
+  const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://odiseacloud.com/#website', url: 'https://odiseacloud.com/', name: 'OdiseaCloud', inLanguage: ['es-PE', 'en'], publisher: { '@id': 'https://odiseacloud.com/#organization' } };
+  const ld = object => `<script type="application/ld+json">${JSON.stringify(object).replace(/</g, '\\u003c')}</script>`;
+  return `<!DOCTYPE html>
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contacto y cotización web en Perú | OdiseaCloud</title>
-  <meta name="description" content="Cotiza tu página web, tienda virtual o sistema a medida con OdiseaCloud. Atención remota en español desde Lima, Perú para toda Latinoamérica.">
-  <meta name="keywords" content="contacto odiseacloud, cotizar página web perú, presupuesto tienda virtual, asesoría desarrollo web">
-  <link rel="canonical" href="https://odiseacloud.com/contacto/">
-  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  ${renderHeadAnalytics()}
-</head>
-<body>
-
-  ${renderHeader('contacto', '../')}
-
-  <main>
-    <!-- HERO CONTACTO -->
-    <section class="section section-soft-blue" style="padding: 72px 0 56px 0;">
-      <div class="container container-narrow" style="text-align: center;">
-        <span class="section-badge">Atención Directa</span>
-        <h1 style="margin-bottom: 20px;">¿Tienes un proyecto en mente? Hagámoslo realidad</h1>
-        <p class="section-subtitle">
-          Cuéntanos qué necesitas y descubre cómo podemos ayudarte a desarrollar tu próxima solución digital. Respuesta rápida y sin intermediarios.
-        </p>
-      </div>
-    </section>
-
-    <!-- GRID DE CONTACTO (Canales directos + Formulario seguro) -->
-    <section class="section">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Columna Información y Canales -->
-          <div class="contact-info-card">
-            <span class="section-badge section-badge-dark">Canales Oficiales</span>
-            <h2 style="color: var(--color-white); margin-bottom: 20px;">Comunicación ágil y directa</h2>
-            <p style="color: var(--color-text-light); margin-bottom: 32px; line-height: 1.65;">
-              Para brindarte la mejor atención, nos comunicamos principalmente a través de <strong>WhatsApp</strong> y <strong>correo electrónico corporativo</strong>.
-            </p>
-
-            <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px;">
-              <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <div style="width: 44px; height: 44px; border-radius: 12px; background-color: rgba(37, 211, 102, 0.2); color: #25D366; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  ${getSvgIcon('whatsapp')}
-                </div>
-                <div>
-                  <h4 style="color: var(--color-white); margin-bottom: 4px;">WhatsApp Comercial</h4>
-                  <p style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 6px;">Atención inmediata y personalizada.</p>
-                  <a href="#" class="btn btn-whatsapp btn-sm" data-whatsapp="${data.company.name}: Hola, quisiera solicitar una cotización comercial para mi empresa.">
-                    <span>Iniciar chat: <span class="display-whatsapp">${data.company.whatsappDisplay}</span></span>
-                  </a>
-                </div>
-              </div>
-
-              <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <div style="width: 44px; height: 44px; border-radius: 12px; background-color: rgba(0, 157, 255, 0.2); color: var(--color-tech); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  ${getSvgIcon('mail')}
-                </div>
-                <div>
-                  <h4 style="color: var(--color-white); margin-bottom: 4px;">Correo Electrónico</h4>
-                  <p style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 6px;">Para propuestas formales y requerimientos técnicos.</p>
-                  <a href="#" class="btn btn-outline-white btn-sm" data-mailto="${data.company.name}: Hola, deseo consultar formalmente sobre sus servicios para mi empresa.">
-                    <span>Escribir a: <span class="display-email">${data.company.email}</span></span>
-                  </a>
-                </div>
-              </div>
-
-              <div style="display: flex; gap: 16px; align-items: flex-start;">
-                <div style="width: 44px; height: 44px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.1); color: var(--color-white); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  ${getSvgIcon('globe')}
-                </div>
-                <div>
-                  <h4 style="color: var(--color-white); margin-bottom: 4px;">Horario de Atención</h4>
-                  <p style="color: var(--color-text-light); font-size: 0.9rem;">
-                    ${data.company.schedule}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div style="padding: 20px; background-color: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
-              <p style="font-size: 0.88rem; color: var(--color-text-light); margin: 0;">
-                🔒 <strong>Privacidad y confidencialidad:</strong> Tu información es tratada con estricta reserva y no se comparte con terceros.
-              </p>
-            </div>
-          </div>
-
-          <!-- Columna Formulario Web Directo con Selector de Servicio -->
-          <div class="contact-form-card">
-            <h3 style="margin-bottom: 8px;">Envíanos tu consulta</h3>
-            <p style="margin-bottom: 24px; font-size: 0.95rem;">
-              Selecciona el servicio de tu interés y el formulario preparará el mensaje comercial idóneo para ti.
-            </p>
-
-            <form id="contact-form" action="../contact.php" method="POST">
-              <!-- Trampas Honeypot anti-spam multicapa (invisibles para humanos) -->
-              <div style="display: none;" aria-hidden="true">
-                <input type="text" name="website_hp" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="form-antispam-trap" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; width: 0; height: 0; overflow: hidden;">
-                <label for="business_fax">Si eres humano, deja este campo vacío</label>
-                <input type="text" id="business_fax" name="business_fax" tabindex="-1" autocomplete="new-password">
-              </div>
-
-              <!-- Tokens de seguridad y firma de tiempo anti-bot -->
-              <input type="hidden" name="form_timestamp" id="form_timestamp" value="">
-              <input type="hidden" name="form_security_token" id="form_security_token" value="">
-
-              <div class="form-group">
-                <label for="nombre" class="form-label">Nombre completo o Empresa *</label>
-                <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej. Carlos Mendoza / Empresa SAC" required>
-              </div>
-
-              <div class="contact-fields-row">
-                <div class="form-group">
-                  <label for="email" class="form-label">Correo electrónico *</label>
-                  <input type="email" id="email" name="email" class="form-input" placeholder="correo@empresa.com" required>
-                </div>
-                <div class="form-group">
-                  <label for="telefono" class="form-label">Teléfono / WhatsApp</label>
-                  <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+51 900 000 000">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-service-select" class="form-label">Servicio de interés *</label>
-                <select id="contact-service-select" name="servicio" class="form-select">
-                  <option value="Consulta General" data-msg="${data.company.defaultMessages.general}">Consulta General</option>
-                  <option value="Diseño y desarrollo web" data-msg="${data.company.defaultMessages.web}">01. Diseño y desarrollo web</option>
-                  <option value="Tiendas virtuales y eCommerce" data-msg="${data.company.defaultMessages.ecommerce}">02. Tiendas virtuales y eCommerce</option>
-                  <option value="Reestructuración y rediseño web" data-msg="Hola, OdiseaCloud. Quisiera evaluar la reestructuración y rediseño de mi página web actual.">03. Reestructuración web</option>
-                  <option value="Sistemas web personalizados" data-msg="${data.company.defaultMessages.custom}">04. Sistemas web personalizados</option>
-                  <option value="Desarrollo de aplicaciones móviles" data-msg="Hola, OdiseaCloud. Quisiera cotizar el desarrollo de una aplicación móvil para mi negocio.">Desarrollo de aplicaciones móviles</option>
-                  <option value="Aulas virtuales y eLearning" data-msg="${data.company.defaultMessages.elearning}">05. Aulas virtuales y eLearning</option>
-                  <option value="Integraciones y automatizaciones" data-msg="Hola, OdiseaCloud. Quisiera consultar sobre integraciones de sistemas y automatización de procesos.">06. Integraciones y automatizaciones</option>
-                  <option value="Hosting web y dominios" data-msg="${data.company.defaultMessages.hosting}">07. Hosting web y dominios</option>
-                  <option value="Correo corporativo" data-msg="Hola, OdiseaCloud. Quisiera información para habilitar correos corporativos para mi empresa.">08. Correo corporativo</option>
-                  <option value="Servidores VPS y Cloud" data-msg="Hola, OdiseaCloud. Necesito asesoría y cotización para la configuración de un servidor VPS.">09. Servidores VPS y Cloud</option>
-                  <option value="Mantenimiento web" data-msg="Hola, OdiseaCloud. Quisiera consultar sobre los planes de mantenimiento para mi página web.">10. Mantenimiento web</option>
-                  <option value="Seguridad web" data-msg="Hola, OdiseaCloud. Necesito ayuda con la seguridad o desinfección de mi página web.">11. Seguridad web</option>
-                  <option value="Migración de páginas web" data-msg="Hola, OdiseaCloud. Quisiera solicitar el servicio de migración de mi página web a un nuevo hosting.">12. Migración de páginas web</option>
-                  <option value="Optimización de velocidad" data-msg="Hola, OdiseaCloud. Quisiera optimizar la velocidad y rendimiento de mi página web.">13. Optimización de velocidad</option>
-                  <option value="SEO técnico" data-msg="Hola, OdiseaCloud. Deseo recibir información sobre sus servicios de SEO técnico para mi web.">14. SEO técnico y posicionamiento</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="mensaje" class="form-label">Describe brevemente tu requerimiento *</label>
-                <textarea id="mensaje" name="mensaje" class="form-textarea" placeholder="Cuéntanos sobre tu empresa, objetivos del proyecto y plazos estimados..." required></textarea>
-              </div>
-
-              <!-- Botones duales: Enviar correo directo o Enviar por WhatsApp -->
-              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
-                <a href="#" id="contact-dynamic-whatsapp" class="btn btn-whatsapp" style="width: 100%;">
-                  ${getSvgIcon('whatsapp')}
-                  <span>Consultar este servicio por WhatsApp</span>
-                </a>
-                <p style="font-size: .9rem; margin-bottom: 16px;">Usaremos tus datos para responder tu consulta. Consulta nuestra <a href="../privacidad/">Política de privacidad</a>.</p>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                  ${getSvgIcon('mail')}
-                  <span>Enviar mensaje por correo</span>
-                </button>
-              </div>
-
-              <div id="form-feedback" style="display: none; margin-top: 18px; padding: 14px; border-radius: var(--radius-sm); font-size: 0.92rem;"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  ${renderFooter('../')}
-
-
-</body>
-</html>`;
-
-fs.writeFileSync(path.join(contactoDir, 'index.html'), contactoHtml, 'utf8');
-console.log(`✅ Generada página Contacto: /contacto/`);
-
-// 7. Generación de Página Principal (/index.html) con URLs limpias
-const homeHtml = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diseño web, tiendas y software en Perú | OdiseaCloud</title>
-  <meta name="description" content="Creamos páginas web, tiendas virtuales, aplicaciones móviles y sistemas a medida en Lima, Perú y Latinoamérica. Cotiza tu proyecto con OdiseaCloud.">
-  <meta name="keywords" content="desarrollo web perú, diseño de páginas web lima, tiendas virtuales, software a medida, hosting cloud, odiseacloud">
-  <link rel="canonical" href="https://odiseacloud.com/">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Creación de páginas web y servicios digitales en Perú | OdiseaCloud">
-  <meta property="og:description" content="Desarrollo web corporativo, tiendas virtuales, aulas virtuales e infraestructura cloud profesional.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://odiseacloud.com/">
-  <meta property="og:image" content="https://odiseacloud.com/assets/images/social-preview.jpg">
+  <title>${m.title}</title>
+  <meta name="description" content="${m.description}">
+  <meta name="keywords" content="${m.keywords}">
+  <link rel="canonical" href="${m.canonical}">
+  <link rel="icon" type="image/png" href="${m.prefix}assets/images/favicon.png">
 
   <!-- Estilos Corporativos -->
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/home-agency.css">
+  <link rel="stylesheet" href="${m.prefix}assets/css/main.css">
+  <link rel="stylesheet" href="${m.prefix}assets/css/home-agency.css">
 
-  <!-- Schema.org Organization JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://odiseacloud.com/#organization",
-    "name": "ODISEACLOUD",
-    "email": "${data.company.email}",
-    "areaServed": [{"@type": "Country", "name": "Perú"}, {"@type": "Place", "name": "Latinoamérica"}],
-    "url": "https://odiseacloud.com",
-    "logo": "https://odiseacloud.com/assets/images/logo.webp",
-    "slogan": "Tu proyecto, sin límites",
-    "description": "Desarrollo de páginas web, tiendas virtuales, aulas virtuales e infraestructura tecnológica para empresas.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+${data.company.whatsappNumber}",
-      "contactType": "sales",
-      "areaServed": "Global",
-      "availableLanguage": "Spanish"
-    }
-  }
-  </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://odiseacloud.com/#website","url":"https://odiseacloud.com/","name":"OdiseaCloud","inLanguage":"es-PE","publisher":{"@id":"https://odiseacloud.com/#organization"}}</script>
+  <!-- Schema.org Organization + WebSite JSON-LD -->
+  ${ld(organization)}
+  ${ld(website)}
   ${renderHeadAnalytics()}
 </head>
 <body class="home-page">
 
-  ${renderHeader('inicio', '')}
+  ${renderHeader('inicio', m.prefix, lang)}
 
   <main>
-    ${require('./home-agency')(data, getSvgIcon)}
+    ${require('./home-agency')(data, getSvgIcon, lang)}
   </main>
 
-  ${renderFooter('', { autoOpenContact: false })}
+  ${renderFooter(m.prefix, { autoOpenContact: false, lang })}
 
 </body>
 </html>`;
+}
 
-fs.writeFileSync(path.join(__dirname, 'index.html'), homeHtml, 'utf8');
-console.log(`✅ Generada página de inicio: /`);
+fs.writeFileSync(path.join(__dirname, 'index.html'), renderHome('es'), 'utf8');
+writePage('en', renderHome('en'));
+console.log(`✅ Generadas páginas de inicio: / y /en/`);
 
 require('./legal-pages')({renderHeader, renderFooter, renderHeadAnalytics});
 
@@ -1553,6 +1073,13 @@ ${data.services.map(s => `- [${s.shortName}](https://odiseacloud.com/servicios/$
 - [Soluciones](https://odiseacloud.com/soluciones/)
 - [Contacto](https://odiseacloud.com/contacto/)
 
+## English
+- [Home](https://odiseacloud.com/en/): web design, apps and custom software from Lima, Peru.
+- [About](https://odiseacloud.com/en/about/)
+- [Services](https://odiseacloud.com/en/services/)
+${data.services.map(s => `  - [${SERVICES_EN[s.slug].name}](https://odiseacloud.com/en/services/${s.slug}/)`).join('\n')}
+- [Contact](https://odiseacloud.com/en/contact/)
+
 ## Contacto
 - WhatsApp: ${data.company.whatsappDisplay}
 - Email: ${data.company.email}
@@ -1569,26 +1096,36 @@ const sitemapUrls = [
   'https://odiseacloud.com/soluciones/',
   'https://odiseacloud.com/contacto/',
   ...['privacidad', 'terminos', 'cookies', 'libro-de-reclamaciones'].map(s => `https://odiseacloud.com/${s}/`),
-  ...data.services.map(s => `https://odiseacloud.com/servicios/${s.slug}/`)
+  ...data.services.map(s => `https://odiseacloud.com/servicios/${s.slug}/`),
+  // Versión en inglés (/en/)
+  'https://odiseacloud.com/en/',
+  'https://odiseacloud.com/en/about/',
+  'https://odiseacloud.com/en/services/',
+  'https://odiseacloud.com/en/contact/',
+  ...data.services.map(s => `https://odiseacloud.com/en/services/${s.slug}/`)
 ];
 
 require('./seo-output')(sitemapUrls);
 
+// Sitemap con alternativas hreflang para las páginas traducidas.
 const buildDate = new Date().toISOString().slice(0, 10);
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map(url => `  <url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapUrls.map(url => {
+  const alt = alternatesFor(new URL(url).pathname);
+  const links = alt.paired ? ['es', 'en', 'x-default'].map(code => `
+    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE}${code === 'en' ? alt.en : alt.es}"/>`).join('') : '';
+  return `  <url>
     <loc>${url}</loc>
-    <lastmod>${buildDate}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${url === 'https://odiseacloud.com/' ? '1.0' : '0.8'}</priority>
-  </url>`).join('\n')}
+    <lastmod>${buildDate}</lastmod>${links}
+  </url>`;
+}).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
 console.log(`✅ Generados robots.txt y sitemap.xml con URLs limpias.`);
 
-fs.writeFileSync(path.join(__dirname, '404.html'), `<!DOCTYPE html>
+fs.writeFileSync(path.join(__dirname, '404.html'), (`<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -1722,4 +1259,4 @@ fs.writeFileSync(path.join(__dirname, '404.html'), `<!DOCTYPE html>
 
   ${renderFooter('/')}
 </body>
-</html>`);
+</html>`).replace(/__ALT_ES__/g, '/').replace(/__ALT_EN__/g, '/en/'));

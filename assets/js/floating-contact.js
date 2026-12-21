@@ -9,17 +9,21 @@
     if (!toggle || !panel) return;
     root.dataset.contactReady = 'true';
 
-    const setOpen = (open, returnFocus = false) => {
+    const english = (document.documentElement.lang || '').startsWith('en');
+    const openLabel = toggle.getAttribute('aria-label');
+    const closeLabel = english ? 'Close contact window' : 'Cerrar ventana de contacto';
+    // moveFocus = false en la apertura automática: no debe robar el foco
+    // (cerraba el menú de Servicios o interrumpía a quien escribe en un formulario).
+    const setOpen = (open, moveFocus = false) => {
       root.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Cerrar ventana de contacto' : 'Abrir ventana de contacto por WhatsApp');
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
       panel.setAttribute('aria-hidden', String(!open));
       panel.inert = !open;
-      if (open) toggle.focus({ preventScroll: true });
-      else if (returnFocus) toggle.focus({ preventScroll: true });
+      if (moveFocus) toggle.focus({ preventScroll: true });
     };
 
-    toggle.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    toggle.addEventListener('click', () => setOpen(!root.classList.contains('is-open'), true));
     closeButton?.addEventListener('click', () => {
       root.dataset.contactDismissed = 'true';
       setOpen(false, true);
@@ -32,7 +36,9 @@
     });
     if (!root.hasAttribute('data-contact-manual') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       window.setTimeout(() => {
-        if (!root.dataset.contactDismissed && !root.classList.contains('is-open')) setOpen(true);
+        const busy = document.querySelector('.services-mega.is-open, .mobile-menu.open')
+          || (document.activeElement && document.activeElement.matches('input, textarea, select'));
+        if (!busy && !root.dataset.contactDismissed && !root.classList.contains('is-open')) setOpen(true, false);
       }, 2000);
     }
     toggle.addEventListener('click', () => {

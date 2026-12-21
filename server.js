@@ -38,6 +38,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // País simulado en local (DEV_COUNTRY=US npm run dev); en producción lo resuelve geo.php.
+  if (reqPath === '/geo.php') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ country: process.env.DEV_COUNTRY || null }));
+    return;
+  }
+
   if (reqPath === '/domain-check.php') {
     require('./domain-check')(req, res);
     return;

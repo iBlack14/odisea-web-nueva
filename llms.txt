@@ -30,6 +30,28 @@ ODISEACLOUD ofrece diseño y creación de páginas web, tiendas virtuales (eComm
 - [Soluciones](https://odiseacloud.com/soluciones/)
 - [Contacto](https://odiseacloud.com/contacto/)
 
+## English
+- [Home](https://odiseacloud.com/en/): web design, apps and custom software from Lima, Peru.
+- [About](https://odiseacloud.com/en/about/)
+- [Services](https://odiseacloud.com/en/services/)
+  - [Website design and development](https://odiseacloud.com/en/services/desarrollo-web/)
+  - [E-commerce and online stores](https://odiseacloud.com/en/services/tiendas-virtuales/)
+  - [Website redesign](https://odiseacloud.com/en/services/rediseno-web/)
+  - [Custom web systems](https://odiseacloud.com/en/services/sistemas-web/)
+  - [Virtual classrooms and e-learning](https://odiseacloud.com/en/services/aulas-virtuales/)
+  - [Integrations and automation](https://odiseacloud.com/en/services/integraciones-automatizaciones/)
+  - [High-performance web hosting](https://odiseacloud.com/en/services/hosting-web/)
+  - [Business email](https://odiseacloud.com/en/services/correo-corporativo/)
+  - [Domain registration and management](https://odiseacloud.com/en/services/dominios/)
+  - [VPS and cloud servers](https://odiseacloud.com/en/services/servidores-vps/)
+  - [Ongoing website maintenance](https://odiseacloud.com/en/services/mantenimiento-web/)
+  - [Web security and malware cleanup](https://odiseacloud.com/en/services/seguridad-web/)
+  - [Website migration](https://odiseacloud.com/en/services/migracion-web/)
+  - [Speed and Core Web Vitals optimization](https://odiseacloud.com/en/services/optimizacion-velocidad/)
+  - [Technical SEO](https://odiseacloud.com/en/services/seo-tecnico/)
+  - [Mobile app development](https://odiseacloud.com/en/services/desarrollo-aplicaciones-moviles/)
+- [Contact](https://odiseacloud.com/en/contact/)
+
 ## Contacto
 - WhatsApp: +51 994 282 396
 - Email: contacto@odiseacloud.com

@@ -1,5 +1,13 @@
 // Source for /servicios/. Regenerated through build.js.
 const { details, mockup } = require('./service-mockups');
+const { startingPrice } = require('./agency-pages');
+
+const priceLine = slug => {
+  const from = startingPrice(slug);
+  if (!from) return '';
+  const unit = from.unit.replace(/·?\s*desde\s*·?/g, '').replace(/^desde$/, '').trim();
+  return `<p class="cat-card-price">Desde <b>S/ ${from.amount}</b>${unit ? ` ${unit}` : ''}</p>`;
+};
 
 module.exports = function renderCatalog(data, icon) {
   return `<main>
@@ -15,7 +23,7 @@ module.exports = function renderCatalog(data, icon) {
         const d = details[s.slug] || [s.name, 'dashboard', 'Solución a medida', 'Asesoría técnica'];
         return `<article class="service-card cat-card" data-category="${s.category}">
           <a href="./${s.slug}/" class="cat-card-preview" aria-label="Conocer ${d[0]}">${mockup(d[1], icon)}<span class="cat-preview-arrow" aria-hidden="true">↗</span></a>
-          <div class="cat-card-content"><div class="cat-card-meta"><span>${s.categoryName}</span></div><h3><a href="./${s.slug}/">${d[0]}</a></h3><p>${s.shortDesc}</p><div class="cat-card-tags"><span>${d[2]}</span><span>${d[3]}</span></div><a href="./${s.slug}/" class="cat-card-link">Explorar servicio ${icon('arrowRight')}</a></div>
+          <div class="cat-card-content"><div class="cat-card-meta"><span>${s.categoryName}</span></div><h3><a href="./${s.slug}/">${d[0]}</a></h3><p>${s.shortDesc}</p>${priceLine(s.slug)}<div class="cat-card-tags"><span>${d[2]}</span><span>${d[3]}</span></div><a href="./${s.slug}/" class="cat-card-link">Explorar servicio ${icon('arrowRight')}</a></div>
         </article>`;
       }).join('')}</div>
     </div></section>

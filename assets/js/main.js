@@ -24,16 +24,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const megaPanel = mega?.querySelector('.services-mega-panel');
   if (mega && megaToggle && megaPanel) {
     let closeTimer, openTimer;
-    const setMega = open => {
+    // 'hover' = abierto al pasar el mouse; 'click' = fijado con clic o teclado.
+    let openedBy = null;
+    const setMega = (open, source = 'click') => {
       clearTimeout(closeTimer);
       clearTimeout(openTimer);
+      openedBy = open ? source : null;
       mega.classList.toggle('is-open', open);
       megaToggle.setAttribute('aria-expanded', String(open));
       megaPanel.inert = !open;
     };
-    megaToggle.addEventListener('click', () => setMega(!mega.classList.contains('is-open')));
-    mega.addEventListener('pointerenter', event => { clearTimeout(closeTimer); if (event.pointerType === 'mouse') openTimer = setTimeout(() => setMega(true), 120); });
-    mega.addEventListener('pointerleave', () => { clearTimeout(openTimer); closeTimer = setTimeout(() => { if (!mega.contains(document.activeElement)) setMega(false); }, 180); });
+    // Si el hover ya abrió el menú, el clic lo fija abierto en lugar de cerrarlo.
+    megaToggle.addEventListener('click', () => {
+      const isOpen = mega.classList.contains('is-open');
+      if (isOpen && openedBy === 'hover') { openedBy = 'click'; return; }
+      clearTimeout(openTimer);
+      setMega(!isOpen, 'click');
+    });
+    mega.addEventListener('pointerenter', event => {
+      clearTimeout(closeTimer);
+      if (event.pointerType === 'mouse' && !mega.classList.contains('is-open')) openTimer = setTimeout(() => setMega(true, 'hover'), 90);
+    });
+    mega.addEventListener('pointerleave', event => {
+      clearTimeout(openTimer);
+      if (event.pointerType !== 'mouse') return;
+      closeTimer = setTimeout(() => { if (!mega.matches(':hover')) setMega(false); }, 280);
+    });
     mega.addEventListener('focusout', () => { setTimeout(() => { if (!mega.contains(document.activeElement)) setMega(false); }, 0); });
     megaToggle.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown') { event.preventDefault(); setMega(true); megaPanel.querySelector('a')?.focus(); }
@@ -179,6 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const serviceSelect = document.getElementById('contact-service-select');
   const dynamicWhatsappBtn = document.getElementById('contact-dynamic-whatsapp');
 
+  // Preseleccionar servicio desde la URL (?servicio=slug o ?service=slug).
+  if (serviceSelect) {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get('servicio') || params.get('service');
+    const match = wanted && Array.from(serviceSelect.options).find(option => option.dataset.slug === wanted);
+    if (match) serviceSelect.value = match.value;
+  }
+
   if (serviceSelect && dynamicWhatsappBtn) {
     const updateWhatsappFromSelect = () => {
       const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
@@ -195,6 +219,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const formFeedback = document.getElementById('form-feedback');
 
   if (contactForm && formFeedback) {
+    const isEnglish = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+    const T = isEnglish ? {
+      sending: 'Running security checks and sending your request...',
+      sendingBtn: 'Sending...',
+      successTitle: 'Request received!',
+      successDefault: 'We will get back to you shortly.',
+      errorDefault: 'We could not send your message.',
+      networkPrefix: 'We had a network issue processing your request. You can ',
+      networkLink: 'click here to send it by email',
+      networkSuffix: ' or message us on WhatsApp.',
+      mailSubject: 'Website inquiry: ',
+      mailBody: (n, e, m) => 'Name: ' + n + '\nEmail: ' + e + '\n\nMessage:\n' + m
+    } : {
+      sending: 'Verificando seguridad y enviando tu consulta...',
+      sendingBtn: 'Enviando...',
+      successTitle: '¡Mensaje recibido con éxito!',
+      successDefault: 'Nos pondremos en contacto contigo a la brevedad.',
+      errorDefault: 'No se pudo enviar el mensaje.',
+      networkPrefix: 'Hubo una dificultad de red al procesar tu consulta. Puedes ',
+      networkLink: 'hacer clic aquí para enviar por correo directo',
+      networkSuffix: ' o escribirnos vía WhatsApp.',
+      mailSubject: 'Consulta desde web: ',
+      mailBody: (n, e, m) => 'Nombre: ' + n + '\nCorreo: ' + e + '\n\nMensaje:\n' + m
+    };
+    // Estados visuales del aviso (colores en CSS vía data-state).
+    const showFeedback = (state, build) => {
+      formFeedback.hidden = false;
+      formFeedback.style.display = 'block';
+      formFeedback.dataset.state = state;
+      formFeedback.textContent = '';
+      build(formFeedback);
+    };
     let tokenPromise = null;
     let tokenAcquiredAt = 0;
 
@@ -238,16 +294,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
-      formFeedback.style.display = 'block';
-      formFeedback.style.backgroundColor = 'rgba(14, 165, 233, 0.12)';
-      formFeedback.style.color = '#0369a1';
-      formFeedback.style.border = '1px solid #0ea5e9';
-      formFeedback.innerHTML = '<span>Verificando seguridad y enviando tu consulta...</span>';
+      showFeedback('info', box => { box.textContent = T.sending; });
 
       contactSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Enviando...</span>';
+        submitBtn.textContent = T.sendingBtn;
       }
 
       try {
@@ -278,11 +330,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = await response.json().catch(() => null);
 
         if (response.ok && result && result.success) {
-          formFeedback.style.display = 'block';
-          formFeedback.style.backgroundColor = 'rgba(5, 150, 105, 0.12)';
-          formFeedback.style.color = '#065f46';
-          formFeedback.style.border = '1px solid #059669';
-          formFeedback.innerHTML = '<strong>¡Mensaje recibido con éxito!</strong> ' + (result.message || 'Nos pondremos en contacto contigo a la brevedad.');
+          showFeedback('success', box => {
+            const strong = document.createElement('strong');
+            strong.textContent = T.successTitle + ' ';
+            box.append(strong, result.message || T.successDefault);
+          });
 
           const selectedService = serviceSelect ? serviceSelect.value : 'General';
           if (typeof window.odiseaTrackEvent === 'function') {
@@ -301,12 +353,8 @@ document.addEventListener('DOMContentLoaded', () => {
           // Obtener token fresco para siguiente envío
           setTimeout(fetchSecurityToken, 1000);
         } else {
-          const errMsg = (result && result.message) ? result.message : 'No se pudo enviar el mensaje.';
-          formFeedback.style.display = 'block';
-          formFeedback.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
-          formFeedback.style.color = '#991b1b';
-          formFeedback.style.border = '1px solid #ef4444';
-          formFeedback.textContent = errMsg;
+          const errMsg = (result && result.message) ? result.message : T.errorDefault;
+          showFeedback('error', box => { box.textContent = errMsg; });
 
           // Si el token expiró o fue inválido, renovarlo silenciosamente
           fetchSecurityToken();
@@ -320,14 +368,15 @@ document.addEventListener('DOMContentLoaded', () => {
         
         let mailtoUrl = 'mailto:contacto@odiseacloud.com';
         if (typeof getMailtoUrl === 'function') {
-          mailtoUrl = getMailtoUrl('Consulta desde web: ' + servicio, 'Nombre: ' + nombre + '\nCorreo: ' + email + '\n\nMensaje:\n' + mensaje);
+          mailtoUrl = getMailtoUrl(T.mailSubject + servicio, T.mailBody(nombre, email, mensaje));
         }
 
-        formFeedback.style.display = 'block';
-        formFeedback.style.backgroundColor = '#FEF3C7';
-        formFeedback.style.color = '#92400E';
-        formFeedback.style.border = '1px solid #F59E0B';
-        formFeedback.innerHTML = 'Hubo una dificultad de red al procesar tu consulta. Puedes <a href="' + mailtoUrl + '" style="text-decoration: underline; font-weight: bold; color: #92400E;">hacer clic aquí para enviar por correo directo</a> o escribirnos vía WhatsApp.';
+        showFeedback('warning', box => {
+          const link = document.createElement('a');
+          link.href = mailtoUrl;
+          link.textContent = T.networkLink;
+          box.append(T.networkPrefix, link, T.networkSuffix);
+        });
       } finally {
         contactSubmitting = false;
         if (submitBtn) {

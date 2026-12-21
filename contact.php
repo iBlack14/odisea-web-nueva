@@ -10,6 +10,33 @@ header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 date_default_timezone_set('America/Lima');
 
+// Idioma de las respuestas: el formulario de /en/contact/ envía lang=en.
+$is_en = (($_POST['lang'] ?? $_GET['lang'] ?? 'es') === 'en');
+function tr(string $es): string {
+    global $is_en;
+    if (!$is_en) return $es;
+    static $en = [
+        'El formulario no está disponible temporalmente.' => 'The form is temporarily unavailable.',
+        'Método no permitido.' => 'Method not allowed.',
+        'Has enviado varias consultas recientemente. Por favor espera unos minutos o comunícate vía WhatsApp.' => 'You have sent several messages recently. Please wait a few minutes or contact us on WhatsApp.',
+        'Spam detectado.' => 'Spam detected.',
+        'Token de seguridad requerido para enviar el mensaje.' => 'A security token is required to send the message.',
+        'Validación de seguridad inválida. Recarga la página.' => 'Security check failed. Please reload the page.',
+        'Formulario completado demasiado rápido. Por favor tómate un momento para revisar tu mensaje.' => 'The form was completed too quickly. Please take a moment to review your message.',
+        'La sesión del formulario expiró. Por favor recarga la página.' => 'The form session expired. Please reload the page.',
+        'Revisa la longitud y el formato de los campos.' => 'Please check the length and format of the fields.',
+        'Por favor, ingresa tu nombre completo.' => 'Please enter your full name.',
+        'Por favor, ingresa un correo electrónico válido.' => 'Please enter a valid email address.',
+        'El mensaje debe contener al menos 10 caracteres.' => 'Your message must be at least 10 characters long.',
+        'El mensaje contiene caracteres no admitidos.' => 'Your message contains unsupported characters.',
+        'Por motivos de seguridad, no se admiten múltiples enlaces en la primera consulta.' => 'For security reasons, multiple links are not allowed in a first message.',
+        'Tu mensaje contiene patrones catalogados como spam publicitario.' => 'Your message contains patterns flagged as advertising spam.',
+        '¡Tu mensaje ha sido enviado exitosamente! Nos pondremos en contacto contigo a la brevedad.' => 'Your message has been sent! We will get back to you shortly.',
+        'No se pudo enviar el correo a través del servidor. Por favor, comunícate directamente por WhatsApp o escribe a ' => 'We could not send your message. Please contact us on WhatsApp or email ',
+    ];
+    return $en[$es] ?? $es;
+}
+
 function get_client_ip(): string {
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
     return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : 'unknown';
@@ -20,14 +47,14 @@ $secret_key = getenv('SECURITY_SECRET_KEY');
 if (!is_string($secret_key) || strlen($secret_key) < 32) {
     error_log('Contact endpoint unavailable: SECURITY_SECRET_KEY must contain at least 32 bytes.');
     http_response_code(503);
-    echo json_encode(['success' => false, 'message' => 'El formulario no está disponible temporalmente.']);
+    echo json_encode(['success' => false, 'message' => tr('El formulario no está disponible temporalmente.')]);
     exit;
 }
 
 function reject_contact(int $status, string $reason, string $message, string $client_ip): void {
     error_log(sprintf('Contact request rejected: reason=%s ip=%s', $reason, $client_ip));
     http_response_code($status);
-    echo json_encode(['success' => false, 'message' => $message]);
+    echo json_encode(['success' => false, 'message' => tr($message)]);
     exit;
 }
 
@@ -60,7 +87,7 @@ $rate_limit_dir = sys_get_temp_dir() . '/odisea_contact_limits';
 if (!is_dir($rate_limit_dir) && !mkdir($rate_limit_dir, 0700, true) && !is_dir($rate_limit_dir)) {
     error_log('Contact rate limiter unavailable: unable to create storage directory.');
     http_response_code(503);
-    echo json_encode(['success' => false, 'message' => 'El formulario no está disponible temporalmente.']);
+    echo json_encode(['success' => false, 'message' => tr('El formulario no está disponible temporalmente.')]);
     exit;
 }
 $rate_file = $rate_limit_dir . '/ip_' . md5($client_ip) . '.json';
@@ -70,7 +97,7 @@ if (file_exists($rate_file)) {
     if ($raw === false) {
         error_log(sprintf('Contact rate limiter unavailable: unable to read storage for ip=%s.', $client_ip));
         http_response_code(503);
-        echo json_encode(['success' => false, 'message' => 'El formulario no está disponible temporalmente.']);
+        echo json_encode(['success' => false, 'message' => tr('El formulario no está disponible temporalmente.')]);
         exit;
     }
     $data = json_decode($raw, true);
@@ -139,9 +166,15 @@ $email = contact_field('email');
 $telefono = contact_field('telefono');
 $servicio = contact_field('servicio');
 $mensaje = contact_field('mensaje');
+$empresa = contact_field('empresa');
+$presupuesto = contact_field('presupuesto');
+$plazo = contact_field('plazo');
+$consentimiento = contact_field('consentimiento') === 'si';
+$idioma = $is_en ? 'English' : 'Español';
 
 if (strlen($nombre) > 200 || strlen($email) > 254 || strlen($telefono) > 60 || strlen($servicio) > 200 || strlen($mensaje) > 20000
-    || preg_match('/[\r\n]/', $nombre . $email . $telefono . $servicio)) {
+    || strlen($empresa) > 200 || strlen($presupuesto) > 120 || strlen($plazo) > 120
+    || preg_match('/[\r\n]/', $nombre . $email . $telefono . $servicio . $empresa . $presupuesto . $plazo)) {
     reject_contact(422, 'field_length_or_format', 'Revisa la longitud y el formato de los campos.', $client_ip);
 }
 
@@ -191,7 +224,7 @@ $attempts[] = $now;
 if (file_put_contents($rate_file, json_encode(array_values($attempts)), LOCK_EX) === false) {
     error_log(sprintf('Contact rate limiter unavailable: unable to write storage for ip=%s.', $client_ip));
     http_response_code(503);
-    echo json_encode(['success' => false, 'message' => 'El formulario no está disponible temporalmente.']);
+    echo json_encode(['success' => false, 'message' => tr('El formulario no está disponible temporalmente.')]);
     exit;
 }
 
@@ -205,8 +238,13 @@ $cuerpo_correo .= "NUEVA CONSULTA DESDE EL SITIO WEB ODISEACLOUD\n";
 $cuerpo_correo .= "=================================================\n\n";
 $cuerpo_correo .= "Nombre:    $nombre\n";
 $cuerpo_correo .= "Correo:    $email\n";
+$cuerpo_correo .= "Empresa:   " . (!empty($empresa) ? $empresa : 'No especificada') . "\n";
 $cuerpo_correo .= "Teléfono:  " . (!empty($telefono) ? $telefono : 'No especificado') . "\n";
 $cuerpo_correo .= "Servicio:  " . (!empty($servicio) ? $servicio : 'Consulta general') . "\n";
+$cuerpo_correo .= "Presupuesto: " . (!empty($presupuesto) ? $presupuesto : 'No especificado') . "\n";
+$cuerpo_correo .= "Plazo:     " . (!empty($plazo) ? $plazo : 'No especificado') . "\n";
+$cuerpo_correo .= "Idioma:    $idioma\n";
+$cuerpo_correo .= "Privacidad: " . ($consentimiento ? 'Aceptada' : 'No indicada') . "\n";
 $cuerpo_correo .= "Fecha:     " . date('Y-m-d H:i:s') . "\n";
 $cuerpo_correo .= "IP:        $client_ip\n\n";
 $cuerpo_correo .= "---------------- MENSAJE ----------------\n";
@@ -219,16 +257,16 @@ $enviado = send_transactional_email($destinatario, $asunto, $cuerpo_correo, 'con
 if ($enviado) {
     error_log(sprintf('Contact email accepted by provider: ip=%s', $client_ip));
     require_once __DIR__ . '/contact-automation.php';
-    notify_contact_automation(['nombre' => $nombre, 'email' => $email, 'telefono' => $telefono, 'servicio' => $servicio, 'mensaje' => $mensaje, 'origen' => 'odiseacloud.com/contacto', 'recibido_en' => date(DATE_ATOM)]);
+    notify_contact_automation(['nombre' => $nombre, 'email' => $email, 'telefono' => $telefono, 'servicio' => $servicio, 'mensaje' => $mensaje, 'empresa' => $empresa, 'presupuesto' => $presupuesto, 'plazo' => $plazo, 'idioma' => $is_en ? 'en' : 'es', 'origen' => $is_en ? 'odiseacloud.com/en/contact' : 'odiseacloud.com/contacto', 'recibido_en' => date(DATE_ATOM)]);
     echo json_encode([
         'success' => true,
-        'message' => '¡Tu mensaje ha sido enviado exitosamente! Nos pondremos en contacto contigo a la brevedad.'
+        'message' => tr('¡Tu mensaje ha sido enviado exitosamente! Nos pondremos en contacto contigo a la brevedad.')
     ]);
 } else {
     error_log(sprintf('Contact email delivery failed: ip=%s', $client_ip));
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'No se pudo enviar el correo a través del servidor. Por favor, comunícate directamente por WhatsApp o escribe a ' . $destinatario
+        'message' => tr('No se pudo enviar el correo a través del servidor. Por favor, comunícate directamente por WhatsApp o escribe a ') . $destinatario
     ]);
 }
