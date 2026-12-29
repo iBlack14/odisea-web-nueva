@@ -69,18 +69,41 @@ function appProjectsGallery() {
         ['odiseaedu-06-clases-y-tareas.jpg', 'Clases y tareas en OdiseaEdu'],
         ['odiseaedu-07-progreso-academico.jpg', 'Progreso académico en OdiseaEdu']
       ]
+    },
+    {
+      id: 'motometa',
+      kicker: 'App Android · Kotlin y Firebase',
+      name: 'MotoMeta',
+      description: 'Aplicación Android para ahorrar por tu moto y otras metas. Registra abonos, mide tu avance mensual, comparte cuentas QR y detecta pagos con Efectibank.',
+      download: {
+        href: '/assets/downloads/MotoMeta_1.13_14.apk',
+        file: 'MotoMeta_1.13_14.apk',
+        label: 'Descargar APK (v1.13 · 21.9 MB)',
+        note: 'Android 7.0 o superior'
+      },
+      images: [
+        ['motometa-01-metas.webp', 'Mis metas de ahorro en MotoMeta'],
+        ['motometa-02-progreso.webp', 'Progreso mensual y gráfico de ahorro en MotoMeta'],
+        ['motometa-03-nueva-meta.webp', 'Creación de nueva meta en MotoMeta'],
+        ['motometa-04-calendario-meta.webp', 'Calendario de fecha objetivo en MotoMeta'],
+        ['motometa-05-abono-yape.webp', 'Registro de abono con Yape en MotoMeta'],
+        ['motometa-06-abono-efectibank.webp', 'Detección de pago con Efectibank en MotoMeta'],
+        ['motometa-07-cuentas-qr.webp', 'Mis cuentas de ahorro y códigos QR en MotoMeta'],
+        ['motometa-08-nueva-cuenta.webp', 'Agregar nueva cuenta de pago en MotoMeta'],
+        ['motometa-09-perfil.webp', 'Perfil de usuario en MotoMeta']
+      ]
     }
   ];
   return `<section class="section app-projects-section" aria-labelledby="app-projects-title">
     <div class="container">
       <div class="section-header app-projects-heading">
         <span class="section-badge">Aplicaciones en acción</span>
-        <h2 class="section-title" id="app-projects-title">Dos experiencias móviles, dos formas de crecer</h2>
-        <p class="section-subtitle">Explora capturas reales de soluciones pensadas para vender, enseñar y administrar desde cualquier lugar.</p>
+        <h2 class="section-title" id="app-projects-title">Tres experiencias móviles, tres formas de crecer</h2>
+        <p class="section-subtitle">Explora capturas reales de soluciones pensadas para vender, enseñar, ahorrar y administrar desde cualquier lugar.</p>
       </div>
       <div class="app-projects-grid">
-        ${projects.map(project => `<article class="app-project-card" aria-labelledby="app-project-${project.id}">
-          <div class="app-project-copy"><span class="app-project-kicker">Aplicación móvil</span><h3 id="app-project-${project.id}">${project.name}</h3><p>${project.description}</p><span class="app-project-count">${project.images.length} pantallas · Vista móvil</span></div>
+        ${projects.map(project => `<article class="app-project-card" id="app-project-card-${project.id}" aria-labelledby="app-project-${project.id}">
+          <div class="app-project-copy"><span class="app-project-kicker">${project.kicker || 'Aplicación móvil'}</span><h3 id="app-project-${project.id}">${project.name}</h3><p>${project.description}</p><span class="app-project-count">${project.images.length} pantallas · Vista móvil</span>${project.download ? `<div class="app-project-actions"><a class="app-project-download" href="${project.download.href}" download="${project.download.file}">${project.download.label}</a><small class="app-project-download-note">${project.download.note}</small></div>` : ''}</div>
           <div class="app-project-shots" aria-label="Capturas de ${project.name}">
             ${project.images.map(([file, alt], index) => `<figure class="app-project-shot"><img src="/assets/images/aplicaciones/${project.id}/${file}" alt="${alt}" width="360" height="800" loading="${index < 2 ? 'lazy' : 'lazy'}" decoding="async"><figcaption>${String(index + 1).padStart(2, '0')}</figcaption></figure>`).join('')}
           </div>

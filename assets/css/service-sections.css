@@ -26,6 +26,10 @@
 .app-project-copy p { max-width: 34ch; margin: 0 0 22px; color: #5d7492; font-size: .92rem; line-height: 1.75; }
 .app-project-card:nth-child(2) .app-project-copy p { color: #c4d7f4; }
 .app-project-count { color: #1769cc; font-size: .75rem; font-weight: 800; }
+.app-project-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 16px; }
+.app-project-download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; background: #0f5cc0; color: #fff; font-size: .86rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 20px rgba(15, 92, 192, .22); transition: transform .2s ease, background .2s ease; }
+.app-project-download:hover { background: #0b499c; transform: translateY(-1px); color: #fff; }
+.app-project-download-note { color: #5d7492; font-size: .75rem; font-weight: 600; }
 .app-project-card:nth-child(2) .app-project-count { color: #7be0ff; }
 .app-project-shots { display: flex; gap: 14px; min-width: 0; overflow-x: auto; padding: 8px 4px 14px; scroll-snap-type: x proximity; scrollbar-color: #8ab8ed #edf4fc; }
 .app-project-shot { position: relative; flex: 0 0 clamp(112px, 13vw, 166px); margin: 0; scroll-snap-align: start; filter: drop-shadow(0 14px 18px rgba(12, 38, 76, .16)); transition: transform .3s ease, filter .3s ease; }

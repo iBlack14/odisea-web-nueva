@@ -68,6 +68,9 @@
   </IfModule>
 </FilesMatch>
 
+# Tipo MIME para descargas directas de aplicaciones Android (.apk)
+AddType application/vnd.android.package-archive .apk
+
 # Página de error 404 amigable
 ErrorDocument 404 /404.html
 
